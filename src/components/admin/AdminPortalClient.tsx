@@ -11,7 +11,15 @@ import type {
   RsvpRecord,
   SubscriberRecord,
 } from "@/lib/db";
-import type { Book, BranchLocation, DailyDevotional, MinistryEvent, NewsHighlight, Sermon } from "@/types/ministry";
+import type {
+  Book,
+  BranchLocation,
+  DailyDevotional,
+  HeroMontageClip,
+  MinistryEvent,
+  NewsHighlight,
+  Sermon,
+} from "@/types/ministry";
 import { AdminShell, type AdminModuleId, type DateRangeFilter } from "@/components/admin/AdminShell";
 import { AdminOverviewModule } from "@/components/admin/AdminOverviewModule";
 import { AdminGivingModule } from "@/components/admin/AdminGivingModule";
@@ -35,6 +43,7 @@ export interface AdminSnapshot {
   dailyDevotionals: DailyDevotional[];
   locations: BranchLocation[];
   newsUpdates: NewsHighlight[];
+  heroClips: HeroMontageClip[];
 }
 
 /** The real, documented default passcode (`src/lib/adminAuth.ts` /
@@ -213,7 +222,12 @@ export function AdminPortalClient({
         <AdminDevotionalsModule devotionals={snapshot.dailyDevotionals} onChanged={refresh} />
       )}
       {activeModule === "sermons" && (
-        <AdminSermonsModule locale={locale} sermons={snapshot.sermons} onChanged={refresh} />
+        <AdminSermonsModule
+          locale={locale}
+          sermons={snapshot.sermons}
+          heroClips={snapshot.heroClips}
+          onChanged={refresh}
+        />
       )}
       {activeModule === "prayer" && (
         <AdminPrayerModule

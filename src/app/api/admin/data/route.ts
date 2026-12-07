@@ -38,6 +38,7 @@ export async function GET(request: Request) {
           dailyDevotionals: db.dailyDevotionals,
           locations: db.locations,
           newsUpdates: db.newsUpdates,
+          heroClips: db.heroClips,
         },
       },
       { status: 200 }

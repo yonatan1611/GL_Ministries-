@@ -207,12 +207,27 @@ export interface NewsHighlight {
   createdAt: string;
 }
 
+/** One clip in the Hero background montage — a 5-second window of a
+ *  real Gospel Light YouTube video, crossfaded together at build time
+ *  by `scripts/build-hero-montage.sh` into `hero-montage.mp4`. Shown
+ *  read-only in the Admin Portal's Sermons module so staff can see
+ *  which moments power the Hero reel without needing to re-run the
+ *  build script themselves. */
+export interface HeroMontageClip {
+  label: string;
+  youtubeId: string;
+  /** `HH:MM:SS` timestamp of the clip's center point in the source video. */
+  startTime: string;
+  endTime: string;
+}
+
 /** Admin-editable Hero banner announcement + "Storytelling by the
  *  Numbers" source — singleton settings record (not a collection). */
 export interface SiteSettings {
   heroAnnouncementTitle: string;
   heroAnnouncementSubtitle: string;
   heroFeaturedVideoId: string;
+  heroClips: HeroMontageClip[];
   updatedAt: string;
 }
 

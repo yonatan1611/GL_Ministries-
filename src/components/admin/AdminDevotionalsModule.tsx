@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Loader2, Pencil, Plus, Sparkles, Star, Trash2, X } from "lucide-react";
+import { Archive, Loader2, Pencil, Plus, Sparkles, Star, Trash2, X } from "lucide-react";
 import type { DailyDevotional } from "@/types/ministry";
 import { BIBLE_BOOKS, POPULAR_MINISTRY_VERSES, type Testament } from "@/data/bible-books";
 import { cn } from "@/lib/utils";
@@ -97,7 +97,13 @@ export function AdminDevotionalsModule({
   const [isFetchingVerse, setIsFetchingVerse] = useState(false);
   const [verseFetchNote, setVerseFetchNote] = useState<string | null>(null);
 
-  const sorted = [...devotionals].sort((a, b) => Number(b.isFeaturedToday) - Number(a.isFeaturedToday));
+  // Same ordering as the public homepage's `listDevotionals()`: the
+  // featured entry first, then newest-updated — and only the first 7
+  // of that order ever show on the homepage's 7-day switcher.
+  const sorted = [...devotionals].sort((a, b) => {
+    if (a.isFeaturedToday !== b.isFeaturedToday) return Number(b.isFeaturedToday) - Number(a.isFeaturedToday);
+    return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+  });
   const activeDevotional = sorted.find((d) => d.isFeaturedToday) ?? sorted[0];
 
   const booksForTestament = useMemo(
@@ -314,20 +320,25 @@ export function AdminDevotionalsModule({
         <p className="text-sm font-semibold text-navy-900">All Devotionals</p>
         <p className="mt-1 text-xs text-slate-500">
           The devotional marked <span className="font-semibold text-emerald-700">★ ACTIVE TODAY&apos;S SCRIPTURE</span> is
-          shown first on the homepage&apos;s &quot;Today&apos;s Key Scripture&quot; panel.
+          shown first on the homepage&apos;s &quot;Today&apos;s Key Scripture&quot; panel. Only the top 7 (one per day of
+          the week) ever appear in the homepage switcher — adding an 8th automatically archives the oldest.
         </p>
 
         {sorted.length === 0 ? (
           <p className="mt-3 text-sm text-slate-500">Nothing here yet.</p>
         ) : (
           <div className="mt-3 flex flex-col gap-3">
-            {sorted.map((devotional) => (
+            {sorted.map((devotional, index) => {
+              const isInWeeklyRotation = index < 7;
+              return (
               <div
                 key={devotional.id}
                 className={
                   devotional.isFeaturedToday
                     ? "flex flex-col gap-2 rounded-xl border border-emerald-400 bg-white p-4 shadow-sm ring-1 ring-emerald-200 sm:flex-row sm:items-center sm:justify-between"
-                    : "flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                    : isInWeeklyRotation
+                    ? "flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                    : "flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between opacity-80"
                 }
               >
                 <div className="min-w-0">
@@ -336,6 +347,16 @@ export function AdminDevotionalsModule({
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-emerald-800">
                         <Star className="h-3 w-3 fill-emerald-700 text-emerald-700" aria-hidden="true" />
                         Active Today&apos;s Scripture
+                      </span>
+                    )}
+                    {isInWeeklyRotation ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-blue-800">
+                        Shown in Weekly 7-Day Rotation
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-slate-600">
+                        <Archive className="h-3 w-3" aria-hidden="true" />
+                        Archived — Not Shown on Homepage
                       </span>
                     )}
                     <span className="text-xs font-medium text-slate-500">{devotional.dateLabel}</span>
@@ -377,7 +398,8 @@ export function AdminDevotionalsModule({
                   </button>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

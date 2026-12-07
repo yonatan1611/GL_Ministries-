@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PlayCircle } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
-import { MINISTRY_VIDEO_IDS } from "@/data/social-media";
+import { HERO_MONTAGE_CLIPS, MINISTRY_VIDEO_IDS } from "@/data/social-media";
 import { getYoutubeAutoplayEmbedUrl, getYoutubeBackgroundEmbedUrl } from "@/lib/youtube";
 import { cn, type Locale } from "@/lib/utils";
 import { VideoModal } from "@/components/ui/VideoModal";
@@ -44,8 +44,21 @@ const KEN_BURNS_SLIDES = [
   "/images/hero/hero-hd-3.jpg",
   "/images/hero/hero-hd-4.jpg",
 ];
-const HERO_VIDEO_POSTER = "/images/hero/hero-hd-3.jpg";
+const HERO_VIDEO_POSTER = "/images/hero/hero-montage-poster.jpg";
 const KEN_BURNS_INTERVAL_MS = 6000;
+
+/** Parses the `HERO_MONTAGE_CLIPS` `HH:MM:SS` timestamps into seconds,
+ *  for the "now showing" pill's deep link into the exact source clip. */
+function timestampToSeconds(timestamp: string): number {
+  return timestamp.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+}
+
+/** Where each of the 5 crossfaded clips is "in focus" in
+ *  `hero-montage.mp4` — the midpoint of each 1s crossfade, matching
+ *  how `scripts/build-hero-montage.sh` stitches 5×5s clips with 1s
+ *  overlaps (4s solo + 1s transition, repeated). Drives both the
+ *  "now showing" caption pill and its chapter-boundary tracking. */
+const HERO_CHAPTER_BOUNDARIES = [0, 4.5, 8.5, 12.5, 16.5];
 
 /** Narrowed shape of the non-standard `navigator.connection` Network
  *  Information API (Chromium only) — used only to skip the self-hosted
@@ -56,20 +69,19 @@ interface NetworkInformationLike {
 }
 
 /**
- * Calm, cinema-grade Media Hero: the same zero-latency, true-HD
- * background (a local Ken Burns photo crossfade with a self-hosted,
- * muted, real-motion `<video>` loop over it, and an automatic
- * ambient-YouTube fallback if the local clip ever fails to load) as
- * before, kept clearly visible (`opacity-70`) under only a light
- * deep-navy vignette — just enough to keep the overlaid text legible
- * without dimming the worship video into the background, with no
- * WebGL shaders layered on top of it. A single,
- * centered welcome: one quiet pill, one dignified headline (one
- * gentle `BlurText` entrance, no flashing or orbiting effects), a
- * short subtitle, and two calm buttons plus one quiet watch link — the
- * detailed sanctuary/leadership/network content that used to crowd
- * this section now lives in the `HeroBottomInfoStrip` below and the
- * `#visit-dc` section just past the fold.
+ * Cinema-grade Media Hero: a local Ken Burns photo crossfade under a
+ * self-hosted, muted 5-clip montage (`hero-montage.mp4` — see
+ * `scripts/build-hero-montage.sh`), with an automatic ambient-YouTube
+ * fallback if the local clip ever fails to load. The montage plays at
+ * full opacity in its true, natural color — only a light, neutral
+ * black scrim (never a color-washing overlay) sits over it, with the
+ * headline/subtitle carrying their own drop-shadow for legibility —
+ * behind a single centered welcome: one quiet pill, one dignified
+ * headline (one gentle `BlurText` entrance, no flashing or orbiting
+ * effects), a short subtitle, and two calm buttons plus one quiet
+ * watch link — the detailed sanctuary/leadership/network content that
+ * used to crowd this section now lives in the `HeroBottomInfoStrip`
+ * below and the `#visit-dc` section just past the fold.
  */
 export function HeroSection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -80,7 +92,10 @@ export function HeroSection({ locale }: { locale: Locale }) {
   const [allowVideo, setAllowVideo] = useState(true);
   const [videoFailed, setVideoFailed] = useState(false);
   const [showYoutubeFallback, setShowYoutubeFallback] = useState(false);
+  const [chapterIndex, setChapterIndex] = useState(0);
+  const [openClipEmbedUrl, setOpenClipEmbedUrl] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const activeClip = HERO_MONTAGE_CLIPS[chapterIndex];
 
   // Advance the Ken Burns photo crossfade every 6s.
   useEffect(() => {
@@ -124,14 +139,39 @@ export function HeroSection({ locale }: { locale: Locale }) {
     }
   }, [allowVideo, videoFailed]);
 
+  // Track which of the 4 montage clips is currently "in focus" for the
+  // ambient "now showing" pill — only setting state when crossing a
+  // chapter boundary (not on every `timeupdate` tick) so this stays
+  // cheap.
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    function handleTimeUpdate() {
+      const time = videoEl!.currentTime;
+      const next = Math.max(
+        0,
+        HERO_CHAPTER_BOUNDARIES.findLastIndex((boundary) => time >= boundary)
+      );
+      setChapterIndex((current) => (current === next ? current : next));
+    }
+    videoEl.addEventListener("timeupdate", handleTimeUpdate);
+    return () => videoEl.removeEventListener("timeupdate", handleTimeUpdate);
+  }, []);
+
   // Once the self-hosted video is actually up and playing, it should
   // fully replace the Ken Burns photo crossfade underneath — not sit
   // blended on top of it.
   const videoActive = allowVideo && !videoFailed && mounted;
 
   return (
-    <section className="relative overflow-hidden bg-[#091528] text-white">
-      {/* Background media, dimmed to a calm, reverent backdrop */}
+    <section className="relative bg-[#091528] text-white">
+      {/* Media + content wrapper, sized to the hero's own content
+          height (the `min-h-[78vh]` block below) — NOT the full
+          `<section>`, which also contains `HeroBottomInfoStrip`. Scoping
+          it this way keeps the "now showing" pill's `bottom-4` pinned
+          to the bottom of the video itself, instead of being pushed
+          down behind the opaque info strip and hidden. */}
+      <div className="relative overflow-hidden">
       <div className="absolute inset-0">
         {/* Layer 1: instant local Ken Burns photo crossfade — fades
             fully out once the self-hosted video takes over, instead of
@@ -163,8 +203,11 @@ export function HeroSection({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        {/* Layer 2: self-hosted HD video loop, kept clearly visible
-            (opacity-70) rather than dimmed into an atmospheric blur. */}
+        {/* Layer 2: self-hosted cinematic montage — 4 real Gospel Light
+            worship/teaching clips crossfaded together (see
+            `scripts/build-hero-montage.sh`), shown at full opacity and
+            true color — only a neutral black scrim (below) sits over
+            it for text legibility, not a color-washing overlay. */}
         {allowVideo && !videoFailed && (
           <video
             ref={videoRef}
@@ -179,12 +222,11 @@ export function HeroSection({ locale }: { locale: Locale }) {
               setShowYoutubeFallback(true);
             }}
             className={cn(
-              "absolute inset-0 h-full w-full object-cover opacity-70 transition-opacity duration-1000",
-              mounted ? "opacity-70" : "opacity-0"
+              "absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-1000",
+              mounted ? "opacity-100" : "opacity-0"
             )}
           >
-            <source src="/videos/hero-worship-loop.webm" type="video/webm" />
-            <source src="/videos/hero-worship-loop.mp4" type="video/mp4" />
+            <source src="/videos/hero-montage.mp4" type="video/mp4" />
           </video>
         )}
 
@@ -204,11 +246,28 @@ export function HeroSection({ locale }: { locale: Locale }) {
           </div>
         )}
 
-        {/* Soft, deep-navy vignette — just enough at the top and
-            bottom to keep the pill/headline and bottom strip legible,
-            while staying light in the middle so the worship video
-            itself stays clearly visible. */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#091528]/55 via-[#091528]/20 to-[#091528]/70" />
+        {/* Light, neutral charcoal scrim — just enough for text
+            legibility, without color-washing the real footage behind
+            it. The headline/subtitle carry their own drop-shadow
+            (below) rather than leaning on a heavier, bluer overlay. */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/25 to-black/55" />
+
+        {/* Whisper-quiet "now showing" chapter pill — clicking it opens
+            the exact source YouTube video for the clip currently in
+            focus, starting at that moment. */}
+        {videoActive && activeClip && (
+          <button
+            type="button"
+            onClick={() =>
+              setOpenClipEmbedUrl(
+                getYoutubeAutoplayEmbedUrl(activeClip.youtubeId, timestampToSeconds(activeClip.startTime))
+              )
+            }
+            className="absolute bottom-4 right-4 z-10 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-slate-300/80 backdrop-blur-sm transition hover:bg-white/10 hover:text-white"
+          >
+            {activeClip.label}
+          </button>
+        )}
       </div>
 
       {/* Centered, open, sanctuary-style welcome */}
@@ -217,11 +276,11 @@ export function HeroSection({ locale }: { locale: Locale }) {
           {dict.hero.badge}
         </span>
 
-        <h1 className="mb-6 font-display text-3xl font-bold leading-[1.18] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <h1 className="mb-6 font-display text-xl font-bold leading-[1.25] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] sm:text-3xl lg:text-4xl">
           <BlurText text={dict.hero.headline} animateBy="words" direction="top" delay={60} duration={0.8} />
         </h1>
 
-        <p className="mb-10 max-w-2xl text-base font-normal leading-relaxed text-slate-200/90 sm:text-xl">
+        <p className="mb-10 max-w-2xl text-xs font-normal leading-relaxed text-slate-200/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] sm:text-base">
           {dict.hero.subtitle}
         </p>
 
@@ -254,6 +313,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
           {dict.hero.ctaWatch}
         </button>
       </div>
+      </div>
 
       <HeroBottomInfoStrip locale={locale} />
 
@@ -263,6 +323,14 @@ export function HeroSection({ locale }: { locale: Locale }) {
         title={dict.hero.watchModalTitle}
         closeLabel={dict.hero.closeVideoAria}
         embedUrl={WATCH_EMBED_URL}
+      />
+
+      <VideoModal
+        isOpen={openClipEmbedUrl !== null}
+        onClose={() => setOpenClipEmbedUrl(null)}
+        title={activeClip?.label ?? dict.hero.watchModalTitle}
+        closeLabel={dict.hero.closeVideoAria}
+        embedUrl={openClipEmbedUrl ?? ""}
       />
     </section>
   );

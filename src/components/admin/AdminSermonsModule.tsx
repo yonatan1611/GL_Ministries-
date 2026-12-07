@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Loader2, Plus, RefreshCcw, Star, Trash2 } from "lucide-react";
+import { Film, Loader2, Plus, RefreshCcw, Star, Trash2 } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import { SERMON_TOPICS } from "@/lib/validations";
 import { extractYoutubeVideoId, getYoutubeThumbnailUrl } from "@/lib/youtube";
 import type { Locale } from "@/lib/utils";
 import { cn } from "@/lib/utils";
-import type { Sermon } from "@/types/ministry";
+import type { HeroMontageClip, Sermon } from "@/types/ministry";
 import { MinistryImage } from "@/components/ui/MinistryImage";
 
 type ChannelSource = Sermon["channelSource"];
@@ -45,10 +45,12 @@ const CHANNEL_LABELS: Record<ChannelSource, string> = {
 export function AdminSermonsModule({
   locale,
   sermons,
+  heroClips,
   onChanged,
 }: {
   locale: Locale;
   sermons: Sermon[];
+  heroClips: HeroMontageClip[];
   onChanged: () => void;
 }) {
   const dict = getDictionary(locale);
@@ -172,6 +174,48 @@ export function AdminSermonsModule({
   return (
     <div className="flex flex-col gap-8">
       <h1 className="font-display text-xl font-bold text-navy-900">YouTube VOD & Sermon Manager</h1>
+
+      {/* Hero Montage Clips — read-only: the 4 moments crossfaded into
+          the homepage Hero background video. Edited by re-running
+          `scripts/build-hero-montage.sh` with a new clip list, not
+          from this panel. */}
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-navy-900">
+          <Film className="h-4 w-4 text-amber-600" aria-hidden="true" />
+          Hero Montage Clips (Homepage Background)
+        </p>
+        <p className="mt-1 text-xs text-slate-500">
+          The 4 real sanctuary moments crossfaded into the homepage Hero video. To change these, update{" "}
+          <code className="rounded bg-slate-100 px-1 py-0.5">HERO_MONTAGE_CLIPS</code> in{" "}
+          <code className="rounded bg-slate-100 px-1 py-0.5">src/data/social-media.ts</code> and re-run{" "}
+          <code className="rounded bg-slate-100 px-1 py-0.5">scripts/build-hero-montage.sh</code>.
+        </p>
+        <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {heroClips.map((clip, index) => (
+            <li
+              key={`${clip.youtubeId}-${clip.startTime}`}
+              className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-xs font-semibold text-navy-900">
+                  {index + 1}. {clip.label}
+                </p>
+                <p className="text-[11px] text-slate-500">
+                  {clip.startTime}–{clip.endTime}
+                </p>
+              </div>
+              <a
+                href={`https://www.youtube.com/watch?v=${clip.youtubeId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 font-mono text-[11px] text-amber-700 hover:underline"
+              >
+                {clip.youtubeId}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {/* Dual-channel sync header */}
       <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">

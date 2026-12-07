@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, PlayCircle, Share2 } from "lucide-react";
+import { PlayCircle, Share2 } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import { getYoutubeEmbedUrl, getYoutubeThumbnailUrl, extractYoutubeVideoId } from "@/lib/youtube";
 import type { Locale } from "@/lib/utils";
@@ -73,8 +73,7 @@ export function RecentHighlightsAndTeachings({
     };
   }, []);
 
-  const leadStory = updates[0];
-  const secondaryUpdates = updates.slice(1, 4);
+  const displayedUpdates = updates.slice(0, 4);
   const openStory = updates.find((u) => u.id === openStoryId) ?? null;
 
   const featuredSermons = sermons.filter((s) => s.featured);
@@ -104,69 +103,36 @@ export function RecentHighlightsAndTeachings({
             {dict.recentHighlights.highlightsTitle}
           </p>
 
-          {!leadStory ? (
+          {displayedUpdates.length === 0 ? (
             <p className="mt-4 text-sm text-slate-500">{dict.recentHighlights.noUpdatesLabel}</p>
           ) : (
-            <>
-              {/* Lead story card */}
-              <button
-                type="button"
-                onClick={() => setOpenStoryId(leadStory.id)}
-                className="mt-4 block w-full overflow-hidden border border-[#E6DFD3] bg-white text-left shadow-md transition-shadow hover:shadow-lg"
-              >
-                <div className="relative aspect-video w-full border-b-4 border-amber-600">
-                  <BookCoverImage src={leadStory.imageUrl} alt="" fill className="object-cover" />
-                </div>
-                <div className="p-6">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${CATEGORY_BADGE_CLASS[leadStory.category]}`}
-                    >
-                      {leadStory.category}
-                    </span>
-                    <span className="text-xs text-slate-500">{leadStory.publishedDateLabel}</span>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {displayedUpdates.map((update) => (
+                <button
+                  key={update.id}
+                  type="button"
+                  onClick={() => setOpenStoryId(update.id)}
+                  className="flex flex-col overflow-hidden border border-[#E6DFD3] bg-white text-left shadow-sm transition-shadow hover:shadow-md"
+                >
+                  <div className="relative aspect-video w-full">
+                    <BookCoverImage src={update.imageUrl} alt="" fill className="object-cover" />
                   </div>
-                  <h3 className="mt-3 font-display text-xl font-bold text-navy-900">
-                    {locale === "am" ? leadStory.titleAm : leadStory.titleEn}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {locale === "am" ? leadStory.summaryAm : leadStory.summaryEn}
-                  </p>
-                  <span className="mt-4 flex items-center gap-1.5 font-nav text-xs font-bold uppercase tracking-[0.1em] text-[#1E40AF]">
-                    {dict.recentHighlights.readFullStoryCta}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-              </button>
-
-              {/* Secondary recent updates */}
-              {secondaryUpdates.length > 0 && (
-                <div className="mt-4 flex flex-col gap-3">
-                  {secondaryUpdates.map((update) => (
-                    <button
-                      key={update.id}
-                      type="button"
-                      onClick={() => setOpenStoryId(update.id)}
-                      className="flex items-center gap-3 border border-[#E6DFD3] bg-white p-3 text-left shadow-sm transition-shadow hover:shadow-md"
-                    >
-                      <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded">
-                        <BookCoverImage src={update.imageUrl} alt="" fill className="object-cover" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <span
-                          className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${CATEGORY_BADGE_CLASS[update.category]}`}
-                        >
-                          {update.category}
-                        </span>
-                        <p className="mt-1 truncate text-sm font-semibold text-navy-900">
-                          {locale === "am" ? update.titleAm : update.titleEn}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </>
+                  <div className="flex flex-1 flex-col gap-2 p-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${CATEGORY_BADGE_CLASS[update.category]}`}
+                      >
+                        {update.category}
+                      </span>
+                      <span className="text-xs text-slate-500">{update.publishedDateLabel}</span>
+                    </div>
+                    <p className="line-clamp-2 text-sm font-semibold text-navy-900">
+                      {locale === "am" ? update.titleAm : update.titleEn}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
           )}
         </div>
 

@@ -1,12 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { BOOKS, DAILY_DEVOTIONALS, NEWS_HIGHLIGHTS, SERMONS, UPCOMING_EVENTS_2026 } from "@/data/ministry-content";
-import { IMPACT_STATS } from "@/data/social-media";
+import { HERO_MONTAGE_CLIPS, IMPACT_STATS } from "@/data/social-media";
 import { LOCATIONS } from "@/data/locations";
 import { query, withTransaction } from "@/lib/neon";
 import type {
   Book,
   BranchLocation,
   DailyDevotional,
+  HeroMontageClip,
   ImpactStat,
   MinistryEvent,
   NewsHighlight,
@@ -292,6 +293,7 @@ async function ensureSeeded(): Promise<void> {
       heroAnnouncementTitle: "",
       heroAnnouncementSubtitle: "",
       heroFeaturedVideoId: "",
+      heroClips: HERO_MONTAGE_CLIPS,
       updatedAt: new Date(0).toISOString(),
     };
     // Inserted last, inside the same transaction, so a crash mid-seed
@@ -359,6 +361,7 @@ export interface AdminDataSnapshot {
   events: MinistryEvent[];
   dailyDevotionals: DailyDevotional[];
   newsUpdates: NewsHighlight[];
+  heroClips: HeroMontageClip[];
 }
 
 /** One combined read for the whole Admin Portal dashboard — every
@@ -377,6 +380,7 @@ export async function getDb(): Promise<AdminDataSnapshot> {
     events,
     dailyDevotionals,
     newsUpdates,
+    siteSettings,
   ] = await Promise.all([
     query<{ data: DonationRecord }>(`SELECT data FROM donations ORDER BY created_at DESC`),
     query<{ data: BookOrderRecord }>(`SELECT data FROM book_orders ORDER BY created_at DESC`),
@@ -387,10 +391,13 @@ export async function getDb(): Promise<AdminDataSnapshot> {
     query<{ data: BranchLocation }>(`SELECT data FROM locations`),
     query<{ data: Sermon }>(`SELECT data FROM sermons`),
     query<{ data: MinistryEvent }>(`SELECT data FROM events`),
-    query<{ data: DailyDevotional }>(`SELECT data FROM daily_devotionals ORDER BY is_featured_today DESC`),
+    query<{ data: DailyDevotional }>(
+      `SELECT data FROM daily_devotionals ORDER BY is_featured_today DESC, updated_at DESC`
+    ),
     query<{ data: NewsHighlight }>(
       `SELECT data FROM news_updates ORDER BY is_pinned_lead_story DESC, created_at DESC`
     ),
+    getSiteSettings(),
   ]);
 
   return {
@@ -405,6 +412,7 @@ export async function getDb(): Promise<AdminDataSnapshot> {
     events: events.map((r) => r.data),
     dailyDevotionals: dailyDevotionals.map((r) => r.data),
     newsUpdates: newsUpdates.map((r) => r.data),
+    heroClips: siteSettings.heroClips,
   };
 }
 
@@ -862,13 +870,17 @@ export async function deleteBook(id: string): Promise<boolean> {
 /** Live devotional list — the source of truth the homepage "Today's
  *  Key Scripture" panel reads from, seeded once from `DAILY_DEVOTIONALS`
  *  and then fully editable through the Admin Portal. The devotional
- *  flagged `isFeaturedToday` is always sorted first. */
+ *  flagged `isFeaturedToday` is always sorted first, followed by the
+ *  most recently updated entries. Capped to 7 — one per day of the
+ *  week — so the homepage's day switcher never grows past a week's
+ *  worth of entries; older entries stay editable in the Admin Portal,
+ *  they just roll off the public rotation. */
 export async function listDevotionals(): Promise<DailyDevotional[]> {
   await ensureReady();
   const rows = await query<{ data: DailyDevotional }>(
-    `SELECT data FROM daily_devotionals ORDER BY is_featured_today DESC`
+    `SELECT data FROM daily_devotionals ORDER BY is_featured_today DESC, updated_at DESC`
   );
-  return rows.map((r) => r.data);
+  return rows.map((r) => r.data).slice(0, 7);
 }
 
 /** Admin-portal "Save & Publish Devotional" — same single-featured-item
@@ -1120,14 +1132,17 @@ export async function deleteNewsUpdate(id: string): Promise<boolean> {
 export async function getSiteSettings(): Promise<SiteSettings> {
   await ensureReady();
   const rows = await query<{ data: SiteSettings }>(`SELECT data FROM site_settings WHERE id = 'singleton'`);
-  return (
-    rows[0]?.data ?? {
-      heroAnnouncementTitle: "",
-      heroAnnouncementSubtitle: "",
-      heroFeaturedVideoId: "",
-      updatedAt: new Date(0).toISOString(),
-    }
-  );
+  return {
+    heroAnnouncementTitle: "",
+    heroAnnouncementSubtitle: "",
+    heroFeaturedVideoId: "",
+    heroClips: HERO_MONTAGE_CLIPS,
+    updatedAt: new Date(0).toISOString(),
+    // Spread last so a real row always wins — but a row persisted
+    // before `heroClips` existed just won't have that key, so the
+    // default above still fills it in rather than leaving it `undefined`.
+    ...rows[0]?.data,
+  };
 }
 
 export async function updateSiteSettings(patch: Partial<Omit<SiteSettings, "updatedAt">>): Promise<SiteSettings> {

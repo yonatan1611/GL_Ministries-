@@ -25,9 +25,12 @@ export function getYoutubeBackgroundEmbedUrl(primaryId: string, playlistIds: str
 
 /** Full, unmuted, autoplaying embed for a video opened deliberately by
  *  the visitor (a "Watch" button/modal), as opposed to the muted
- *  ambient background embed above. */
-export function getYoutubeAutoplayEmbedUrl(videoId: string): string {
-  return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+ *  ambient background embed above. `startSeconds` jumps straight to a
+ *  specific moment — used by the Hero montage's "now showing" caption
+ *  pill to open each chapter at the exact clip it's showing. */
+export function getYoutubeAutoplayEmbedUrl(videoId: string, startSeconds?: number): string {
+  const start = startSeconds && startSeconds > 0 ? `&start=${Math.floor(startSeconds)}` : "";
+  return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1${start}`;
 }
 
 /** Pulls an 11-character video id out of a raw id or any common

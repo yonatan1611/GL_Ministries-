@@ -1,4 +1,4 @@
-import type { ImpactStat } from "@/types/ministry";
+import type { HeroMontageClip, ImpactStat } from "@/types/ministry";
 import { TITHELY_URL } from "@/lib/env";
 
 /**
@@ -167,7 +167,55 @@ export const MINISTRY_VIDEO_IDS = {
   dcHeIsWorthy: "PPdkq9gddlU",
   dcSeasonLordLookedUpon: "5wNOAS6kUQ8",
   dcGiveMeThisLivingWater: "2jnqsYe7vG8",
+  dcFeaturedTeaching: "63DAMeDcgtc",
+  /** "God's Intervention" (Pastor Daniel Mekonnen) — Gospel Light
+   *  International Church, Aware Branch (Ethiopia). */
+  awareGodsIntervention: "sMHfoeT0RsA",
+  /** "The Word You Gave Me, I Have Given to Them" — Gospel Light
+   *  Church, DC. */
+  dcWordYouGaveMe: "tSYzIzGRvLk",
 } as const;
+
+/** The 5 clips crossfaded into `public/videos/hero-montage.mp4` by
+ *  `scripts/build-hero-montage.sh` — kept here (not hardcoded in the
+ *  video file alone) so the Admin Portal can display which real
+ *  YouTube moments power the Hero reel, and so the Hero's "now
+ *  showing" caption pill can deep-link each chapter to its exact
+ *  source video/timestamp. Order matters — it must match the order
+ *  clips were stitched in the montage. Re-run the build script after
+ *  changing this list; it does not regenerate the video automatically. */
+export const HERO_MONTAGE_CLIPS: HeroMontageClip[] = [
+  {
+    label: "Teaching the Word • Pastor Daniel Mekonnen",
+    youtubeId: MINISTRY_VIDEO_IDS.awareGodsIntervention,
+    startTime: "00:19:54",
+    endTime: "00:19:59",
+  },
+  {
+    label: "Teaching the Word • Gospel Light Church, DC",
+    youtubeId: MINISTRY_VIDEO_IDS.dcFeaturedTeaching,
+    startTime: "00:19:57",
+    endTime: "00:20:02",
+  },
+  {
+    label: "Live Worship • Gospel Light Church, DC",
+    youtubeId: MINISTRY_VIDEO_IDS.dcSeasonLordLookedUpon,
+    startTime: "00:15:00",
+    endTime: "00:15:05",
+  },
+  {
+    label: "Prayer & Exaltation • Washington, D.C. Sanctuary",
+    youtubeId: MINISTRY_VIDEO_IDS.dcGiveMeThisLivingWater,
+    startTime: "00:12:00",
+    endTime: "00:12:05",
+  },
+  {
+    label: "Worship & Intercession • Gospel Light Church, DC",
+    youtubeId: MINISTRY_VIDEO_IDS.dcWordYouGaveMe,
+    startTime: "00:20:00",
+    endTime: "00:20:05",
+  },
+];
 
 /**
  * "Storytelling by the Numbers" impact metrics, inspired by
