@@ -18,7 +18,7 @@ export function HeroBottomInfoStrip({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
 
   return (
-    <div className="relative z-10 w-full border-t border-white/10 bg-[#091528]/80 px-4 py-4 backdrop-blur-md sm:px-8">
+    <div className="relative z-10 hidden w-full border-t border-white/15 bg-black/50 px-4 py-4 backdrop-blur-md sm:block sm:px-8">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-3 text-center text-xs text-slate-200 sm:text-sm md:grid-cols-3 md:text-left">
         <div className="flex items-center justify-center gap-2 md:justify-start">
           <MapPin className="h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
