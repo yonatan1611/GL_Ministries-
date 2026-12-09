@@ -127,6 +127,21 @@
   }
 }
 
+/* Amharic text needs a higher minimum than Latin script to stay
+   readable at small sizes (denser Ge'ez glyphs, less x-height). Floors
+   every small-text utility at 15px/leading-relaxed specifically for
+   Amharic content — never touches text-base and up, so headings are
+   untouched. Unlayered (beats Tailwind's own layered utilities) and
+   scoped with :lang(am), which inherits from <html lang="am"> for the
+   whole /am/ locale, or from an explicit lang="am" on one element (the
+   header's አማርኛ toggle, which renders Amharic script even while the
+   rest of the page is lang="en"). */
+:lang(am) .text-xs,
+:lang(am) .text-sm {
+  font-size: 15px;
+  line-height: 1.625;
+}
+
 /* Footer link groups: native <details>/<summary> collapse on mobile to
    shorten the page, but must read as plain, always-open, non-interactive
    headings at md+ (matching the pre-existing desktop footer) — done in

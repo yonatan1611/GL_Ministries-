@@ -18,7 +18,7 @@ export async function DiscoverProductsBanner({ locale }: { locale: Locale }) {
   return (
     <section className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-6xl text-center">
-        <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+        <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl text-balance">
           {dict.discoverProducts.sectionTitle}
         </h2>
         <div className="section-divider" aria-hidden="true">
@@ -44,7 +44,7 @@ export async function DiscoverProductsBanner({ locale }: { locale: Locale }) {
                   </div>
                 )}
               </div>
-              <p className="line-clamp-2 text-xs font-semibold text-navy-900">
+              <p className="line-clamp-2 text-sm font-semibold text-navy-900">
                 {locale === "am" ? book.titleAm : book.titleEn}
               </p>
               <p className="font-nav text-xs font-bold text-amber-700">

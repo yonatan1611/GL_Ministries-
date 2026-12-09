@@ -92,7 +92,7 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
     <section id="stay-connected" className="bg-[#F4EFE6] px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl border-t-4 border-[#1E40AF] bg-white p-8 shadow-xl sm:p-10">
         <div className="text-center">
-          <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+          <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl text-balance">
             {dict.stayConnected.sectionTitle}
           </h2>
           <p className="mt-3 text-sm text-slate-600 sm:text-base">{dict.stayConnected.subheadline}</p>

@@ -48,8 +48,13 @@ export async function HistoricVisitationSection({ locale }: { locale: Locale }) 
       </div>
 
       <div className="relative mx-auto max-w-4xl text-center">
-        <h2 className="font-display text-2xl font-bold italic text-white sm:text-3xl lg:text-4xl">
-          <SplitText text={dict.historicVisitation.headline} animateBy="words" as="span" />
+        <h2 className="font-display text-2xl font-bold italic text-white sm:text-3xl lg:text-4xl text-balance">
+          <span className="sm:hidden">
+            <SplitText text={dict.historicVisitation.headlineMobile} animateBy="words" as="span" />
+          </span>
+          <span className="hidden sm:inline">
+            <SplitText text={dict.historicVisitation.headline} animateBy="words" as="span" />
+          </span>
         </h2>
         <div className="section-divider" aria-hidden="true">
           <span className="section-divider-diamond">◆</span>
@@ -68,7 +73,7 @@ export async function HistoricVisitationSection({ locale }: { locale: Locale }) 
                 <p className="mt-2 font-nav text-xs font-bold uppercase tracking-[0.1em] text-white sm:text-sm">
                   {locale === "am" ? stat.labelAm : stat.labelEn}
                 </p>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-navy-300">
+                <p className="mt-1.5 text-sm leading-relaxed text-navy-300">
                   {locale === "am" ? stat.detailAm : stat.detailEn}
                 </p>
               </div>

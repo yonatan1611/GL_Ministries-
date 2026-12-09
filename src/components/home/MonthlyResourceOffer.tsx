@@ -60,8 +60,13 @@ export async function MonthlyResourceOffer({ locale }: { locale: Locale }) {
             <Gift className="h-3.5 w-3.5" aria-hidden="true" />
             <ShinyText text={dict.monthlyOffer.badge} speed={3} baseColor="rgba(251, 191, 36, 0.85)" shineColor="rgba(255, 255, 255, 0.95)" />
           </span>
-          <h2 className="mt-4 font-display text-2xl font-bold text-white sm:text-3xl">
-            <SplitText text={dict.monthlyOffer.title} animateBy="words" as="span" />
+          <h2 className="mt-4 font-display text-2xl font-bold text-white sm:text-3xl text-balance">
+            <span className="sm:hidden">
+              <SplitText text={dict.monthlyOffer.titleMobile} animateBy="words" as="span" />
+            </span>
+            <span className="hidden sm:inline">
+              <SplitText text={dict.monthlyOffer.title} animateBy="words" as="span" />
+            </span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-navy-200">{dict.monthlyOffer.body}</p>
 

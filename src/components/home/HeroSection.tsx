@@ -263,7 +263,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
                 getYoutubeAutoplayEmbedUrl(activeClip.youtubeId, timestampToSeconds(activeClip.startTime))
               )
             }
-            className="absolute bottom-4 right-4 z-10 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-slate-300/80 backdrop-blur-sm transition hover:bg-white/10 hover:text-white"
+            className="absolute bottom-4 right-4 z-10 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-300/80 backdrop-blur-sm transition hover:bg-white/10 hover:text-white"
           >
             {activeClip.label}
           </button>
@@ -276,7 +276,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
           {dict.hero.badge}
         </span>
 
-        <h1 className="mb-6 font-display text-xl font-bold leading-[1.25] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] sm:text-3xl lg:text-4xl">
+        <h1 className="mb-6 font-display text-3xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] sm:text-4xl lg:text-5xl">
           <BlurText text={dict.hero.headline} animateBy="words" direction="top" delay={60} duration={0.8} />
         </h1>
 

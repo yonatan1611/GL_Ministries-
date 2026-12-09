@@ -78,7 +78,7 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
           <p className="font-nav text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
             {dict.dcSpotlight.eyebrow}
           </p>
-          <h2 className="mt-2 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+          <h2 className="mt-2 font-display text-2xl font-bold text-navy-900 sm:text-3xl text-balance">
             <SplitText text={dict.dcSpotlight.heading} animateBy="words" as="span" />
           </h2>
           <p className="mt-3 font-nav text-sm font-bold uppercase tracking-wide text-blue-700">
@@ -100,22 +100,22 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
             <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
               <MapPin className="h-5 w-5 text-amber-600" aria-hidden="true" />
               <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoSanctuaryTitle}</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">{dict.dcSpotlight.infoSanctuaryBody}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoSanctuaryBody}</p>
             </SpotlightCard>
             <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
               <MapPin className="h-5 w-5 text-amber-600" aria-hidden="true" />
               <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoOfficeTitle}</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">{dict.dcSpotlight.infoOfficeBody}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoOfficeBody}</p>
             </SpotlightCard>
             <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
               <Users className="h-5 w-5 text-amber-600" aria-hidden="true" />
               <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoCellGroupsTitle}</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">{dict.dcSpotlight.infoCellGroupsBody}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoCellGroupsBody}</p>
             </SpotlightCard>
             <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
               <Church className="h-5 w-5 text-amber-600" aria-hidden="true" />
               <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoMissionBridgeTitle}</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">{dict.dcSpotlight.infoMissionBridgeBody}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoMissionBridgeBody}</p>
             </SpotlightCard>
           </div>
 
@@ -136,7 +136,7 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
               {dict.dcSpotlight.ctaPlanVisit}
             </button>
           </div>
-          <p className="mt-3 text-xs text-slate-400">{DC_ADMIN_OFFICE_ADDRESS}</p>
+          <p className="mt-3 text-sm text-slate-400">{DC_ADMIN_OFFICE_ADDRESS}</p>
         </div>
       </div>
 

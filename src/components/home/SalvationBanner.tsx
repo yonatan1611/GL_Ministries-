@@ -97,7 +97,7 @@ export function SalvationBanner({ locale }: { locale: Locale }) {
       />
       <div className="relative">
         <p className="font-crest text-sm font-bold uppercase tracking-[0.3em] text-amber-400">{dict.salvation.label}</p>
-        <h2 className="mx-auto mt-3 max-w-2xl font-display text-2xl font-bold text-white sm:text-3xl">
+        <h2 className="mx-auto mt-3 max-w-2xl font-display text-2xl font-bold text-white sm:text-3xl text-balance">
           <SplitText text={dict.salvation.headline} animateBy="words" as="span" />
         </h2>
         <Magnet padding={40} magnetStrength={3} className="mt-6 inline-block">

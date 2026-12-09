@@ -55,7 +55,7 @@ export function UpcomingEventsSection({ locale }: { locale: Locale }) {
       <section id="upcoming-events" className="bg-white px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl text-balance">
               <SplitText text={dict.eventsSection.sectionTitle} animateBy="words" as="span" />
             </h2>
             <p className="mt-3 text-sm text-slate-600 sm:text-base">{dict.eventsSection.sectionSubtitle}</p>
@@ -125,7 +125,7 @@ export function UpcomingEventsSection({ locale }: { locale: Locale }) {
       <section className="bg-navy-950 px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl text-balance">
               <SplitText text={dict.actionCards.sectionTitle} animateBy="words" as="span" />
             </h2>
             <p className="mt-3 text-sm text-navy-300 sm:text-base">{dict.actionCards.sectionSubtitle}</p>

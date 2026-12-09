@@ -35,7 +35,7 @@ export function MobileBottomNav({ locale }: { locale: Locale }) {
         href={`/${locale}`}
         aria-current={isHome ? "page" : undefined}
         className={cn(
-          "flex min-h-[48px] min-w-[44px] flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 py-1.5 font-nav text-[10px] font-bold uppercase tracking-wide transition-transform active:scale-[0.98]",
+          "flex min-h-[48px] min-w-[44px] flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 py-1.5 font-nav text-xs font-bold uppercase tracking-wide transition-transform active:scale-[0.98]",
           isHome ? "text-blue-300" : "text-white/70"
         )}
       >
@@ -47,7 +47,7 @@ export function MobileBottomNav({ locale }: { locale: Locale }) {
         href={`/${locale}/sermons`}
         aria-current={isWatch ? "page" : undefined}
         className={cn(
-          "flex min-h-[48px] min-w-[44px] flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 py-1.5 font-nav text-[10px] font-bold uppercase tracking-wide transition-transform active:scale-[0.98]",
+          "flex min-h-[48px] min-w-[44px] flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 py-1.5 font-nav text-xs font-bold uppercase tracking-wide transition-transform active:scale-[0.98]",
           isWatch ? "text-blue-300" : "text-white/70"
         )}
       >
@@ -64,7 +64,7 @@ export function MobileBottomNav({ locale }: { locale: Locale }) {
       <button
         type="button"
         onClick={openPrayerModal}
-        className="flex min-h-[48px] min-w-[44px] flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 py-1.5 font-nav text-[10px] font-bold uppercase tracking-wide text-white/70 transition-transform active:scale-[0.98]"
+        className="flex min-h-[48px] min-w-[44px] flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 py-1.5 font-nav text-xs font-bold uppercase tracking-wide text-white/70 transition-transform active:scale-[0.98]"
       >
         <HandHeart className="h-5 w-5" aria-hidden="true" />
         {dict.mobileNav.prayer}
@@ -72,7 +72,7 @@ export function MobileBottomNav({ locale }: { locale: Locale }) {
 
       <Link
         href={`/${locale}#visit-dc`}
-        className="flex min-h-[48px] min-w-[44px] flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 py-1.5 font-nav text-[10px] font-bold uppercase tracking-wide text-white/70 transition-transform active:scale-[0.98]"
+        className="flex min-h-[48px] min-w-[44px] flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 py-1.5 font-nav text-xs font-bold uppercase tracking-wide text-white/70 transition-transform active:scale-[0.98]"
       >
         <MapPin className="h-5 w-5" aria-hidden="true" />
         {dict.mobileNav.visit}
@@ -80,7 +80,7 @@ export function MobileBottomNav({ locale }: { locale: Locale }) {
 
       <Link
         href={`/${locale}/give`}
-        className="flex min-h-[48px] min-w-[44px] flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 bg-crimson-600 py-1.5 font-nav text-[10px] font-bold uppercase tracking-wide text-white transition-transform active:scale-[0.98]"
+        className="flex min-h-[48px] min-w-[44px] flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 bg-crimson-600 py-1.5 font-nav text-xs font-bold uppercase tracking-wide text-white transition-transform active:scale-[0.98]"
       >
         <Wallet className="h-5 w-5" aria-hidden="true" />
         {dict.mobileNav.give}

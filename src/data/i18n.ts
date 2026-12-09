@@ -159,6 +159,7 @@ export interface UiDictionary {
   };
   historicVisitation: {
     headline: string;
+    headlineMobile: string;
     exploreLocationsCta: string;
     readHistoryCta: string;
     statYears: string;
@@ -191,6 +192,7 @@ export interface UiDictionary {
   monthlyOffer: {
     badge: string;
     title: string;
+    titleMobile: string;
     body: string;
     claimCta: string;
     addToCartCta: string;
@@ -810,6 +812,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     historicVisitation: {
       headline: "The Historic Divine Visitation of the Holy Spirit in Ethiopia — Will You Say YES to the Gospel?",
+      headlineMobile: "The Historic Divine Visitation of the Holy Spirit in Ethiopia",
       exploreLocationsCta: "Explore All 32+1 Locations",
       readHistoryCta: "Read Our Full History",
       statYears: "Years of Apostolic Revival",
@@ -846,6 +849,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     monthlyOffer: {
       badge: "November 2026 Monthly Partner Resource Offer",
       title: "Hearing the Voice of God — Free This Month for New Covenant Partners",
+      titleMobile: "Hearing the Voice of God — Free This Month",
       body:
         "Plant a Monthly Covenant Partnership seed of $35+/mo USD — or any special gift this month — and receive Apostle Daniel Makonnen's Hearing the Voice of God as our thank-you: instant digital PDF access, or a print copy mailed to you.",
       claimCta: "Get the Offer",
@@ -1511,6 +1515,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     historicVisitation: {
       headline: "በኢትዮጵያ የመንፈስ ቅዱስ ታሪካዊ ጉብኝት — ለወንጌል አዎ ይላሉ?",
+      headlineMobile: "በኢትዮጵያ የመንፈስ ቅዱስ ታሪካዊ ጉብኝት",
       exploreLocationsCta: "ሁሉንም 32+1 አጥቢያዎች ይመልከቱ",
       readHistoryCta: "ሙሉ ታሪካችንን ያንብቡ",
       statYears: "ዓመታት የሐዋርያዊ ተሃድሶ",
@@ -1547,6 +1552,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     monthlyOffer: {
       badge: "የኅዳር 2026 ወርሃዊ የአጋር ስጦታ መጽሐፍ",
       title: "የእግዚአብሔር ድምጽ — ለአዲስ ወርሃዊ አጋሮች በዚህ ወር በነፃ",
+      titleMobile: "የእግዚአብሔር ድምጽ — በዚህ ወር በነፃ",
       body:
         "በወር $35+ USD የወርሃዊ ቃል ኪዳን አጋርነት ዘር ይትክሉ — ወይም በዚህ ወር ልዩ ስጦታ ይስጡ — እና የሐዋሪያው ዳንኤል መኮንን የእግዚአብሔር ድምጽ መጽሐፍን እንደ ምስጋና ይቀበሉ፦ ፈጣን ዲጂታል ፒዲኤፍ ወይም ለእርስዎ የሚላክ የታተመ ቅጂ።",
       claimCta: "ስጦታውን ይቀበሉ",

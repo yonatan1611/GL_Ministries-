@@ -203,7 +203,7 @@ export function Navbar({ locale }: { locale: Locale }) {
             <span className="truncate font-crest text-lg font-bold tracking-[0.15em] text-[#1E1E1E] sm:text-xl">
               {locale === "am" ? dict.brand.name : "GOSPEL LIGHT"}
             </span>
-            <span className="truncate text-[10px] font-semibold uppercase tracking-[0.25em] text-amber-700">
+            <span className="truncate text-sm font-semibold uppercase tracking-[0.1em] text-amber-700">
               {locale === "am" ? dict.brand.tagline : "MINISTRIES INTERNATIONAL"}
             </span>
             <span className="hidden truncate text-[10px] font-medium tracking-wide text-navy-400 sm:inline">

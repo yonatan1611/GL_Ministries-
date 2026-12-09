@@ -101,7 +101,7 @@ export function GlobalPrayerArmyAndScripture({
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-2">
         {/* Left: Today's Key Scripture & A Prayer for Today */}
         <div id="todays-scripture">
-          <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+          <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl text-balance">
             <SplitText text={dict.dailyWord.sectionTitle} animateBy="words" as="span" />
           </h2>
           <p className="mt-3 text-sm text-slate-600 sm:text-base">{dict.dailyWord.sectionSubtitle}</p>
@@ -199,7 +199,7 @@ export function GlobalPrayerArmyAndScripture({
         {/* Right: Take Your Place — Global Prayer Army */}
         <div id="global-prayer-army">
           <HeartHandshake className="h-8 w-8 text-amber-600" aria-hidden="true" />
-          <h2 className="mt-4 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+          <h2 className="mt-4 font-display text-2xl font-bold text-navy-900 sm:text-3xl text-balance">
             <SplitText text={dict.prayerArmySection.sectionTitle} animateBy="words" as="span" />
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">

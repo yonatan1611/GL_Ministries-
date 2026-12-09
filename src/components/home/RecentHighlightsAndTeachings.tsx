@@ -120,11 +120,11 @@ export function RecentHighlightsAndTeachings({
                   <div className="flex flex-1 flex-col gap-2 p-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${CATEGORY_BADGE_CLASS[update.category]}`}
+                        className={`rounded-full px-2 py-0.5 text-sm font-bold ${CATEGORY_BADGE_CLASS[update.category]}`}
                       >
                         {update.category}
                       </span>
-                      <span className="text-xs text-slate-500">{update.publishedDateLabel}</span>
+                      <span className="text-sm text-slate-500">{update.publishedDateLabel}</span>
                     </div>
                     <p className="line-clamp-2 text-sm font-semibold text-navy-900">
                       {locale === "am" ? update.titleAm : update.titleEn}
@@ -163,7 +163,7 @@ export function RecentHighlightsAndTeachings({
                       />
                     </div>
                   </div>
-                  <p className="line-clamp-2 h-10 px-2 pt-2 text-xs font-semibold leading-4 text-navy-900">
+                  <p className="line-clamp-2 h-12 px-2 pt-2 text-sm font-semibold leading-5 text-navy-900">
                     {locale === "am" ? sermon.titleAm : sermon.titleEn}
                   </p>
                 </Link>
@@ -194,11 +194,11 @@ export function RecentHighlightsAndTeachings({
 
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${CATEGORY_BADGE_CLASS[openStory.category]}`}
+                className={`rounded-full px-2.5 py-0.5 text-sm font-bold ${CATEGORY_BADGE_CLASS[openStory.category]}`}
               >
                 {openStory.category}
               </span>
-              <span className="text-xs text-slate-500">
+              <span className="text-sm text-slate-500">
                 {openStory.locationLabel} · {openStory.publishedDateLabel}
               </span>
             </div>
