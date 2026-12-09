@@ -54,16 +54,13 @@ export function PrayerWall({ locale, stats }: { locale: Locale; stats: PrayerWal
     }
   }
 
-  if (!stats) return null;
+  if (!stats || stats.recentRequests.length === 0) return null;
 
   return (
     <div className="mt-6">
       <p className="text-sm font-semibold text-navy-800">{dict.prayerArmySection.wallTitle}</p>
 
-      {stats.recentRequests.length === 0 ? (
-        <p className="mt-3 text-sm text-slate-500">{dict.prayerArmySection.wallEmpty}</p>
-      ) : (
-        <ul className="mt-3 flex flex-col gap-3">
+      <ul className="mt-3 flex flex-col gap-3">
           {stats.recentRequests.map((request) => {
             const liveCount = request.prayedCount + (counts[request.id] ?? 0);
             const hasPrayed = prayedIds.has(request.id);
@@ -99,8 +96,7 @@ export function PrayerWall({ locale, stats }: { locale: Locale; stats: PrayerWal
               </li>
             );
           })}
-        </ul>
-      )}
+      </ul>
     </div>
   );
 }

@@ -106,13 +106,13 @@ export function RecentHighlightsAndTeachings({
           {displayedUpdates.length === 0 ? (
             <p className="mt-4 text-sm text-slate-500">{dict.recentHighlights.noUpdatesLabel}</p>
           ) : (
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="no-scrollbar mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto -mx-4 px-4 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
               {displayedUpdates.map((update) => (
                 <button
                   key={update.id}
                   type="button"
                   onClick={() => setOpenStoryId(update.id)}
-                  className="flex flex-col overflow-hidden border border-[#E6DFD3] bg-white text-left shadow-sm transition-shadow hover:shadow-md"
+                  className="flex w-[80%] shrink-0 snap-start flex-col overflow-hidden border border-[#E6DFD3] bg-white text-left shadow-sm transition-shadow hover:shadow-md md:w-auto md:shrink"
                 >
                   <div className="relative aspect-video w-full">
                     <BookCoverImage src={update.imageUrl} alt="" fill className="object-cover" />
@@ -142,12 +142,12 @@ export function RecentHighlightsAndTeachings({
             {dict.recentHighlights.teachingsTitle}
           </p>
           <div className="mt-4 overflow-hidden border border-[#E6DFD3] bg-white p-6 shadow-md">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto -mx-6 px-6 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0">
               {featuredTeachings.map((sermon) => (
                 <Link
                   key={sermon.id}
                   href={`/${locale}/sermons?sermon=${sermon.id}`}
-                  className="group overflow-hidden border border-[#E6DFD3]"
+                  className="group w-[80%] shrink-0 snap-start overflow-hidden border border-[#E6DFD3] md:w-auto md:shrink"
                 >
                   <div className="relative aspect-video w-full bg-navy-950">
                     <BookCoverImage

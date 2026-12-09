@@ -61,14 +61,14 @@ export function UpcomingEventsSection({ locale }: { locale: Locale }) {
             <p className="mt-3 text-sm text-slate-600 sm:text-base">{dict.eventsSection.sectionSubtitle}</p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto -mx-4 px-4 pb-4 md:mx-0 md:grid md:grid-cols-1 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
             {events.map((event, index) => (
               <AnimatedContent
                 key={event.id}
                 distance={30}
                 duration={0.6}
                 delay={index * 0.1}
-                className="flex flex-col border border-[#E6DFD3] p-6 shadow-sm"
+                className="flex w-[80%] shrink-0 snap-start flex-col border border-[#E6DFD3] p-6 shadow-sm md:w-auto md:shrink"
               >
                 <span className="inline-flex w-fit items-center rounded-full bg-navy-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-navy-700">
                   {event.category}

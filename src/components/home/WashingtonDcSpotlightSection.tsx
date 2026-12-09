@@ -96,7 +96,7 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
             {dict.dcSpotlight.historyParagraph}
           </p>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
             <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
               <MapPin className="h-5 w-5 text-amber-600" aria-hidden="true" />
               <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoSanctuaryTitle}</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { BookOpen, Check, Copy, HeartHandshake, Users } from "lucide-react";
+import { BookOpen, Check, ChevronDown, Copy, HeartHandshake, Users } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import { cn, type Locale } from "@/lib/utils";
 import type { DailyDevotional } from "@/types/ministry";
@@ -42,6 +42,7 @@ export function GlobalPrayerArmyAndScripture({
   const [devotionals, setDevotionals] = useState<DailyDevotional[]>(initialDevotionals);
   const [activeId, setActiveId] = useState<string | null>(getFeaturedId(initialDevotionals));
   const [isPrayerConfirmed, setIsPrayerConfirmed] = useState(false);
+  const [isReflectionOpen, setIsReflectionOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [stats, setStats] = useState<PrayerWallStats | null>(null);
 
@@ -148,19 +149,31 @@ export function GlobalPrayerArmyAndScripture({
               {verseText}
             </blockquote>
 
-            <div className="mt-6 border-t border-navy-800 pt-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-navy-400">
+            <button
+              type="button"
+              onClick={() => setIsReflectionOpen((open) => !open)}
+              aria-expanded={isReflectionOpen}
+              aria-controls="daily-reflection-panel"
+              className="mt-6 flex min-h-11 w-full items-center justify-between gap-2 border-t border-navy-800 pt-5 text-left md:pointer-events-none md:cursor-default"
+            >
+              <span className="text-xs font-semibold uppercase tracking-wide text-navy-400">
                 {dict.dailyWord.reflectionLabel}
-              </p>
+              </span>
+              <ChevronDown
+                className={cn("h-4 w-4 shrink-0 text-navy-400 transition-transform md:hidden", isReflectionOpen && "rotate-180")}
+                aria-hidden="true"
+              />
+            </button>
+            <div id="daily-reflection-panel" className={cn(!isReflectionOpen && "hidden md:block")}>
               <p className="mt-2 text-sm leading-relaxed text-navy-200">
                 {locale === "am" ? active.reflectionAm : active.reflectionEn}
               </p>
-            </div>
 
-            <div className="mt-5 rounded-xl bg-navy-900 p-4">
-              <p className="text-sm font-medium italic text-amber-200">
-                {locale === "am" ? active.prayerDeclarationAm : active.prayerDeclarationEn}
-              </p>
+              <div className="mt-5 rounded-xl bg-navy-900 p-4">
+                <p className="text-sm font-medium italic text-amber-200">
+                  {locale === "am" ? active.prayerDeclarationAm : active.prayerDeclarationEn}
+                </p>
+              </div>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">

@@ -28,12 +28,12 @@ export async function DiscoverProductsBanner({ locale }: { locale: Locale }) {
           {dict.discoverProducts.body}
         </p>
 
-        <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-8">
+        <div className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto -mx-4 px-4 pb-4 text-left md:mx-0 md:grid md:grid-cols-4 md:gap-8 md:overflow-visible md:px-0 md:pb-0 md:text-center">
           {books.map((book) => (
             <Link
               key={book.id}
               href={`/${locale}/books`}
-              className="group flex flex-col items-center gap-3 border border-[#E6DFD3] bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+              className="group flex w-[80%] shrink-0 snap-start flex-col items-center gap-3 border border-[#E6DFD3] bg-white p-4 shadow-sm transition-shadow hover:shadow-md md:w-auto md:shrink"
             >
               <div className="relative h-32 w-24 overflow-hidden rounded border border-amber-500/30 shadow">
                 {book.coverImageUrl ? (

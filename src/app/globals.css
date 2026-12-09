@@ -127,6 +127,22 @@
   }
 }
 
+/* Footer link groups: native <details>/<summary> collapse on mobile to
+   shorten the page, but must read as plain, always-open, non-interactive
+   headings at md+ (matching the pre-existing desktop footer) — done in
+   plain (unlayered) CSS with !important so it beats both Tailwind
+   utilities and the UA stylesheet's default `details:not([open])`
+   content-hiding rule, with zero JS/hydration-flash involved. */
+@media (min-width: 768px) {
+  details.footer-group > summary {
+    pointer-events: none;
+    cursor: default;
+  }
+  details.footer-group:not([open]) > *:not(summary) {
+    display: block !important;
+  }
+}
+
 @layer components {
   /* Centered royal-blue ornamental divider under section headlines,
      matching Gospel Light's classical editorial section treatment. */

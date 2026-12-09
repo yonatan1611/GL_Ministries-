@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, Heart, Mail, Phone, Radio } from "lucide-react";
+import { ArrowUp, ChevronDown, Heart, Mail, Phone, Radio } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import { HQ_EMAIL, HQ_PHONE, DC_EMAIL, DC_PHONE } from "@/data/locations";
 import { SOCIAL_LINKS } from "@/data/social-media";
@@ -67,10 +67,11 @@ export function Footer({ locale }: { locale: Locale }) {
 
         <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: About */}
-          <div>
-            <p className="border-b border-navy-800 pb-2 font-crest text-sm font-bold uppercase tracking-widest text-blue-400">
+          <details className="footer-group group">
+            <summary className="flex min-h-11 list-none items-center justify-between border-b border-navy-800 pb-2 font-crest text-sm font-bold uppercase tracking-widest text-blue-400 [&::-webkit-details-marker]:hidden">
               {dict.footer.colAbout}
-            </p>
+              <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 md:hidden" aria-hidden="true" />
+            </summary>
             <ul className="mt-4 flex flex-col gap-2 text-sm">
               <li>
                 <Link href={`/${locale}/about#apostle-daniel`} className="hover:text-amber-400">
@@ -103,13 +104,14 @@ export function Footer({ locale }: { locale: Locale }) {
                 </Link>
               </li>
             </ul>
-          </div>
+          </details>
 
           {/* Column 2: Media */}
-          <div>
-            <p className="border-b border-navy-800 pb-2 font-crest text-sm font-bold uppercase tracking-widest text-blue-400">
+          <details className="footer-group group">
+            <summary className="flex min-h-11 list-none items-center justify-between border-b border-navy-800 pb-2 font-crest text-sm font-bold uppercase tracking-widest text-blue-400 [&::-webkit-details-marker]:hidden">
               {dict.footer.colMedia}
-            </p>
+              <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 md:hidden" aria-hidden="true" />
+            </summary>
             <ul className="mt-4 flex flex-col gap-2 text-sm">
               <li>
                 <Link href={`/${locale}/sermons#live`} className="flex items-center gap-1.5 hover:text-amber-400">
@@ -139,13 +141,14 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
             </ul>
             <YoutubeChannelCards locale={locale} className="mt-4 flex flex-col gap-2 border-t border-navy-800 pt-4" />
-          </div>
+          </details>
 
           {/* Column 3: Keep in Touch */}
-          <div>
-            <p className="border-b border-navy-800 pb-2 font-crest text-sm font-bold uppercase tracking-widest text-blue-400">
+          <details className="footer-group group">
+            <summary className="flex min-h-11 list-none items-center justify-between border-b border-navy-800 pb-2 font-crest text-sm font-bold uppercase tracking-widest text-blue-400 [&::-webkit-details-marker]:hidden">
               {dict.footer.colKeepInTouch}
-            </p>
+              <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 md:hidden" aria-hidden="true" />
+            </summary>
             <ul className="mt-4 flex flex-col gap-2 text-sm">
               <li>
                 <Link href={`/${locale}/about#vision`} className="hover:text-amber-400">
@@ -187,13 +190,14 @@ export function Footer({ locale }: { locale: Locale }) {
                 </span>
               </address>
             </div>
-          </div>
+          </details>
 
           {/* Column 4: Connect & Give */}
-          <div>
-            <p className="border-b border-navy-800 pb-2 font-crest text-sm font-bold uppercase tracking-widest text-blue-400">
+          <details className="footer-group group">
+            <summary className="flex min-h-11 list-none items-center justify-between border-b border-navy-800 pb-2 font-crest text-sm font-bold uppercase tracking-widest text-blue-400 [&::-webkit-details-marker]:hidden">
               {dict.footer.colGiveSocials}
-            </p>
+              <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 md:hidden" aria-hidden="true" />
+            </summary>
             <div className="mt-4 flex flex-col gap-2">
               <Link
                 href={`/${locale}/give`}
@@ -226,7 +230,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 </a>
               ))}
             </div>
-          </div>
+          </details>
         </div>
 
         {/* Bottom legal bar */}
