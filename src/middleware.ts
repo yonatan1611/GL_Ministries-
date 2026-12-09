@@ -29,9 +29,13 @@ const LEGACY_PAGE_ID_REDIRECTS: Record<string, string> = {
  * Content-Security-Policy, assembled as directives rather than one long
  * literal so each third-party allowance is easy to audit:
  *  - YouTube embeds (sermon player, live stream) + thumbnails/avatars
- *  - glministries.org / gospellightethiopia.org (real ministry photo
- *    assets, hotlinked from the ministry's own legacy WordPress media
- *    library and sister HQ site)
+ *  - gospellightethiopia.org (real ministry photo assets, hotlinked
+ *    from the sister HQ site's own media library). glministries.org
+ *    itself was removed from this list — every image formerly
+ *    hotlinked from there is now self-hosted under
+ *    public/images/hero/ (see social-media.ts), since that domain now
+ *    301-redirects every request, image loads included, to
+ *    www.glministries.org as part of the Railway migration.
  *  - Facebook Graph API (verified page profile photos)
  *  - Stripe (USD giving + book store checkout)
  *
@@ -58,7 +62,7 @@ const CONTENT_SECURITY_POLICY = [
   `script-src ${SCRIPT_SRC}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "img-src 'self' data: https://i.ytimg.com https://img.youtube.com https://yt3.googleusercontent.com https://glministries.org https://gospellightethiopia.org https://graph.facebook.com https://*.fbcdn.net https://platform-lookaside.fbsbx.com",
+  "img-src 'self' data: https://i.ytimg.com https://img.youtube.com https://yt3.googleusercontent.com https://gospellightethiopia.org https://graph.facebook.com https://*.fbcdn.net https://platform-lookaside.fbsbx.com",
   "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://js.stripe.com",
   "connect-src 'self'",
   "form-action 'self'",

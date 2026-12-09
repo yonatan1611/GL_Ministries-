@@ -10,7 +10,6 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "i.ytimg.com" },
       { protocol: "https", hostname: "img.youtube.com" },
       { protocol: "https", hostname: "yt3.googleusercontent.com" },
-      { protocol: "https", hostname: "glministries.org", pathname: "/wp-content/uploads/**" },
       { protocol: "https", hostname: "gospellightethiopia.org" },
       { protocol: "https", hostname: "graph.facebook.com" },
       { protocol: "https", hostname: "*.fbcdn.net" },
