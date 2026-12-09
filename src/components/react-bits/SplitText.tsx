@@ -1,7 +1,22 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
+
+/** Same lg (1024px) cutoff used across this mobile pass. Defaults
+ *  `false` so desktop's first paint never flashes the plain-text
+ *  fallback. */
+function useIsMobileViewport(): boolean {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 1023px)");
+    setIsMobile(query.matches);
+    const onChange = (event: MediaQueryListEvent) => setIsMobile(event.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+  return isMobile;
+}
 
 export interface SplitTextProps {
   text: string;
@@ -20,6 +35,7 @@ export interface SplitTextProps {
  */
 export function SplitText({ text, animateBy = "words", className, as = "span", delay = 40 }: SplitTextProps) {
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
   const Tag = motion[as];
 
   const units = useMemo(
@@ -27,7 +43,10 @@ export function SplitText({ text, animateBy = "words", className, as = "span", d
     [text, animateBy]
   );
 
-  if (prefersReducedMotion) {
+  // Below lg, a scroll-triggered word-by-word stagger just reads as a
+  // blank heading while scrolling fast — same plain-text fallback as
+  // reduced-motion.
+  if (prefersReducedMotion || isMobile) {
     return <Tag className={className}>{text}</Tag>;
   }
 
