@@ -33,13 +33,13 @@ export async function HistoricVisitationSection({ locale }: { locale: Locale }) 
           {/* Asymmetric 3-photo collage */}
           <div className="grid grid-cols-2 gap-3">
             <div className="relative col-span-2 aspect-[4/3] overflow-hidden rounded-2xl shadow-soft">
-              <MinistryImage src={MINISTRY_IMAGES.historyRevival1970s} alt="" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
+              <MinistryImage src={MINISTRY_IMAGES.historyRevival1970s} alt={dict.historicVisitation.altHistoryPhoto} fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded-2xl shadow-soft">
-              <MinistryImage src={MINISTRY_IMAGES.crusadeRevivalGathering} alt="" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
+              <MinistryImage src={MINISTRY_IMAGES.crusadeRevivalGathering} alt={dict.historicVisitation.altCrusadePhoto} fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded-2xl shadow-soft">
-              <MinistryImage src={MINISTRY_IMAGES.apostleDanielPreachingHd} alt="" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
+              <MinistryImage src={MINISTRY_IMAGES.apostleDanielPreachingHd} alt={dict.historicVisitation.altPreachingPhoto} fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
             </div>
           </div>
 

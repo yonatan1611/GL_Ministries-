@@ -6,7 +6,6 @@ import type { LocalePageProps } from "@/types/ministry";
 import { AboutTabsClient } from "@/components/about/AboutTabsClient";
 import { FacebookCommunitySection } from "@/components/home/FacebookCommunitySection";
 import { SalvationBanner } from "@/components/home/SalvationBanner";
-import { BlurText } from "@/components/react-bits/BlurText";
 
 export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
   const { locale } = await params;
@@ -31,7 +30,7 @@ export default async function AboutPage({ params }: LocalePageProps) {
     <main className="min-h-screen bg-ivory-50">
       <div className="bg-navy-800 px-4 py-14 text-center sm:px-6 lg:px-8">
         <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
-          <BlurText text={dict.about.pageTitle} animateBy="words" direction="top" delay={80} as="span" />
+          {dict.about.pageTitle}
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-navy-100 sm:text-base">
           {dict.about.pageSubtitle}

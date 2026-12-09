@@ -6,7 +6,6 @@ import type { Locale } from "@/lib/utils";
 import type { LeaderProfile } from "@/types/ministry";
 import { MinistryImage } from "@/components/ui/MinistryImage";
 import { TiltedCard } from "@/components/react-bits/TiltedCard";
-import { SplitText } from "@/components/react-bits/SplitText";
 
 interface ExtraInfoRow {
   icon: typeof MapPin;
@@ -82,7 +81,7 @@ export function LeaderSection({
           </div>
         )}
         <h3 className="font-display text-xl font-bold text-navy-900">
-          <SplitText text={name} animateBy="words" as="span" />
+          {name}
         </h3>
         <p className="mt-1 text-sm font-medium text-gold-700">{role}</p>
         <div className="mt-5 flex flex-col gap-3">

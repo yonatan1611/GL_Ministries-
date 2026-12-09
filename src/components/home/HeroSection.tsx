@@ -133,13 +133,17 @@ export function HeroSection({ locale }: { locale: Locale }) {
   // mobile's first load light and because autoplaying video rarely
   // adds anything on a phone-sized hero anyway. Gated on viewport
   // width (matches the `md` breakpoint used everywhere else for
-  // "desktop-only") and data-saver / slow connections, on any device.
+  // "desktop-only"), data-saver / slow connections, and
+  // `prefers-reduced-motion` (no autoplay at all under reduced motion
+  // — the static poster frame and Ken Burns crossfade, itself disabled
+  // under reduced motion in globals.css, are what's left).
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
     const prefersLessData =
       connection?.saveData || connection?.effectiveType === "2g" || connection?.effectiveType === "slow-2g";
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isDesktopWidth = window.matchMedia("(min-width: 768px)").matches;
-    if (isDesktopWidth && !prefersLessData) {
+    if (isDesktopWidth && !prefersLessData && !prefersReducedMotion) {
       setAllowVideo(true);
     }
     setMounted(true);

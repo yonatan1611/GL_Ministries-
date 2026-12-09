@@ -9,7 +9,6 @@ import { cn, type Locale } from "@/lib/utils";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/providers/AppProviders";
-import { SplitText } from "@/components/react-bits/SplitText";
 
 interface GuideRequestForm {
   fullName: string;
@@ -85,7 +84,7 @@ export function SalvationBanner({ locale }: { locale: Locale }) {
     <section id="salvation" className="bg-navy-900 px-4 py-16 text-center sm:px-6 md:py-24 lg:px-8">
       <p className="text-eyebrow font-semibold text-gold-400">{dict.salvation.label}</p>
       <h2 className="mx-auto mt-3 max-w-2xl text-balance font-display text-2xl font-bold text-white sm:text-3xl">
-        <SplitText text={dict.salvation.headline} animateBy="words" as="span" />
+        {dict.salvation.headline}
       </h2>
       <Button variant="primary" size="lg" className="mt-8" onClick={() => setIsModalOpen(true)}>
         {dict.salvation.ctaButton}

@@ -182,6 +182,9 @@ export interface UiDictionary {
     exploreLocationsCta: string;
     readHistoryCta: string;
     partnerCta: string;
+    altHistoryPhoto: string;
+    altCrusadePhoto: string;
+    altPreachingPhoto: string;
     statYears: string;
     statCongregations: string;
     statSouls: string;
@@ -866,6 +869,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       exploreLocationsCta: "Explore All 32+1 Locations",
       readHistoryCta: "Read Our Full History",
       partnerCta: "Partner with the Mission",
+      altHistoryPhoto: "Gospel Light revival gathering in Ethiopia, 1970s",
+      altCrusadePhoto: "A crusade revival gathering in Ethiopia",
+      altPreachingPhoto: "Apostle Daniel Makonnen preaching",
       statYears: "Years of Apostolic Revival",
       statCongregations: "Ethiopian Congregations",
       statSouls: "Souls Reached",
@@ -1600,6 +1606,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       exploreLocationsCta: "ሁሉንም 32+1 አጥቢያዎች ይመልከቱ",
       readHistoryCta: "ሙሉ ታሪካችንን ያንብቡ",
       partnerCta: "ከተልዕኮው ጋር ይተባበሩ",
+      altHistoryPhoto: "በኢትዮጵያ የወንጌል ብርሃን የተሃድሶ ስብሰባ፣ 1970ዎቹ",
+      altCrusadePhoto: "በኢትዮጵያ የተሃድሶ ዘመቻ ስብሰባ",
+      altPreachingPhoto: "ሐዋርያ ዳንኤል መኮንን ሲሰብኩ",
       statYears: "ዓመታት የሐዋርያዊ ተሃድሶ",
       statCongregations: "የኢትዮጵያ አጥቢያዎች",
       statSouls: "የተደረሱ ነፍሳት",
