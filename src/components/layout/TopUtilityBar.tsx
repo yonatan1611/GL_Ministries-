@@ -32,10 +32,10 @@ export function TopUtilityBar({ locale }: { locale: Locale }) {
         <a
           href={`tel:${DC_PHONE}`}
           aria-label={dict.mobileNav.callDcAria}
-          className="flex min-h-[28px] min-w-0 items-center gap-1.5 truncate hover:text-amber-400"
+          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 hover:text-amber-400 md:min-h-[28px] md:min-w-0 md:justify-start"
         >
-          <Phone className="h-3 w-3 shrink-0 text-amber-500" aria-hidden="true" />
-          <span className="truncate">
+          <Phone className="h-4 w-4 shrink-0 text-amber-500 md:h-3 md:w-3" aria-hidden="true" />
+          <span className="hidden truncate md:inline">
             {dict.topBar.sanctuaryLabel} • {DC_PHONE}
           </span>
         </a>

@@ -49,7 +49,7 @@ export default async function LocaleHomePage({
   ]);
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-slate-50 pb-[calc(56px+env(safe-area-inset-bottom))] lg:pb-0">
       <HeroSection locale={locale} />
       <AnimatedContent>
         <SalvationBanner locale={locale} />

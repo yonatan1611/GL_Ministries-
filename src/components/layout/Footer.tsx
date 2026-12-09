@@ -260,7 +260,7 @@ export function Footer({ locale }: { locale: Locale }) {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label={dict.footer.goToTopAria}
-          className="fixed bottom-20 right-4 z-30 flex h-11 w-11 touch-manipulation items-center justify-center border border-blue-400/40 bg-[#1B365D] text-white shadow-lg transition-transform hover:bg-[#1E40AF] active:scale-[0.98] lg:bottom-6 lg:right-6 lg:h-10 lg:w-10"
+          className="fixed bottom-20 right-4 z-30 hidden h-11 w-11 touch-manipulation items-center justify-center border border-blue-400/40 bg-[#1B365D] text-white shadow-lg transition-transform hover:bg-[#1E40AF] active:scale-[0.98] md:flex lg:bottom-6 lg:right-6 lg:h-10 lg:w-10"
         >
           <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </button>
