@@ -5,6 +5,7 @@ import { isSupportedLocale, type Locale } from "@/lib/utils";
 import type { LocalePageProps } from "@/types/ministry";
 import { AboutTabsClient } from "@/components/about/AboutTabsClient";
 import { FacebookCommunitySection } from "@/components/home/FacebookCommunitySection";
+import { SalvationBanner } from "@/components/home/SalvationBanner";
 import { BlurText } from "@/components/react-bits/BlurText";
 
 export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
@@ -40,6 +41,8 @@ export default async function AboutPage({ params }: LocalePageProps) {
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <AboutTabsClient locale={locale} />
       </div>
+
+      <SalvationBanner locale={locale} />
 
       <FacebookCommunitySection locale={locale} />
     </main>

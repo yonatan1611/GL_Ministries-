@@ -66,6 +66,9 @@ export interface UiDictionary {
      *  church name). */
     badgeMobile: string;
     headline: string;
+    /** The one word in `headline` rendered in italic gold — must be an
+     *  exact substring of `headline` in that locale. */
+    headlineEmphasis: string;
     subtitle: string;
     ctaPrimary: string;
     ctaSecondary: string;
@@ -130,6 +133,9 @@ export interface UiDictionary {
     pillarTeaching: string;
     pillarPrayer: string;
     pillarChurchPlanting: string;
+    welcomeMessage: string;
+    welcomeSignature: string;
+    joinSundayTitle: string;
   };
   salvation: {
     label: string;
@@ -150,6 +156,7 @@ export interface UiDictionary {
     sectionSubtitle: string;
   };
   recentHighlights: {
+    eyebrow: string;
     highlightsTitle: string;
     readFullStoryCta: string;
     shareCta: string;
@@ -162,16 +169,19 @@ export interface UiDictionary {
     sectionSubtitle: string;
     liveStreamed: string;
     registeredCountTemplate: string;
+    noUpcomingEvents: string;
   };
   impact: {
     sectionTitle: string;
     sectionSubtitle: string;
   };
   historicVisitation: {
+    eyebrow: string;
     headline: string;
     headlineMobile: string;
     exploreLocationsCta: string;
     readHistoryCta: string;
+    partnerCta: string;
     statYears: string;
     statCongregations: string;
     statSouls: string;
@@ -186,6 +196,9 @@ export interface UiDictionary {
     checkboxPrivacyTemplate: string;
     tcpaDisclosure: string;
     submitLabel: string;
+    emailPlaceholder: string;
+    whatsappToggleLabel: string;
+    whatsappPlaceholder: string;
     successMessage: string;
   };
   discoverProducts: {
@@ -221,6 +234,16 @@ export interface UiDictionary {
     copyVerseCta: string;
     copiedLabel: string;
     authorLabel: string;
+    readDevotionalCta: string;
+  };
+  prayerCta: {
+    title: string;
+    submitRequestCta: string;
+    joinArmyCta: string;
+  };
+  devotionalPage: {
+    pageTitle: string;
+    pageSubtitle: string;
   };
   prayerArmySection: {
     sectionTitle: string;
@@ -249,6 +272,7 @@ export interface UiDictionary {
     pastoralCounselingCta: string;
     groupsTitle: string;
     groupsDesc: string;
+    giveBandHeadline: string;
   };
   actionModal: {
     teamLabel: string;
@@ -723,6 +747,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       badge: "Gospel Light International Church • Washington, D.C.",
       badgeMobile: "Washington, D.C. · Sundays",
       headline: "A Sanctuary of Worship, Prayer & Truth in the Nation's Capital",
+      headlineEmphasis: "Truth",
       subtitle:
         "Gathering every Sunday in Washington, D.C. and connecting 32 branch churches across Ethiopia in the love of Christ.",
       ctaPrimary: "Donate Now",
@@ -783,6 +808,10 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       pillarTeaching: "Apostolic Teaching",
       pillarPrayer: "24/7 Intercessory Prayer",
       pillarChurchPlanting: "Global Church Planting",
+      welcomeMessage:
+        "Welcome home. Whether you're joining us in person at our Washington, D.C. sanctuary or online from anywhere in the world, you are family here. Come as you are — Christ will meet you.",
+      welcomeSignature: "Apostle Daniel Makonnen",
+      joinSundayTitle: "Join Us This Sunday",
     },
     salvation: {
       label: "Salvation",
@@ -809,6 +838,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "Recent and classic messages from Apostle Daniel Makonnen and our pastoral team.",
     },
     recentHighlights: {
+      eyebrow: "News",
       highlightsTitle: "Recent Updates & Highlights",
       readFullStoryCta: "Read Full Story →",
       shareCta: "Share",
@@ -822,6 +852,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "Join us in person or online for our upcoming conferences, convocations, and equipping summits.",
       liveStreamed: "Live Streamed",
       registeredCountTemplate: "{count} registered",
+      noUpcomingEvents: "No events are scheduled right now — check back soon.",
     },
     impact: {
       sectionTitle: "Four Decades of Revival, By the Numbers",
@@ -829,10 +860,12 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "From a single underground prayer meeting in 1970s Addis Ababa to a global revival and broadcast ministry — a snapshot of what God has done.",
     },
     historicVisitation: {
+      eyebrow: "Ethiopia",
       headline: "The Historic Divine Visitation of the Holy Spirit in Ethiopia — Will You Say YES to the Gospel?",
       headlineMobile: "The Historic Divine Visitation of the Holy Spirit in Ethiopia",
       exploreLocationsCta: "Explore All 32+1 Locations",
       readHistoryCta: "Read Our Full History",
+      partnerCta: "Partner with the Mission",
       statYears: "Years of Apostolic Revival",
       statCongregations: "Ethiopian Congregations",
       statSouls: "Souls Reached",
@@ -847,6 +880,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       checkboxPrivacyTemplate: "I agree to the {privacyPolicyLink}.",
       tcpaDisclosure:
         "By submitting this form, you consent to receive email and/or text messages from Gospel Light Ministries International. Message & data rates may apply. You can unsubscribe at any time by following the instructions in our messages or contacting either office directly.",
+      emailPlaceholder: "Your email address",
+      whatsappToggleLabel: "Also add my WhatsApp number",
+      whatsappPlaceholder: "WhatsApp number (optional)",
       submitLabel: "Sign Me Up",
       successMessage: "You're signed up! Thank you for staying connected with Gospel Light Ministries International.",
     },
@@ -887,6 +923,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       copyVerseCta: "Copy Verse",
       copiedLabel: "Copied to clipboard!",
       authorLabel: "By",
+      readDevotionalCta: "Read Today's Devotional",
     },
     prayerArmySection: {
       sectionTitle: "Join the GLM Global Prayer Army",
@@ -897,6 +934,15 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       wallEmpty: "Be the first to share a request others can join you in praying over.",
       prayedButtonLabel: "🙏 I Prayed for This",
       prayedCountTemplate: "{count} prayed",
+    },
+    prayerCta: {
+      title: "How can we pray for you?",
+      submitRequestCta: "Submit a Prayer Request",
+      joinArmyCta: "Join the Prayer Army",
+    },
+    devotionalPage: {
+      pageTitle: "This Week's Devotional",
+      pageSubtitle: "A short word from Scripture for each day — pick a day below.",
     },
     vodSpotlight: {
       sectionTitle: "Video-on-Demand & Media Spotlight",
@@ -916,6 +962,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       pastoralCounselingCta: "Request Pastoral Counseling Instead",
       groupsTitle: "Fellowship Groups",
       groupsDesc: "Find a home cell group near you in Addis Ababa, Adama, Harar, Dire Dawa, or Washington, D.C. / Alexandria, VA.",
+      giveBandHeadline: "Your generosity carries the light to the nations.",
     },
     actionModal: {
       teamLabel: "Which team?",
@@ -1436,6 +1483,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       badge: "የወንጌል ብርሃን ዓለም አቀፍ ቤተክርስቲያን • ዋሽንግተን ዲሲ",
       badgeMobile: "ዋሽንግተን ዲሲ · እሁድ",
       headline: "በዋሽንግተን ዲሲ የአምልኮ፣ የጸሎት እና የእውነት መቅደስ",
+      headlineEmphasis: "እውነት",
       subtitle: "በዋሽንግተን ዲሲ እና በኢትዮጵያ በሚገኙ 32 አጥቢያዎች በክርስቶስ ፍቅር የምንሰበሰብ ቤተሰብ።",
       ctaPrimary: "አሁን ይለግሱ",
       ctaSecondary: "የጸሎት ጥያቄ ያቅርቡ",
@@ -1495,6 +1543,10 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       pillarTeaching: "ሐዋሪያዊ ትምህርት",
       pillarPrayer: "24/7 የምልጃ ጸሎት",
       pillarChurchPlanting: "ዓለም አቀፍ ቤተክርስቲያን ተከላ",
+      welcomeMessage:
+        "እንኳን በደህና መጡ። በዋሽንግተን ዲሲ አብያተ ክርስቲያናችን በአካል ይሁን በመስመር ላይ ከዓለም ዙሪያ የሚቀላቀሉን፣ እዚህ ቤተሰብ ነዎት። እንዳሉ ይምጡ — ክርስቶስ ያገኝዎታል።",
+      welcomeSignature: "ሐዋርያ ዳንኤል መኮንን",
+      joinSundayTitle: "እሁድ ከእኛ ጋር ይቀላቀሉ",
     },
     salvation: {
       label: "ድነት",
@@ -1520,6 +1572,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "ከሐዋሪያው ዳንኤል መኮንንና ከፓስተሮቻችን የተሰጡ የቅርብ ጊዜና ክላሲክ መልእክቶች።",
     },
     recentHighlights: {
+      eyebrow: "ዜና",
       highlightsTitle: "የቅርብ ጊዜ ዜናዎችና ድንቅ ነገሮች",
       readFullStoryCta: "ሙሉ ታሪክ ያንብቡ →",
       shareCta: "አጋራ",
@@ -1533,6 +1586,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "በቀጣዮቹ ጉባኤዎች፣ መሰባሰቦችና ማሰልጠኛዎች በቀጥታ ወይም በመስመር ላይ ይቀላቀሉን።",
       liveStreamed: "በቀጥታ ይተላለፋል",
       registeredCountTemplate: "{count} ተመዝግበዋል",
+      noUpcomingEvents: "በአሁኑ ጊዜ የተያዘ ዝግጅት የለም — እባክዎ ቆይተው ይመልከቱ።",
     },
     impact: {
       sectionTitle: "አራት አስርት ዓመታት የተሃድሶ አገልግሎት በቁጥር",
@@ -1540,10 +1594,12 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "በ1970ዎቹ በአዲስ አበባ ከአንድ የከርሰ ምድር ጸሎት ስብሰባ ጀምሮ እስከ ዓለም አቀፍ የተሃድሶና የስርጭት አገልግሎት — እግዚአብሔር ያደረገው ማጠቃለያ።",
     },
     historicVisitation: {
+      eyebrow: "ኢትዮጵያ",
       headline: "በኢትዮጵያ የመንፈስ ቅዱስ ታሪካዊ ጉብኝት — ለወንጌል አዎ ይላሉ?",
       headlineMobile: "በኢትዮጵያ የመንፈስ ቅዱስ ታሪካዊ ጉብኝት",
       exploreLocationsCta: "ሁሉንም 32+1 አጥቢያዎች ይመልከቱ",
       readHistoryCta: "ሙሉ ታሪካችንን ያንብቡ",
+      partnerCta: "ከተልዕኮው ጋር ይተባበሩ",
       statYears: "ዓመታት የሐዋርያዊ ተሃድሶ",
       statCongregations: "የኢትዮጵያ አጥቢያዎች",
       statSouls: "የተደረሱ ነፍሳት",
@@ -1560,6 +1616,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "ይህን ቅጽ በማስገባትዎ ከወንጌል ብርሃን አለማቀፍ አገልግሎት ኢሜልና/ወይም የጽሑፍ መልእክቶችን ለመቀበል ተስማምተዋል። የመልእክትና የዳታ ክፍያዎች ሊፈጸሙ ይችላሉ። በመልእክቶቻችን ውስጥ ባሉት መመሪያዎች ወይም ማንኛውንም ቢሮ በቀጥታ በማግኘት በማንኛውም ጊዜ መዋቀሩን ማቆም ይችላሉ።",
       submitLabel: "አስመዝግበኝ",
       successMessage: "ተመዝግበዋል! ከወንጌል ብርሃን አለማቀፍ አገልግሎት ጋር ተባብረው ለመቀጠልዎ እናመስግናለን።",
+      emailPlaceholder: "የኢሜል አድራሻዎ",
+      whatsappToggleLabel: "የWhatsApp ቁጥሬንም ያክሉ",
+      whatsappPlaceholder: "የWhatsApp ቁጥር (አማራጭ)",
     },
     discoverProducts: {
       sectionTitle: "ግብዓቶችንና ምርቶችን ያግኙ",
@@ -1598,6 +1657,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       copyVerseCta: "ጥቅሱን ኮፒ",
       copiedLabel: "ተኮፒ ተደርጓል!",
       authorLabel: "በ",
+      readDevotionalCta: "የዛሬውን ነቅተ ትምህርት ያንብቡ",
     },
     prayerArmySection: {
       sectionTitle: "ወደ GLM ዓለም አቀፍ የጸሎት ሠራዊት ይቀላቀሉ",
@@ -1607,6 +1667,15 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       wallEmpty: "ሌሎች አብረውዎት ሊጸልዩለት የሚችሉትን ጥያቄ የመጀመሪያ ይሁኑ።",
       prayedButtonLabel: "🙏 ጸልይቻለሁ",
       prayedCountTemplate: "{count} ጸልየዋል",
+    },
+    prayerCta: {
+      title: "እንዴት ልንጸልይልዎ እንችላለን?",
+      submitRequestCta: "የጸሎት ጥያቄ ያስገቡ",
+      joinArmyCta: "የጸሎት ሠራዊቱን ይቀላቀሉ",
+    },
+    devotionalPage: {
+      pageTitle: "የዚህ ሳምንት ነቅተ ትምህርት",
+      pageSubtitle: "ለእያንዳንዱ ቀን ከቅዱስ መጽሐፍ አጭር ቃል — ከታች ቀን ይምረጡ።",
     },
     vodSpotlight: {
       sectionTitle: "የቪዲዮ ትምህርቶችና የሚዲያ ማዕከል",
@@ -1626,6 +1695,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       pastoralCounselingCta: "በምትኩ የእረኝነት ምክር ይጠይቁ",
       groupsTitle: "የቤት ለቤት ኅብረት",
       groupsDesc: "በአዲስ አበባ፣ በአዳማ፣ በሐረር፣ በድሬዳዋ ወይም በዋሽንግተን ዲሲ/አሌክሳንድሪያ ቫርጂኒያ የቤት ኅብረት ቡድን ያግኙ።",
+      giveBandHeadline: "ልግስናዎ ብርሃኑን ለአሕዛብ ይወስዳል።",
     },
     actionModal: {
       teamLabel: "የትኛው ቡድን?",

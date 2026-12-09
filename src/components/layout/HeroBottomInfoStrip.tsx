@@ -18,21 +18,21 @@ export function HeroBottomInfoStrip({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
 
   return (
-    <div className="relative z-10 hidden w-full border-t border-white/15 bg-black/50 px-4 py-4 backdrop-blur-md sm:block sm:px-8">
+    <div className="relative z-10 hidden w-full border-t border-white/15 bg-navy-950/80 px-4 py-4 backdrop-blur-md sm:block sm:px-8">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-3 text-center text-xs text-ink-200 sm:text-sm md:grid-cols-3 md:text-left">
         <div className="flex items-center justify-center gap-2 md:justify-start">
-          <MapPin className="h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
+          <MapPin className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
           <p>
             <span className="font-semibold text-white">{dict.heroStrip.sanctuaryLabel}:</span>{" "}
             {DC_SANCTUARY_ADDRESS}{" "}
-            <Link href={`/${locale}#visit-dc`} className="font-semibold text-blue-300 hover:text-blue-200">
+            <Link href={`/${locale}#visit-dc`} className="font-semibold text-gold-400 hover:text-gold-300">
               {dict.heroStrip.planVisitCta} ↓
             </Link>
           </p>
         </div>
 
         <div className="flex items-center justify-center gap-2">
-          <Clock className="h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
+          <Clock className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
           <p>
             <span className="font-semibold text-white">{dict.heroStrip.scheduleLabel}:</span>{" "}
             {dict.schedule.dcSunday} • {dict.schedule.dcWednesday}
@@ -40,11 +40,11 @@ export function HeroBottomInfoStrip({ locale }: { locale: Locale }) {
         </div>
 
         <div className="flex items-center justify-center gap-2 md:justify-end">
-          <Globe2 className="h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
+          <Globe2 className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
           <p>
             <span className="font-semibold text-white">{dict.heroStrip.globalLabel}:</span>{" "}
             {dict.heroStrip.globalValue}{" "}
-            <Link href={`/${locale}/locations`} className="font-semibold text-blue-300 hover:text-blue-200">
+            <Link href={`/${locale}/locations`} className="font-semibold text-gold-400 hover:text-gold-300">
               {dict.heroStrip.exploreLocationsCta} →
             </Link>
           </p>

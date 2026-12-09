@@ -10,7 +10,7 @@ export function ScriptureDividerBanner({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
 
   return (
-    <section className="border-y-2 border-gold-600 bg-navy-950 px-4 py-14 text-center sm:px-6 lg:px-8">
+    <section className="bg-navy-950 px-5 py-16 text-center sm:px-8 md:py-24">
       <blockquote className="mx-auto max-w-3xl font-display text-xl italic leading-relaxed text-white sm:text-2xl">
         {dict.scriptureDivider.quoteEn}
       </blockquote>

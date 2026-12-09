@@ -64,7 +64,7 @@ export function Navbar({ locale }: { locale: Locale }) {
   const ministryLinks: NavLink[] = [
     { href: `/${locale}/sermons`, label: dict.nav.vodSermons },
     { href: `/${locale}#todays-scripture`, label: dict.nav.todaysScripture },
-    { href: `/${locale}#salvation`, label: dict.nav.faithWalk },
+    { href: `/${locale}/about#salvation`, label: dict.nav.faithWalk },
   ];
 
   const primaryLinks: NavLink[] = [

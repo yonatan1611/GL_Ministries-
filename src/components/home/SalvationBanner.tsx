@@ -7,11 +7,9 @@ import { ministryActionSchema } from "@/lib/validations";
 import { postJson } from "@/lib/http";
 import { cn, type Locale } from "@/lib/utils";
 import { Modal } from "@/components/ui/Modal";
+import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/providers/AppProviders";
-import { Aurora } from "@/components/react-bits/Aurora";
 import { SplitText } from "@/components/react-bits/SplitText";
-import { GradientText } from "@/components/react-bits/GradientText";
-import { Magnet } from "@/components/react-bits/Magnet";
 
 interface GuideRequestForm {
   fullName: string;
@@ -84,34 +82,14 @@ export function SalvationBanner({ locale }: { locale: Locale }) {
   }
 
   return (
-    <section
-      id="salvation"
-      className="relative overflow-hidden border-y-2 border-blue-600/60 bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] px-4 py-10 text-center sm:px-6 lg:px-8"
-    >
-      <Aurora
-        className="absolute inset-0 opacity-40 mix-blend-screen"
-        colorStops={["#091528", "#1B365D", "#2563EB", "#1E40AF"]}
-        amplitude={1.1}
-        blend={0.55}
-        speed={0.6}
-      />
-      <div className="relative">
-        <p className="font-crest text-sm font-bold uppercase tracking-[0.3em] text-gold-400">{dict.salvation.label}</p>
-        <h2 className="mx-auto mt-3 max-w-2xl font-display text-2xl font-bold text-white sm:text-3xl text-balance">
-          <SplitText text={dict.salvation.headline} animateBy="words" as="span" />
-        </h2>
-        <Magnet padding={40} magnetStrength={3} className="mt-6 inline-block">
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="rounded border border-blue-400/50 bg-brand-logo-gradient px-8 py-3.5 font-sans text-sm font-extrabold uppercase tracking-wider shadow-lg hover:brightness-110"
-          >
-            <GradientText colors={["#60A5FA", "#FFFFFF", "#38BDF8", "#60A5FA"]} animationSpeed={6}>
-              {dict.salvation.ctaButton}
-            </GradientText>
-          </button>
-        </Magnet>
-      </div>
+    <section id="salvation" className="bg-navy-900 px-4 py-16 text-center sm:px-6 md:py-24 lg:px-8">
+      <p className="text-eyebrow font-semibold text-gold-400">{dict.salvation.label}</p>
+      <h2 className="mx-auto mt-3 max-w-2xl text-balance font-display text-2xl font-bold text-white sm:text-3xl">
+        <SplitText text={dict.salvation.headline} animateBy="words" as="span" />
+      </h2>
+      <Button variant="primary" size="lg" className="mt-8" onClick={() => setIsModalOpen(true)}>
+        {dict.salvation.ctaButton}
+      </Button>
 
       <Modal
         isOpen={isModalOpen}
@@ -207,14 +185,10 @@ export function SalvationBanner({ locale }: { locale: Locale }) {
                   </div>
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="mt-1 flex w-full items-center justify-center gap-1.5 rounded bg-bh-crimson-gradient px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:brightness-110 disabled:opacity-60"
-                >
+                <Button type="submit" disabled={isSubmitting} className="mt-1 w-full">
                   {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                   {dict.salvation.requestGuideCta}
-                </button>
+                </Button>
               </form>
             </div>
           </div>

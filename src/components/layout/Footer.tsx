@@ -95,7 +95,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}#salvation`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-gold-400">
+                <Link href={`/${locale}/about#salvation`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-gold-400">
                   {dict.nav.faithWalk}
                 </Link>
               </li>
