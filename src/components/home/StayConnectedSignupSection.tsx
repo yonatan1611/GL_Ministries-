@@ -99,16 +99,15 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div>
               <label htmlFor="sc-first-name" className="mb-1 block text-xs font-medium text-slate-600">
-                {dict.forms.firstName} <span className="text-crimson-600">*</span>
+                {dict.forms.firstName}
               </label>
               <input
                 id="sc-first-name"
                 type="text"
                 autoComplete="given-name"
-                required
                 value={form.firstName}
                 onChange={(e) => setForm((f) => ({ ...f, firstName: e.target.value }))}
                 className={cn(
@@ -118,15 +117,18 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
               />
               {errors.firstName && <p className="mt-1 text-xs text-red-600">{errors.firstName}</p>}
             </div>
-            <div>
+            {/* Last Name: optional everywhere, and below lg it's
+                dropped from the mobile-reduced form entirely (email +
+                optional phone, per the mobile forms simplification) —
+                still fully available at lg+. */}
+            <div className="hidden lg:block">
               <label htmlFor="sc-last-name" className="mb-1 block text-xs font-medium text-slate-600">
-                {dict.forms.lastName} <span className="text-crimson-600">*</span>
+                {dict.forms.lastName}
               </label>
               <input
                 id="sc-last-name"
                 type="text"
                 autoComplete="family-name"
-                required
                 value={form.lastName}
                 onChange={(e) => setForm((f) => ({ ...f, lastName: e.target.value }))}
                 className={cn(
@@ -221,7 +223,7 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
             )}
           </div>
 
-          <p className="text-xs leading-relaxed text-slate-500">{dict.stayConnected.tcpaDisclosure}</p>
+          <p className="text-[13px] leading-relaxed text-slate-500">{dict.stayConnected.tcpaDisclosure}</p>
 
           <button
             type="submit"

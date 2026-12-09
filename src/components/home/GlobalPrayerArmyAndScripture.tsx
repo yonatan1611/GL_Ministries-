@@ -5,7 +5,7 @@ import { BookOpen, Check, ChevronDown, Copy, HeartHandshake, Users } from "lucid
 import { getDictionary } from "@/data/i18n";
 import { cn, type Locale } from "@/lib/utils";
 import type { DailyDevotional } from "@/types/ministry";
-import { useToast } from "@/components/providers/AppProviders";
+import { usePrayerModal, useToast } from "@/components/providers/AppProviders";
 import { PrayerRequestForm } from "@/components/prayer/PrayerRequestForm";
 import { PrayerWall, type PrayerWallStats } from "@/components/home/PrayerWall";
 import { Particles } from "@/components/react-bits/Particles";
@@ -39,6 +39,7 @@ export function GlobalPrayerArmyAndScripture({
 }) {
   const dict = getDictionary(locale);
   const { showToast } = useToast();
+  const { openPrayerModal } = usePrayerModal();
   const [devotionals, setDevotionals] = useState<DailyDevotional[]>(initialDevotionals);
   const [activeId, setActiveId] = useState<string | null>(getFeaturedId(initialDevotionals));
   const [isPrayerConfirmed, setIsPrayerConfirmed] = useState(false);
@@ -221,7 +222,25 @@ export function GlobalPrayerArmyAndScripture({
             </span>
           </div>
 
-          <AnimatedContent distance={30} duration={0.6} className="mt-6 border border-[#E6DFD3] bg-white p-6 shadow-md sm:p-7">
+          {/* Below lg, the full inline form is replaced with a single
+              button that opens the same request flow in the shared
+              GlobalPrayerModal (a centered sheet) — keeps this already
+              long homepage section shorter on mobile without a second,
+              divergent form implementation. */}
+          <button
+            type="button"
+            onClick={openPrayerModal}
+            className="mt-6 flex min-h-11 w-full items-center justify-center gap-2 border border-[#E6DFD3] bg-white px-6 py-4 text-sm font-semibold text-navy-900 shadow-md hover:bg-slate-50 lg:hidden"
+          >
+            <HeartHandshake className="h-4 w-4 text-amber-600" aria-hidden="true" />
+            {dict.prayerModal.submitLabel}
+          </button>
+
+          <AnimatedContent
+            distance={30}
+            duration={0.6}
+            className="mt-6 hidden border border-[#E6DFD3] bg-white p-6 shadow-md sm:p-7 lg:block"
+          >
             {isPrayerConfirmed ? (
               <div className="flex flex-col items-center gap-3 py-6 text-center">
                 <HeartHandshake className="h-10 w-10 text-emerald-600" aria-hidden="true" />
