@@ -180,30 +180,30 @@ export function PrayerRequestForm({
       </div>
 
       <div className="flex flex-col gap-2 rounded-lg bg-slate-50 p-3">
-        <label className="flex items-start gap-2 text-sm text-slate-700">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
           <input
             type="checkbox"
             checked={form.isConfidential}
             onChange={(e) => setForm((f) => ({ ...f, isConfidential: e.target.checked }))}
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+            className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
           />
           {dict.prayerModal.confidentialLabel}
         </label>
-        <label className="flex items-start gap-2 text-sm text-slate-700">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
           <input
             type="checkbox"
             checked={form.wantsFollowUp}
             onChange={(e) => setForm((f) => ({ ...f, wantsFollowUp: e.target.checked }))}
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+            className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
           />
           {dict.prayerModal.followUpLabel}
         </label>
-        <label className="flex items-start gap-2 text-sm text-slate-700">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
           <input
             type="checkbox"
             checked={form.joinPrayerArmy}
             onChange={(e) => setForm((f) => ({ ...f, joinPrayerArmy: e.target.checked }))}
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+            className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
           />
           {dict.prayerModal.joinArmyLabel}
         </label>

@@ -150,7 +150,7 @@ export function UpcomingEventsSection({ locale }: { locale: Locale }) {
               </button>
               <Link
                 href={`/${locale}/locations?synod=Eastern+Ethiopia`}
-                className="mt-3 text-xs font-semibold text-amber-400 hover:underline"
+                className="mt-3 flex min-h-11 items-center text-sm font-semibold text-amber-400 hover:underline md:min-h-0"
               >
                 {dict.actionCards.outreachLinkLabel}
               </Link>
@@ -165,7 +165,7 @@ export function UpcomingEventsSection({ locale }: { locale: Locale }) {
               <button
                 type="button"
                 onClick={() => setActiveInquiry("Pastoral Counseling")}
-                className="mt-3 text-xs font-semibold text-amber-400 hover:underline"
+                className="mt-3 flex min-h-11 items-center text-sm font-semibold text-amber-400 hover:underline md:min-h-0"
               >
                 {dict.actionCards.pastoralCounselingCta}
               </button>

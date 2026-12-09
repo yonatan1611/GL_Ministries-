@@ -173,40 +173,40 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
           </div>
 
           <div className="flex flex-col gap-2.5 rounded bg-slate-50 p-4">
-            <label className="flex items-start gap-2 text-sm text-slate-700">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
               <input
                 type="checkbox"
                 checked={form.wantsUpdates}
                 onChange={(e) => setForm((f) => ({ ...f, wantsUpdates: e.target.checked }))}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
               />
               {dict.stayConnected.checkboxUpdates}
             </label>
-            <label className="flex items-start gap-2 text-sm text-slate-700">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
               <input
                 type="checkbox"
                 checked={form.agreesInformational}
                 onChange={(e) => setForm((f) => ({ ...f, agreesInformational: e.target.checked }))}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
               />
               {dict.stayConnected.checkboxInformational}
             </label>
-            <label className="flex items-start gap-2 text-sm text-slate-700">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
               <input
                 type="checkbox"
                 checked={form.agreesDonationSolicitation}
                 onChange={(e) => setForm((f) => ({ ...f, agreesDonationSolicitation: e.target.checked }))}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
               />
               {dict.stayConnected.checkboxDonation}
             </label>
-            <label className="flex items-start gap-2 text-sm text-slate-700">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
               <input
                 type="checkbox"
                 required
                 checked={form.agreesPrivacyPolicy}
                 onChange={(e) => setForm((f) => ({ ...f, agreesPrivacyPolicy: e.target.checked }))}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
               />
               <span>
                 {privacyBefore}

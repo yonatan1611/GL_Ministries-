@@ -48,7 +48,7 @@ export function TopUtilityBar({ locale }: { locale: Locale }) {
             type="button"
             onClick={() => setIsCartOpen(true)}
             aria-label={dict.cart.openAria}
-            className="relative flex touch-manipulation items-center hover:text-amber-400"
+            className="relative flex min-h-11 min-w-11 touch-manipulation items-center justify-center hover:text-amber-400"
           >
             <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
             {totalItems > 0 && (
@@ -70,7 +70,7 @@ export function TopUtilityBar({ locale }: { locale: Locale }) {
               href={swapLocaleInPathname(pathname, "en")}
               aria-current={locale === "en" ? "true" : undefined}
               className={cn(
-                "rounded px-1.5 py-0.5 font-semibold transition-colors",
+                "inline-flex min-h-11 items-center rounded px-2 font-semibold transition-colors",
                 locale === "en" ? "bg-amber-600 text-navy-950" : "text-navy-300 hover:text-white"
               )}
             >
@@ -81,7 +81,7 @@ export function TopUtilityBar({ locale }: { locale: Locale }) {
               lang="am"
               aria-current={locale === "am" ? "true" : undefined}
               className={cn(
-                "rounded px-1.5 py-0.5 font-semibold transition-colors",
+                "inline-flex min-h-11 items-center rounded px-2 font-semibold transition-colors",
                 locale === "am" ? "bg-amber-600 text-navy-950" : "text-navy-300 hover:text-white"
               )}
             >

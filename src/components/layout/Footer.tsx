@@ -74,32 +74,32 @@ export function Footer({ locale }: { locale: Locale }) {
             </summary>
             <ul className="mt-4 flex flex-col gap-2 text-sm">
               <li>
-                <Link href={`/${locale}/about#apostle-daniel`} className="hover:text-amber-400">
+                <Link href={`/${locale}/about#apostle-daniel`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.about.navApostle}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/about#pastor-aberham`} className="hover:text-amber-400">
+                <Link href={`/${locale}/about#pastor-aberham`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.about.navPastor}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}#todays-scripture`} className="hover:text-amber-400">
+                <Link href={`/${locale}#todays-scripture`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.nav.todaysScripture}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}#salvation`} className="hover:text-amber-400">
+                <Link href={`/${locale}#salvation`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.nav.faithWalk}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/books`} className="hover:text-amber-400">
+                <Link href={`/${locale}/books`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.nav.products} / {dict.nav.books}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/locations`} className="hover:text-amber-400">
+                <Link href={`/${locale}/locations`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.nav.locations}
                 </Link>
               </li>
@@ -114,28 +114,28 @@ export function Footer({ locale }: { locale: Locale }) {
             </summary>
             <ul className="mt-4 flex flex-col gap-2 text-sm">
               <li>
-                <Link href={`/${locale}/sermons#live`} className="flex items-center gap-1.5 hover:text-amber-400">
+                <Link href={`/${locale}/sermons#live`} className="flex min-h-11 items-center gap-1.5 md:min-h-0 hover:text-amber-400">
                   <Radio className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {dict.footer.waysToWatchLabel}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/sermons`} className="hover:text-amber-400">
+                <Link href={`/${locale}/sermons`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.footer.vodLabel}
                 </Link>
               </li>
               <li>
-                <a href={SOCIAL_LINKS.youtubeChannelUrl} target="_blank" rel="noopener noreferrer" className="hover:text-amber-400">
+                <a href={SOCIAL_LINKS.youtubeChannelUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.footer.youtubeChannelLabel}
                 </a>
               </li>
               <li>
-                <a href={SOCIAL_LINKS.facebookLiveUrl} target="_blank" rel="noopener noreferrer" className="hover:text-amber-400">
+                <a href={SOCIAL_LINKS.facebookLiveUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.footer.facebookLiveLabel}
                 </a>
               </li>
               <li>
-                <a href={SOCIAL_LINKS.telegramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-amber-400">
+                <a href={SOCIAL_LINKS.telegramUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.footer.telegramChannelLabel}
                 </a>
               </li>
@@ -151,22 +151,22 @@ export function Footer({ locale }: { locale: Locale }) {
             </summary>
             <ul className="mt-4 flex flex-col gap-2 text-sm">
               <li>
-                <Link href={`/${locale}/about#vision`} className="hover:text-amber-400">
+                <Link href={`/${locale}/about#vision`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.footer.discipleshipLabel}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}#global-prayer-army`} className="hover:text-amber-400">
+                <Link href={`/${locale}#global-prayer-army`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.nav.prayerArmy}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/give#partnership`} className="hover:text-amber-400">
+                <Link href={`/${locale}/give#partnership`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.footer.partnerConnectLabel}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}#stay-connected`} className="hover:text-amber-400">
+                <Link href={`/${locale}#stay-connected`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
                   {dict.footer.enewsletterLabel}
                 </Link>
               </li>
@@ -176,11 +176,11 @@ export function Footer({ locale }: { locale: Locale }) {
                 {dict.footer.emailUsLabel}
               </p>
               <address className="mt-2 flex flex-col gap-1.5 text-sm not-italic">
-                <a href={`mailto:${HQ_EMAIL}`} className="flex items-center gap-2 hover:text-amber-400">
+                <a href={`mailto:${HQ_EMAIL}`} className="flex min-h-11 items-center gap-2 md:min-h-0 hover:text-amber-400">
                   <Mail className="h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
                   {HQ_EMAIL}
                 </a>
-                <a href={`mailto:${DC_EMAIL}`} className="flex items-center gap-2 hover:text-amber-400">
+                <a href={`mailto:${DC_EMAIL}`} className="flex min-h-11 items-center gap-2 md:min-h-0 hover:text-amber-400">
                   <Mail className="h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
                   {DC_EMAIL}
                 </a>
@@ -239,13 +239,13 @@ export function Footer({ locale }: { locale: Locale }) {
             {dict.footer.updatedLabel} • © {year} {dict.footer.rightsReserved}
           </p>
           <div className="flex items-center gap-4">
-            <Link href={`/${locale}/legal/privacy`} className="hover:text-amber-400">
+            <Link href={`/${locale}/legal/privacy`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
               {dict.footer.privacyPolicy}
             </Link>
-            <Link href={`/${locale}/legal/terms`} className="hover:text-amber-400">
+            <Link href={`/${locale}/legal/terms`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
               {dict.footer.termsOfUse}
             </Link>
-            <Link href={`/${locale}#stay-connected`} className="hover:text-amber-400">
+            <Link href={`/${locale}#stay-connected`} className="flex min-h-11 items-center md:inline md:min-h-0 hover:text-amber-400">
               {dict.topBar.contactLabel}
             </Link>
             <Link href={`/${locale}/admin`} className="text-navy-700 hover:text-amber-400">

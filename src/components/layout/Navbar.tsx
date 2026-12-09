@@ -318,7 +318,7 @@ export function Navbar({ locale }: { locale: Locale }) {
             aria-controls="mobile-navigation-menu"
             aria-label={isMobileOpen ? dict.a11y.closeMenu : dict.a11y.openMenu}
             onClick={() => setIsMobileOpen((open) => !open)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-[#222222] hover:bg-amber-50 lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#222222] hover:bg-amber-50 lg:hidden"
           >
             {isMobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
