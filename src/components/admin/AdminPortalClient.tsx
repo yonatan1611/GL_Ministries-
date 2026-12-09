@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LockKeyhole, Sparkles } from "lucide-react";
+import { Eye, EyeOff, Flame, Loader2, LockKeyhole, Mail } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
+import { CONTACT_EMAILS } from "@/lib/env";
 import type { Locale } from "@/lib/utils";
 import type {
   BookOrderRecord,
@@ -46,12 +47,6 @@ export interface AdminSnapshot {
   heroClips: HeroMontageClip[];
 }
 
-/** The real, documented default passcode (`src/lib/adminAuth.ts` /
- *  `ADMIN_PASSCODE` in `src/lib/env.server.ts`) — shown as a 1-click
- *  demo sign-in button so a client reviewing the dashboard doesn't
- *  need to be told or retype it. */
-const DEMO_PASSCODE = "2026";
-
 /**
  * Passcode-gated Ministry Admin Portal shell — login form (with a
  * 1-click demo sign-in), the single aggregated `GET /api/admin/data`
@@ -70,6 +65,7 @@ export function AdminPortalClient({
   const dict = getDictionary(locale);
   const [isAuthenticated, setIsAuthenticated] = useState(initialAuthenticated);
   const [passcode, setPasscode] = useState("");
+  const [showPasscode, setShowPasscode] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [snapshot, setSnapshot] = useState<AdminSnapshot | null>(null);
@@ -132,53 +128,83 @@ export function AdminPortalClient({
 
   if (!isAuthenticated) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-14">
+      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-navy-950 px-4 py-14">
+        {/* Ambient brand-color glow — same dark "stage" surface as the
+            rest of the Admin Portal, dressed up for the one screen a
+            visitor can reach without a session. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(37,99,235,0.16),transparent_55%),radial-gradient(circle_at_85%_85%,rgba(27,54,93,0.35),transparent_55%)]"
+        />
+
         <form
           onSubmit={handleLogin}
-          className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 shadow-sm"
+          className="relative w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 shadow-2xl sm:p-10"
         >
-          <div className="flex items-center gap-2 text-navy-900">
-            <LockKeyhole className="h-5 w-5 text-amber-600" aria-hidden="true" />
+          <div className="flex flex-col items-center text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#1B365D] to-[#2563EB] text-white shadow-md">
+              <Flame className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <span className="mt-3 font-crest text-sm font-bold tracking-[0.15em] text-navy-900">
+              GOSPEL LIGHT
+            </span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-amber-700">
+              MINISTRIES INTERNATIONAL
+            </span>
+          </div>
+
+          <div className="my-6 h-px bg-slate-200" />
+
+          <div className="flex items-center justify-center gap-2 text-navy-900">
+            <LockKeyhole className="h-4 w-4 text-amber-600" aria-hidden="true" />
             <h1 className="font-display text-lg font-bold">{dict.admin.loginTitle}</h1>
           </div>
-          <p className="mt-2 text-sm text-slate-600">{dict.admin.loginSubtitle}</p>
+          <p className="mt-2 text-center text-sm text-slate-600">{dict.admin.loginSubtitle}</p>
 
-          <label htmlFor="admin-passcode" className="mb-1 mt-5 block text-xs font-medium text-slate-600">
+          <label htmlFor="admin-passcode" className="mb-1 mt-6 block text-xs font-medium text-slate-600">
             {dict.admin.passcodeLabel}
           </label>
-          <input
-            id="admin-passcode"
-            type="password"
-            autoComplete="off"
-            value={passcode}
-            onChange={(e) => setPasscode(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
-          />
-          {loginError && <p className="mt-2 text-xs text-red-600">{loginError}</p>}
+          <div className="relative">
+            <input
+              id="admin-passcode"
+              type={showPasscode ? "text" : "password"}
+              autoComplete="off"
+              autoFocus
+              value={passcode}
+              onChange={(e) => setPasscode(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-10 text-sm transition focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/10"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPasscode((visible) => !visible)}
+              aria-label={showPasscode ? dict.admin.hidePasscodeAria : dict.admin.showPasscodeAria}
+              className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 transition hover:text-slate-600"
+            >
+              {showPasscode ? (
+                <EyeOff className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Eye className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+          {loginError && <p className="mt-2 text-xs font-medium text-red-600">{loginError}</p>}
 
           <button
             type="submit"
             disabled={isLoggingIn || passcode.length === 0}
-            className="mt-5 w-full rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-50"
           >
+            {isLoggingIn && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {dict.admin.loginButton}
           </button>
 
-          <div className="my-4 flex items-center gap-3 text-xs text-slate-400">
-            <span className="h-px flex-1 bg-slate-200" />
-            or
-            <span className="h-px flex-1 bg-slate-200" />
-          </div>
-
-          <button
-            type="button"
-            onClick={() => submitPasscode(DEMO_PASSCODE)}
-            disabled={isLoggingIn}
-            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-blue-300 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-800 hover:bg-blue-100 disabled:opacity-60"
+          <a
+            href={`mailto:${CONTACT_EMAILS.addis}`}
+            className="mt-6 flex items-center justify-center gap-1.5 text-xs text-slate-500 transition hover:text-slate-700"
           >
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-            1-Click Demo Admin Login (PIN: {DEMO_PASSCODE})
-          </button>
+            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+            {dict.admin.loginHelpText}
+          </a>
         </form>
       </main>
     );

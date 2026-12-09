@@ -608,6 +608,9 @@ export interface UiDictionary {
     passcodeLabel: string;
     loginButton: string;
     loginError: string;
+    loginHelpText: string;
+    showPasscodeAria: string;
+    hidePasscodeAria: string;
     logoutButton: string;
     footerLinkLabel: string;
     tabDonations: string;
@@ -1310,6 +1313,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       passcodeLabel: "Passcode",
       loginButton: "Sign In",
       loginError: "Incorrect passcode. Please try again.",
+      loginHelpText: "Having trouble signing in? Contact the ministry office.",
+      showPasscodeAria: "Show passcode",
+      hidePasscodeAria: "Hide passcode",
       logoutButton: "Sign Out",
       footerLinkLabel: "Admin Portal",
       tabDonations: "Donations",
@@ -1997,6 +2003,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       passcodeLabel: "የይለፍ ኮድ",
       loginButton: "ግባ",
       loginError: "የተሳሳተ የይለፍ ኮድ። እንደገና ይሞክሩ።",
+      loginHelpText: "ለመግባት ችግር ገጥሞዎታል? የአገልግሎቱን ቢሮ ያግኙ።",
+      showPasscodeAria: "የይለፍ ኮድ አሳይ",
+      hidePasscodeAria: "የይለፍ ኮድ ደብቅ",
       logoutButton: "ውጣ",
       footerLinkLabel: "የአስተዳደር መግቢያ",
       tabDonations: "ልገሳዎች",
