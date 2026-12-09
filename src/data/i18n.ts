@@ -61,11 +61,21 @@ export interface UiDictionary {
   };
   hero: {
     badge: string;
+    /** Shorter version of `badge` shown on mobile's plain eyebrow line
+     *  (no pill/border there, so it doesn't need to carry the full
+     *  church name). */
+    badgeMobile: string;
     headline: string;
     subtitle: string;
     ctaPrimary: string;
     ctaSecondary: string;
     ctaWatch: string;
+    /** Mobile hero's primary button label when a channel is live. */
+    ctaWatchLiveShort: string;
+    /** Mobile hero's primary button label otherwise. */
+    ctaWatchLatestShort: string;
+    /** Mobile hero's secondary button label. */
+    ctaPlanVisitShort: string;
     slideAriaTemplate: string;
     prevSlideAria: string;
     nextSlideAria: string;
@@ -707,12 +717,16 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     hero: {
       badge: "Gospel Light International Church • Washington, D.C.",
+      badgeMobile: "Washington, D.C. · Sundays",
       headline: "A Sanctuary of Worship, Prayer & Truth in the Nation's Capital",
       subtitle:
         "Gathering every Sunday in Washington, D.C. and connecting 32 branch churches across Ethiopia in the love of Christ.",
       ctaPrimary: "Donate Now",
       ctaSecondary: "Prayer Requests",
       ctaWatch: "Watch Latest Washington, D.C. Service",
+      ctaWatchLiveShort: "Watch Live",
+      ctaWatchLatestShort: "Watch Latest",
+      ctaPlanVisitShort: "Plan a Visit",
       slideAriaTemplate: "Slide {n} of {total}",
       prevSlideAria: "Previous slide",
       nextSlideAria: "Next slide",
@@ -1412,11 +1426,15 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     hero: {
       badge: "የወንጌል ብርሃን ዓለም አቀፍ ቤተክርስቲያን • ዋሽንግተን ዲሲ",
+      badgeMobile: "ዋሽንግተን ዲሲ · እሁድ",
       headline: "በዋሽንግተን ዲሲ የአምልኮ፣ የጸሎት እና የእውነት መቅደስ",
       subtitle: "በዋሽንግተን ዲሲ እና በኢትዮጵያ በሚገኙ 32 አጥቢያዎች በክርስቶስ ፍቅር የምንሰበሰብ ቤተሰብ።",
       ctaPrimary: "አሁን ይለግሱ",
       ctaSecondary: "የጸሎት ጥያቄ ያቅርቡ",
       ctaWatch: "የቅርብ ጊዜውን የዋሽንግተን ዲሲ አገልግሎት ይከታተሉ",
+      ctaWatchLiveShort: "ቀጥታ ይከታተሉ",
+      ctaWatchLatestShort: "የቅርብ ጊዜውን ይመልከቱ",
+      ctaPlanVisitShort: "ጉብኝት ያቅዱ",
       slideAriaTemplate: "ስላይድ {n} ከ{total}",
       prevSlideAria: "ያለፈው ስላይድ",
       nextSlideAria: "የሚቀጥለው ስላይድ",

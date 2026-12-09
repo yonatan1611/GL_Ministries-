@@ -63,6 +63,30 @@
     animation: hero-ken-burns 18s ease-in-out infinite alternate;
   }
 
+  /* Below md: a smaller, slower pan — the full-strength zoom above is
+     tuned for a large desktop canvas and reads as distractingly fast
+     cropping on a phone-sized hero. */
+  @media (max-width: 767px) {
+    @keyframes hero-ken-burns-mobile {
+      0% {
+        transform: scale(1) translate(0, 0);
+      }
+      100% {
+        transform: scale(1.05) translate(-0.5%, -0.5%);
+      }
+    }
+    .animate-hero-ken-burns {
+      animation-name: hero-ken-burns-mobile;
+      animation-duration: 26s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-hero-ken-burns {
+      animation: none;
+    }
+  }
+
   /* Hides the scrollbar on horizontally swipeable chip/pill strips
      (filter tabs, background switchers) while leaving native touch
      scrolling intact. */

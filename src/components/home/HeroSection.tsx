@@ -71,17 +71,21 @@ interface NetworkInformationLike {
 /**
  * Cinema-grade Media Hero: a local Ken Burns photo crossfade under a
  * self-hosted, muted 5-clip montage (`hero-montage.mp4` — see
- * `scripts/build-hero-montage.sh`), with an automatic ambient-YouTube
- * fallback if the local clip ever fails to load. The montage plays at
- * full opacity in its true, natural color — only a light, neutral
- * black scrim (never a color-washing overlay) sits over it, with the
- * headline/subtitle carrying their own drop-shadow for legibility —
- * behind a single centered welcome: one quiet pill, one dignified
- * headline (one gentle `BlurText` entrance, no flashing or orbiting
- * effects), a short subtitle, and two calm buttons plus one quiet
- * watch link — the detailed sanctuary/leadership/network content that
- * used to crowd this section now lives in the `HeroBottomInfoStrip`
- * below and the `#visit-dc` section just past the fold.
+ * `scripts/build-hero-montage.sh`, desktop/md+ only — see `allowVideo`
+ * below), with an automatic ambient-YouTube fallback if the local clip
+ * ever fails to load.
+ *
+ * Desktop (md+): one centered welcome — a quiet pill, a dignified
+ * headline, a short subtitle, two calm buttons (Prayer Requests /
+ * Donate Now), and one quiet watch link — unchanged from before.
+ *
+ * Mobile (below md): deliberately lighter, so the video/slides stay
+ * mostly uncovered — content is bottom-aligned behind a gradient
+ * (not a full overlay) over just the bottom ~60%, with a plain text
+ * eyebrow (no pill), a shorter/smaller headline, no subtitle, and one
+ * row of two compact buttons ("Watch Live"/"Watch Latest" + "Plan a
+ * Visit") replacing the Prayer/Donate pair, which already live in the
+ * fixed bottom nav on mobile.
  */
 export function HeroSection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -97,8 +101,26 @@ export function HeroSection({ locale }: { locale: Locale }) {
   const [showYoutubeFallback, setShowYoutubeFallback] = useState(false);
   const [chapterIndex, setChapterIndex] = useState(0);
   const [openClipEmbedUrl, setOpenClipEmbedUrl] = useState<string | null>(null);
+  const [isLive, setIsLive] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const activeClip = HERO_MONTAGE_CLIPS[chapterIndex];
+
+  // Drives the mobile hero's primary button label ("Watch Live" vs
+  // "Watch Latest") — same check the Sermons page's Live tab polls.
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/youtube/live")
+      .then((response) => response.json())
+      .then((result) => {
+        if (!cancelled && result?.success) setIsLive(Boolean(result.data?.isLiveNow));
+      })
+      .catch(() => {
+        // Label just falls back to "Watch Latest" — not worth surfacing.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Advance the Ken Burns photo crossfade every 6s.
   useEffect(() => {
@@ -176,7 +198,8 @@ export function HeroSection({ locale }: { locale: Locale }) {
   return (
     <section className="relative bg-[#091528] text-white">
       {/* Media + content wrapper, sized to the hero's own content
-          height (the `min-h-[78vh]` block below) — NOT the full
+          height (the `min-h-[78svh]`/`md:min-h-[78vh]` block below) —
+          NOT the full
           `<section>`, which also contains `HeroBottomInfoStrip`. Scoping
           it this way keeps the "now showing" pill's `bottom-4` pinned
           to the bottom of the video itself, instead of being pushed
@@ -256,11 +279,16 @@ export function HeroSection({ locale }: { locale: Locale }) {
           </div>
         )}
 
-        {/* Light, neutral charcoal scrim — just enough for text
-            legibility, without color-washing the real footage behind
-            it. The headline/subtitle carry their own drop-shadow
-            (below) rather than leaning on a heavier, bluer overlay. */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/25 to-black/55" />
+        {/* Mobile-only: a bottom-anchored gradient instead of a full
+            overlay, so the top ~40% of the video/slides stays
+            completely clear — content is bottom-aligned now, so
+            that's the only part that ever needs legibility help. */}
+        <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-black/80 via-black/40 to-transparent md:hidden" />
+
+        {/* Desktop-only: original light, neutral charcoal scrim — just
+            enough for text legibility, without color-washing the real
+            footage behind it. */}
+        <div className="absolute inset-0 hidden bg-gradient-to-b from-black/35 via-black/25 to-black/55 md:block" />
 
         {/* Whisper-quiet "now showing" chapter pill — clicking it opens
             the exact source YouTube video for the clip currently in
@@ -273,28 +301,55 @@ export function HeroSection({ locale }: { locale: Locale }) {
                 getYoutubeAutoplayEmbedUrl(activeClip.youtubeId, timestampToSeconds(activeClip.startTime))
               )
             }
-            className="absolute bottom-4 right-4 z-10 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-300/80 backdrop-blur-sm transition hover:bg-white/10 hover:text-white"
+            className="absolute bottom-4 right-4 z-10 hidden rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-300/80 backdrop-blur-sm transition hover:bg-white/10 hover:text-white md:block"
           >
             {activeClip.label}
           </button>
         )}
       </div>
 
-      {/* Centered, open, sanctuary-style welcome */}
-      <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:py-28 lg:py-36">
-        <span className="mb-6 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200 backdrop-blur-md">
+      {/* Mobile: bottom-aligned, left-text, short content so the top
+          ~half of the video/slides stays clear. Desktop (md+):
+          unchanged — centered, full copy, original spacing. */}
+      <div className="relative z-10 mx-auto flex min-h-[78svh] max-w-4xl flex-col items-start justify-end px-4 pb-8 text-left md:min-h-[78vh] md:items-center md:justify-center md:py-28 md:pb-0 md:text-center lg:py-36">
+        {/* Mobile-only plain eyebrow (no pill/border) */}
+        <span className="mb-2 text-xs uppercase tracking-[0.2em] text-white/80 md:hidden">
+          {dict.hero.badgeMobile}
+        </span>
+        {/* Desktop-only pill, unchanged */}
+        <span className="mb-6 hidden rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200 backdrop-blur-md md:inline-block">
           {dict.hero.badge}
         </span>
 
-        <h1 className="mb-6 font-display text-3xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] sm:text-4xl lg:text-5xl">
+        <h1 className="mb-6 line-clamp-3 text-balance font-display text-[28px] font-bold leading-tight tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] md:line-clamp-none md:text-center md:text-4xl md:leading-[1.15] md:drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] lg:text-5xl">
           <BlurText text={dict.hero.headline} animateBy="words" direction="top" delay={60} duration={0.8} />
         </h1>
 
-        <p className="mb-10 max-w-2xl text-xs font-normal leading-relaxed text-slate-200/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] sm:text-base">
+        <p className="mb-10 hidden max-w-2xl text-xs font-normal leading-relaxed text-slate-200/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] md:block sm:text-base">
           {dict.hero.subtitle}
         </p>
 
-        <div className="flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
+        {/* Mobile-only: one row, two auto-width buttons. Prayer/Give
+            already live in the fixed bottom nav on mobile. */}
+        <div className="flex gap-3 md:hidden">
+          <button
+            type="button"
+            onClick={() => setIsWatchOpen(true)}
+            className="flex min-h-11 touch-manipulation items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-5 py-2.5 text-center text-sm font-semibold leading-snug text-white shadow-lg transition active:scale-[0.98]"
+          >
+            <PlayCircle className="h-4 w-4" aria-hidden="true" />
+            {isLive ? dict.hero.ctaWatchLiveShort : dict.hero.ctaWatchLatestShort}
+          </button>
+          <Link
+            href={`/${locale}#visit-dc`}
+            className="flex min-h-11 touch-manipulation items-center justify-center rounded-full border border-white/60 bg-white/10 px-5 py-2.5 text-center text-sm font-semibold leading-snug text-white backdrop-blur-sm transition active:scale-[0.98]"
+          >
+            {dict.hero.ctaPlanVisitShort}
+          </Link>
+        </div>
+
+        {/* Desktop-only: original Prayer Requests / Donate Now pair */}
+        <div className="hidden w-full flex-col items-center justify-center gap-4 md:flex md:w-auto md:flex-row">
           <Magnet padding={40} magnetStrength={3} className="w-full sm:w-auto">
             <button
               type="button"
@@ -314,10 +369,12 @@ export function HeroSection({ locale }: { locale: Locale }) {
           </Magnet>
         </div>
 
+        {/* Desktop-only: original "Watch Latest..." link (mobile's
+            primary button already covers this). */}
         <button
           type="button"
           onClick={() => setIsWatchOpen(true)}
-          className="mt-5 inline-flex items-center gap-2 text-sm text-slate-300 transition-colors hover:text-white"
+          className="mt-5 hidden items-center gap-2 text-sm text-slate-300 transition-colors hover:text-white md:inline-flex"
         >
           <PlayCircle className="h-4 w-4" aria-hidden="true" />
           {dict.hero.ctaWatch}
