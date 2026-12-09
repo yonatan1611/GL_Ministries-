@@ -717,10 +717,21 @@ export async function markPrayerProcessedByStaff(id: string): Promise<PrayerRequ
 // Admin Portal)
 // ---------------------------------------------------------------------------
 
+/** An event with no `endDate` (saved before that field existed, or
+ *  left blank) is never auto-hidden — only one with a real, parseable
+ *  `endDate` strictly before today gets dropped. Compared at midnight
+ *  UTC so an event ending "today" still shows all day. */
+function isEventStillUpcoming(event: MinistryEvent): boolean {
+  if (!event.endDate) return true;
+  const end = new Date(`${event.endDate}T23:59:59Z`);
+  if (Number.isNaN(end.getTime())) return true;
+  return end.getTime() >= Date.now();
+}
+
 export async function listEvents(): Promise<MinistryEvent[]> {
   await ensureReady();
   const rows = await query<{ data: MinistryEvent }>(`SELECT data FROM events`);
-  return rows.map((r) => r.data);
+  return rows.map((r) => r.data).filter(isEventStillUpcoming);
 }
 
 export async function insertEvent(record: Omit<MinistryEvent, "id"> & { id?: string }): Promise<MinistryEvent> {

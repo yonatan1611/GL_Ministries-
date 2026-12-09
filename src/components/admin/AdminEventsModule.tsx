@@ -16,6 +16,7 @@ type FormState = {
   titleAm: string;
   dateRangeEn: string;
   dateRangeAm: string;
+  endDate: string;
   locationEn: string;
   locationAm: string;
   category: (typeof EVENT_CATEGORIES)[number];
@@ -30,6 +31,7 @@ const EMPTY_FORM: FormState = {
   titleAm: "",
   dateRangeEn: "",
   dateRangeAm: "",
+  endDate: "",
   locationEn: "",
   locationAm: "",
   category: EVENT_CATEGORIES[0],
@@ -272,6 +274,22 @@ export function AdminEventsModule({
           {field("titleAm", "Title (Amharic)")}
           {field("dateRangeEn", "Date Range (English)")}
           {field("dateRangeAm", "Date Range (Amharic)")}
+          <div>
+            <label htmlFor="admin-event-endDate" className="mb-1 block text-xs font-medium text-slate-600">
+              Last Day of Event (hides it from the homepage once past)
+            </label>
+            <input
+              id="admin-event-endDate"
+              type="date"
+              value={form.endDate}
+              onChange={(e) => setForm((f) => ({ ...f, endDate: e.target.value }))}
+              className={cn(
+                "w-full rounded-lg border px-3 py-2 text-sm",
+                errors.endDate ? "border-red-500" : "border-slate-300"
+              )}
+            />
+            {errors.endDate && <p className="mt-1 text-xs text-red-600">{errors.endDate}</p>}
+          </div>
           {field("locationEn", "Location (English) — e.g. Washington, D.C. Sanctuary")}
           {field("locationAm", "Location (Amharic)")}
           <div>

@@ -24,6 +24,8 @@ type FormState = {
   synopsisAm: string;
   topics: string;
   isMonthlySpecialOffer: boolean;
+  monthlyOfferStartDate: string;
+  monthlyOfferEndDate: string;
   inStock: boolean;
 };
 
@@ -41,6 +43,8 @@ const EMPTY_FORM: FormState = {
   synopsisAm: "",
   topics: "",
   isMonthlySpecialOffer: false,
+  monthlyOfferStartDate: "",
+  monthlyOfferEndDate: "",
   inStock: true,
 };
 
@@ -59,6 +63,8 @@ function toForm(book: Book): FormState {
     synopsisAm: book.synopsisAm,
     topics: book.topics.join(", "),
     isMonthlySpecialOffer: Boolean(book.isMonthlySpecialOffer),
+    monthlyOfferStartDate: book.monthlyOfferStartDate ?? "",
+    monthlyOfferEndDate: book.monthlyOfferEndDate ?? "",
     inStock: book.inStock !== false,
   };
 }
@@ -237,6 +243,8 @@ export function AdminBooksModule({
         .map((t) => t.trim())
         .filter(Boolean),
       isMonthlySpecialOffer: form.isMonthlySpecialOffer,
+      monthlyOfferStartDate: form.monthlyOfferStartDate || undefined,
+      monthlyOfferEndDate: form.monthlyOfferEndDate || undefined,
       inStock: form.inStock,
     };
 
@@ -572,6 +580,38 @@ export function AdminBooksModule({
                 />
                 Feature this book as the &quot;Monthly Partner Special Offer&quot; on the Homepage &amp; Give Page
               </label>
+            </div>
+
+            {form.isMonthlySpecialOffer && (
+              <div className="mt-3 grid grid-cols-1 gap-3 rounded-lg bg-slate-50 p-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="admin-book-offer-start" className="mb-1 block text-xs font-medium text-slate-600">
+                    Offer Starts (optional — blank means always, until it ends)
+                  </label>
+                  <input
+                    id="admin-book-offer-start"
+                    type="date"
+                    value={form.monthlyOfferStartDate}
+                    onChange={(e) => setForm((f) => ({ ...f, monthlyOfferStartDate: e.target.value }))}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="admin-book-offer-end" className="mb-1 block text-xs font-medium text-slate-600">
+                    Offer Ends (optional — blank means it never auto-expires)
+                  </label>
+                  <input
+                    id="admin-book-offer-end"
+                    type="date"
+                    value={form.monthlyOfferEndDate}
+                    onChange={(e) => setForm((f) => ({ ...f, monthlyOfferEndDate: e.target.value }))}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="mt-4 flex flex-wrap items-center gap-4">
               <label className="flex items-center gap-2 text-sm text-slate-700">
                 <input
                   type="checkbox"

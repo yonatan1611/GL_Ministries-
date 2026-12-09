@@ -109,6 +109,15 @@ export interface Book {
   /** Highlighted as this month's Partner Resource Offer on `/give` and
    *  in the footer — at most one book should carry this at a time. */
   isMonthlySpecialOffer?: boolean;
+  /** ISO `YYYY-MM-DD` validity window for `isMonthlySpecialOffer` — the
+   *  homepage banner only shows the flagged book while today falls
+   *  inside this range, so a stale flag left on from a past month
+   *  never silently keeps showing. Both optional: either bound left
+   *  blank is treated as open-ended on that side, and a book with
+   *  neither bound set (the pre-existing behavior) always shows
+   *  whenever flagged. */
+  monthlyOfferStartDate?: string;
+  monthlyOfferEndDate?: string;
   /** Defaults to `true` when absent — set `false` from the Admin
    *  Portal to hide a title from checkout without deleting it. */
   inStock?: boolean;
@@ -237,6 +246,12 @@ export interface MinistryEvent {
   titleAm: string;
   dateRangeEn: string;
   dateRangeAm: string;
+  /** ISO `YYYY-MM-DD` — the last day of the event, used to drop it
+   *  from the public homepage list once it's passed. Optional so an
+   *  event saved before this field existed (or missing it entirely)
+   *  is never silently hidden — only an event with a real, past
+   *  `endDate` gets filtered out. */
+  endDate?: string;
   locationEn: string;
   locationAm: string;
   category: "Conference" | "Revival" | "Leadership" | "Youth & Worship";

@@ -31,7 +31,17 @@ export function UpcomingEventsSection({ locale }: { locale: Locale }) {
   // Seeded with the static list so there's no empty-state flash before
   // the live fetch lands — the DB starts seeded from this same array,
   // so they match until an admin adds a new event.
-  const [events, setEvents] = useState<MinistryEvent[]>(UPCOMING_EVENTS_2026);
+  // Mirrors `isEventStillUpcoming` in `src/lib/db.ts` — this component
+  // can't import server-only db code, and the static seed list below
+  // is only ever the initial paint before `GET /api/events` (which
+  // applies that same filter server-side) lands.
+  const [events, setEvents] = useState<MinistryEvent[]>(() =>
+    UPCOMING_EVENTS_2026.filter((event) => {
+      if (!event.endDate) return true;
+      const end = new Date(`${event.endDate}T23:59:59Z`);
+      return Number.isNaN(end.getTime()) || end.getTime() >= Date.now();
+    })
+  );
 
   async function refreshCounts() {
     try {

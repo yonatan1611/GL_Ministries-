@@ -25,7 +25,13 @@ export async function MonthlyResourceOffer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
 
   const books = await listBooks();
-  const found = books.find((book) => book.isMonthlySpecialOffer);
+  const today = new Date().toISOString().slice(0, 10);
+  const found = books.find(
+    (book) =>
+      book.isMonthlySpecialOffer &&
+      (!book.monthlyOfferStartDate || book.monthlyOfferStartDate <= today) &&
+      (!book.monthlyOfferEndDate || book.monthlyOfferEndDate >= today)
+  );
   if (!found) return null;
   const offerBook = found;
 

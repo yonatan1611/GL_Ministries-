@@ -374,6 +374,14 @@ export const newEventSchema = z.object({
   titleAm: sanitizedString(2, 160),
   dateRangeEn: sanitizedString(2, 120),
   dateRangeAm: sanitizedString(2, 120),
+  /** ISO `YYYY-MM-DD`, the event's last day — drives the homepage's
+   *  past-event filter. Optional: an event saved without one is never
+   *  auto-hidden, just never auto-filtered either. */
+  endDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD.")
+    .optional()
+    .or(z.literal("")),
   locationEn: sanitizedString(2, 160),
   locationAm: sanitizedString(2, 160),
   category: z.enum(EVENT_CATEGORIES),
@@ -462,6 +470,16 @@ export const newBookSchema = z.object({
   synopsisAm: sanitizedString(0, 4000).optional(),
   topics: z.array(sanitizedString(1, 60)).max(12).optional(),
   isMonthlySpecialOffer: z.boolean().optional(),
+  monthlyOfferStartDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD.")
+    .optional()
+    .or(z.literal("")),
+  monthlyOfferEndDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD.")
+    .optional()
+    .or(z.literal("")),
   inStock: z.boolean().optional(),
 });
 
