@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MINISTRY_IMAGES } from "@/data/social-media";
 import { cn } from "@/lib/utils";
 
@@ -27,18 +27,26 @@ export function BookCoverImage({
   fill?: boolean;
   className?: string;
 }) {
-  const [currentSrc, setCurrentSrc] = useState(src);
+  // A falsy/empty `src` (an older record saved before a cover image
+  // was required, or a field blanked out some other way) must never
+  // reach the <img> tag below: the browser resolves `src=""` against
+  // the current page URL and requests *that* as an image, which CSP's
+  // img-src then (correctly) blocks. `hasErrored` resets whenever the
+  // `src` prop itself changes, so a fresh (valid) src on an already-
+  // mounted instance gets a real chance instead of being stuck on a
+  // previous src's fallback.
+  const [hasErrored, setHasErrored] = useState(false);
+  useEffect(() => setHasErrored(false), [src]);
+  const effectiveSrc = !src || hasErrored ? MINISTRY_IMAGES.localFallback : src;
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={currentSrc}
+      src={effectiveSrc}
       alt={alt}
       loading="lazy"
       className={cn(fill && "absolute inset-0 h-full w-full", className)}
-      onError={() => {
-        if (currentSrc !== MINISTRY_IMAGES.localFallback) setCurrentSrc(MINISTRY_IMAGES.localFallback);
-      }}
+      onError={() => setHasErrored(true)}
     />
   );
 }
