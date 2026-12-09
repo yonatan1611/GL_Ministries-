@@ -1,8 +1,19 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { findBookOrder, findDonation, listBooks } from "@/lib/db";
 import { generateBookCertificatePdf } from "@/lib/pdfGenerator";
 import { rateLimitGuard, serverErrorResponse } from "@/lib/api/guards";
 import { RATE_LIMIT_PRESETS } from "@/lib/security/rate-limit";
+
+/** Constant-time token comparison — the download token is a bearer
+ *  capability (see `generateSecureToken()`), so it's worth comparing
+ *  the same way the Admin Portal's session cookie is. */
+function tokensMatch(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, "utf-8");
+  const bufB = Buffer.from(b, "utf-8");
+  if (bufA.length !== bufB.length) return false;
+  return timingSafeEqual(bufA, bufB);
+}
 
 /**
  * Serves a real, dynamically generated PDF for a purchased eBook.
@@ -43,7 +54,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ book
     if (orderNumber && token) {
       const order = await findBookOrder({ orderNumber });
       const item = order?.items.find(
-        (candidate) => candidate.bookId === bookId && candidate.format === "PDF" && candidate.downloadToken === token
+        (candidate) =>
+          candidate.bookId === bookId &&
+          candidate.format === "PDF" &&
+          candidate.downloadToken !== undefined &&
+          tokensMatch(candidate.downloadToken, token)
       );
       if (order && order.paymentStatus === "completed" && item) {
         authorized = true;

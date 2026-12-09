@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { bookOrderSchema, updateBookOrderFulfillmentSchema } from "@/lib/validations";
 import { RATE_LIMIT_PRESETS } from "@/lib/security/rate-limit";
 import { rateLimitGuard, readJsonBody, serverErrorResponse, validateBody } from "@/lib/api/guards";
-import { generateReferenceCode } from "@/lib/referenceCode";
+import { generateReferenceCode, generateSecureToken } from "@/lib/referenceCode";
 import { isSupportedLocale } from "@/lib/utils";
 import { hasAdminSession } from "@/lib/adminAuth";
 import { insertBookOrder, listBooks, updateBookOrder, type BookOrderItem } from "@/lib/db";
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
         format: item.format,
         quantity: item.quantity,
         unitPriceUsd,
-        downloadToken: item.format === "PDF" ? generateReferenceCode("DL") : undefined,
+        downloadToken: item.format === "PDF" ? generateSecureToken() : undefined,
       };
     });
 

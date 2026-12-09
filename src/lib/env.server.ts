@@ -33,10 +33,15 @@ const serverEnvSchema = z.object({
   STRIPE_WEBHOOK_SECRET: z.string().optional().default(""),
 
   // Ministry Admin Portal passcode (`/[locale]/admin`). Demo default
-  // `2026` — override in production via `.env`. Never exposed to the
-  // client: only used server-side to verify `/api/admin/login` and to
-  // sign the admin session cookie.
-  ADMIN_PASSCODE: z.string().min(1).default("2026"),
+  // `2026` for local development only — required in production (like
+  // STRIPE_SECRET_KEY above) so a deployment can never silently fall
+  // back to the publicly-documented default passcode. Never exposed to
+  // the client: only used server-side to verify `/api/admin/login` and
+  // to sign the admin session cookie.
+  ADMIN_PASSCODE: requiredInProd(
+    z.string().min(1, "ADMIN_PASSCODE is required in production"),
+    "2026"
+  ),
 
   // YouTube Data API v3 key — optional. Without it, `youtube-sync.ts`
   // falls back to each channel's free public RSS feed for new-upload
