@@ -133,17 +133,21 @@ export const FACEBOOK_PAGE_URL =
   process.env.NEXT_PUBLIC_FACEBOOK_PAGE_URL ?? FACEBOOK_PAGES.washingtonDc.url;
 export const FACEBOOK_PAGE_PICTURE_URL = FACEBOOK_PAGES.washingtonDc.pictureUrl;
 
-/** Authentic ministry photographs, hotlinked from the ministry's own
- *  live WordPress media library and YouTube thumbnails. See
- *  `MinistryImage` for the resilient fallback wrapper every usage goes
- *  through — these hosts are outside our control and can be slow/down. */
+/** Authentic ministry photographs. The former `glministries.org`
+ *  (legacy WordPress) hotlinks were downloaded and are now self-hosted
+ *  under `public/images/hero/` — that domain now 301-redirects every
+ *  request (even sub-resource image loads) to `www.glministries.org`
+ *  as part of the Railway migration, which broke all of them. YouTube
+ *  thumbnails are still hotlinked (that host is stable and not ours to
+ *  lose); see `MinistryImage` for the resilient fallback wrapper those
+ *  still go through. */
 export const MINISTRY_IMAGES = {
-  apostleDanielPortrait: "https://glministries.org/wp-content/uploads/2020/05/Pastor_300x209.png",
+  apostleDanielPortrait: "/images/hero/apostle-daniel-portrait.png",
   apostleDanielPreachingHd: "https://i.ytimg.com/vi/oLx8cvN83w4/hqdefault.jpg",
-  pastorAberhamPortrait: "https://glministries.org/wp-content/uploads/2022/01/IMG-3452-1024x768.jpeg",
-  historyRevival1970s: "https://glministries.org/wp-content/uploads/2020/05/old4-1-300x209.jpg",
-  eastShowaSynodBadge: "https://glministries.org/wp-content/uploads/2020/05/East_Showa_300x300.png",
-  bookHearingGodsVoiceCover: "https://glministries.org/wp-content/uploads/2020/05/glm-book2.png",
+  pastorAberhamPortrait: "/images/hero/pastor-aberham-dc.jpg",
+  historyRevival1970s: "/images/hero/history-revival-1970s.jpg",
+  eastShowaSynodBadge: "/images/hero/east-showa-synod-badge.png",
+  bookHearingGodsVoiceCover: "/images/hero/book-hearing-gods-voice-cover.png",
   sanctuaryWorshipChoir: "https://i.ytimg.com/vi/rwRtlhY3mW8/hqdefault.jpg",
   crusadeRevivalGathering: "https://i.ytimg.com/vi/FvnQFVRwdLs/hqdefault.jpg",
   pastoralTimeBanner: "https://i.ytimg.com/vi/-ilsw36Mh8E/hqdefault.jpg",

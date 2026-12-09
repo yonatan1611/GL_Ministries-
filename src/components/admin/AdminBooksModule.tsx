@@ -543,7 +543,7 @@ export function AdminBooksModule({
                   <Upload className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
                   <input
                     type="text"
-                    placeholder="Paste an image URL, e.g. https://glministries.org/wp-content/uploads/...png"
+                    placeholder="Paste an image URL, e.g. https://i.ytimg.com/vi/.../hqdefault.jpg"
                     value={form.coverImageUrl}
                     onChange={(e) => setForm((f) => ({ ...f, coverImageUrl: e.target.value }))}
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
