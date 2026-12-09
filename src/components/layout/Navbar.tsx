@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, Flame, Heart, MapPin, Menu, Phone, Search, X } from "lucide-react";
+import { ChevronDown, Heart, MapPin, Menu, Phone, Search, X } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import { DC_PHONE } from "@/data/locations";
 import { resolveSiteSearchHref } from "@/lib/siteSearch";
@@ -190,9 +191,14 @@ export function Navbar({ locale }: { locale: Locale }) {
     <header className="sticky top-0 z-40 border-t-2 border-amber-600 bg-white shadow-sm">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link href={`/${locale}`} className="flex min-w-0 items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1B365D] to-[#2563EB] text-white shadow-sm">
-            <Flame className="h-5 w-5" aria-hidden="true" />
-          </span>
+          <Image
+            src="/brand/glm-logo.jpg"
+            alt=""
+            width={44}
+            height={44}
+            priority
+            className="h-11 w-11 shrink-0 rounded-full object-cover shadow-sm ring-1 ring-black/5"
+          />
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="truncate font-crest text-lg font-bold tracking-[0.15em] text-[#1E1E1E] sm:text-xl">
               {locale === "am" ? dict.brand.name : "GOSPEL LIGHT"}

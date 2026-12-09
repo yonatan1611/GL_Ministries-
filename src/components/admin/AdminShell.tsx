@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   BarChart3,
   BookOpen,
   Calendar,
-  Church,
   Flame,
   Globe2,
   HandHeart,
@@ -186,9 +186,13 @@ export function AdminShell({
       <div className="flex h-full select-none flex-col">
         {/* Brand header — fixed at the top of the sidebar */}
         <div className="flex h-16 shrink-0 items-center gap-2.5 border-b border-slate-800/80 px-5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1B365D] to-[#2563EB] text-white">
-            <Church className="h-5 w-5" aria-hidden="true" />
-          </span>
+          <Image
+            src="/brand/glm-logo.jpg"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-white/10"
+          />
           <div className="min-w-0">
             <p className="truncate text-sm font-bold uppercase tracking-wide text-white">GLM Executive Admin</p>
             <p className="truncate text-[11px] text-slate-400">Washington, D.C. &amp; Global Synods</p>

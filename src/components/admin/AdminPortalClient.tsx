@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Eye, EyeOff, Flame, Loader2, LockKeyhole, Mail } from "lucide-react";
+import Image from "next/image";
+import { Eye, EyeOff, Loader2, LockKeyhole, Mail } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import { CONTACT_EMAILS } from "@/lib/env";
 import type { Locale } from "@/lib/utils";
@@ -142,9 +143,13 @@ export function AdminPortalClient({
           className="relative w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 shadow-2xl sm:p-10"
         >
           <div className="flex flex-col items-center text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#1B365D] to-[#2563EB] text-white shadow-md">
-              <Flame className="h-6 w-6" aria-hidden="true" />
-            </span>
+            <Image
+              src="/brand/glm-logo.jpg"
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 rounded-full object-cover shadow-md ring-2 ring-slate-100"
+            />
             <span className="mt-3 font-crest text-sm font-bold tracking-[0.15em] text-navy-900">
               GOSPEL LIGHT
             </span>
