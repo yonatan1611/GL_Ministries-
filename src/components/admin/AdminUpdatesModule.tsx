@@ -194,7 +194,7 @@ export function AdminUpdatesModule({
     const id = `admin-update-${key}`;
     return (
       <div>
-        <label htmlFor={id} className="mb-1 block text-xs font-medium text-slate-600">
+        <label htmlFor={id} className="mb-1 block text-xs font-medium text-ink-600">
           {label}
         </label>
         {isTextarea ? (
@@ -203,7 +203,7 @@ export function AdminUpdatesModule({
             rows={rows}
             value={value}
             onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
           />
         ) : (
           <input
@@ -211,7 +211,7 @@ export function AdminUpdatesModule({
             type="text"
             value={value}
             onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
           />
         )}
       </div>
@@ -224,13 +224,13 @@ export function AdminUpdatesModule({
 
       <div>
         <p className="text-sm font-semibold text-navy-900">Published Updates</p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-ink-500">
           The update marked <span className="font-semibold text-emerald-700">★ Pinned Lead Story</span> is shown as
           the #1 large story card on the homepage.
         </p>
 
         {sorted.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-500">Nothing here yet.</p>
+          <p className="mt-3 text-sm text-ink-500">Nothing here yet.</p>
         ) : (
           <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {sorted.map((update) => (
@@ -238,16 +238,16 @@ export function AdminUpdatesModule({
                 key={update.id}
                 className={cn(
                   "flex flex-col gap-3 rounded-xl border bg-white p-4 shadow-sm",
-                  update.isPinnedLeadStory ? "border-emerald-400 ring-1 ring-emerald-200" : "border-slate-200"
+                  update.isPinnedLeadStory ? "border-emerald-400 ring-1 ring-emerald-200" : "border-ink-200"
                 )}
               >
                 <div className="flex gap-3">
-                  <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-lg border border-amber-500/30 bg-navy-900">
+                  <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-lg border border-gold-500/30 bg-navy-900">
                     <BookCoverImage src={update.imageUrl} alt={update.titleEn} fill className="object-cover" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-navy-900">{update.titleEn}</p>
-                    <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">{update.summaryEn}</p>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-ink-500">{update.summaryEn}</p>
                   </div>
                 </div>
 
@@ -278,7 +278,7 @@ export function AdminUpdatesModule({
                   <button
                     type="button"
                     onClick={() => startEdit(update)}
-                    className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-ink-300 px-2.5 py-1.5 text-xs font-semibold text-ink-700 hover:bg-ivory-50"
                   >
                     <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                     Edit
@@ -299,17 +299,17 @@ export function AdminUpdatesModule({
         )}
       </div>
 
-      <form onSubmit={handleSubmit} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <form onSubmit={handleSubmit} className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-navy-900">
-            {editingId ? <Pencil className="h-4 w-4 text-amber-600" aria-hidden="true" /> : <Plus className="h-4 w-4 text-amber-600" aria-hidden="true" />}
+            {editingId ? <Pencil className="h-4 w-4 text-gold-600" aria-hidden="true" /> : <Plus className="h-4 w-4 text-gold-600" aria-hidden="true" />}
             {editingId ? "Edit Church Update" : "Publish New Church Update / Highlight"}
           </p>
           {editingId && (
             <button
               type="button"
               onClick={cancelEdit}
-              className="flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-700"
+              className="flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-700"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
               Cancel
@@ -319,39 +319,39 @@ export function AdminUpdatesModule({
 
         {/* Cover: upload, paste URL, or auto-pulled from a YouTube link below */}
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[auto_1fr]">
-          <div className="relative h-32 w-48 shrink-0 overflow-hidden rounded-lg border border-amber-500/30 bg-navy-900">
+          <div className="relative h-32 w-48 shrink-0 overflow-hidden rounded-lg border border-gold-500/30 bg-navy-900">
             {form.imageUrl ? (
               <BookCoverImage src={form.imageUrl} alt="Cover preview" fill className="object-cover" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-center text-[10px] text-amber-300">
+              <div className="flex h-full w-full items-center justify-center text-center text-[10px] text-gold-300">
                 No Cover Selected
               </div>
             )}
           </div>
           <div className="flex flex-col gap-2">
-            <label className="mb-1 block text-xs font-medium text-slate-600">Cover Photo</label>
+            <label className="mb-1 block text-xs font-medium text-ink-600">Cover Photo</label>
             <input
               ref={fileInputRef}
               type="file"
               accept="image/jpeg,image/png,image/webp"
               onChange={(e) => handleFileChosen(e.target.files?.[0] ?? null)}
-              className="block w-full text-xs text-slate-600"
+              className="block w-full text-xs text-ink-600"
             />
             {isUploading && (
-              <p className="flex items-center gap-1 text-xs text-slate-500">
+              <p className="flex items-center gap-1 text-xs text-ink-500">
                 <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                 Uploading...
               </p>
             )}
-            <p className="text-xs text-slate-400">— or —</p>
+            <p className="text-xs text-ink-400">— or —</p>
             <div className="flex items-center gap-2">
-              <Upload className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+              <Upload className="h-3.5 w-3.5 shrink-0 text-ink-400" aria-hidden="true" />
               <input
                 type="text"
                 placeholder="Paste an image URL — or leave blank and paste a YouTube link below"
                 value={form.imageUrl}
                 onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="w-full rounded-lg border border-ink-300 px-3 py-2 text-xs"
               />
             </div>
           </div>
@@ -361,14 +361,14 @@ export function AdminUpdatesModule({
           {field("titleEn", "Headline (English)")}
           {field("titleAm", "Headline (Amharic — optional, defaults to English)")}
           <div>
-            <label htmlFor="admin-update-category" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="admin-update-category" className="mb-1 block text-xs font-medium text-ink-600">
               Category
             </label>
             <select
               id="admin-update-category"
               value={form.category}
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as Category }))}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
             >
               {NEWS_HIGHLIGHT_CATEGORIES.map((category) => (
                 <option key={category} value={category}>
@@ -380,7 +380,7 @@ export function AdminUpdatesModule({
           {field("locationLabel", 'Location Badge — e.g. "Washington, D.C. Sanctuary"')}
           {field("publishedDateLabel", 'Date Badge — e.g. "November 2026"')}
           <div>
-            <label htmlFor="admin-update-video" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="admin-update-video" className="mb-1 block text-xs font-medium text-ink-600">
               Optional YouTube Video Link / ID
             </label>
             <input
@@ -389,7 +389,7 @@ export function AdminUpdatesModule({
               value={form.videoUrl}
               onChange={(e) => handleVideoUrlChange(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
             />
           </div>
         </div>
@@ -401,12 +401,12 @@ export function AdminUpdatesModule({
           {field("contentAm", "Full Story / Article Body (Amharic — optional)", true, 6)}
         </div>
 
-        <label className="mt-4 flex items-center gap-2 text-sm text-slate-700">
+        <label className="mt-4 flex items-center gap-2 text-sm text-ink-700">
           <input
             type="checkbox"
             checked={form.isPinnedLeadStory}
             onChange={(e) => setForm((f) => ({ ...f, isPinnedLeadStory: e.target.checked }))}
-            className="h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+            className="h-4 w-4 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
           />
           Pin as #1 Lead Highlight Story in Section 3 on the Homepage
         </label>
@@ -416,7 +416,7 @@ export function AdminUpdatesModule({
         <button
           type="submit"
           disabled={isSubmitting || isUploading}
-          className="mt-4 flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+          className="mt-4 flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
         >
           {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
           {editingId ? "Save Changes" : "Publish Church Update"}

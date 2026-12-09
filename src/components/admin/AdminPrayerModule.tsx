@@ -90,13 +90,13 @@ export function AdminPrayerModule({
       {/* Salvation Decisions */}
       <div>
         <div className="flex items-center gap-1.5">
-          <Sparkles className="h-4 w-4 text-amber-600" aria-hidden="true" />
+          <Sparkles className="h-4 w-4 text-gold-600" aria-hidden="true" />
           <p className="text-sm font-semibold text-navy-900">
             &quot;Accept Jesus Today!&quot; Salvation Decisions ({salvationDecisions.length})
           </p>
         </div>
         {salvationDecisions.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-500">No salvation decisions yet.</p>
+          <p className="mt-2 text-sm text-ink-500">No salvation decisions yet.</p>
         ) : (
           <div className="mt-3 overflow-x-auto rounded-xl border border-emerald-200 bg-emerald-50/40">
             <table className="w-full min-w-[600px] text-left text-sm">
@@ -110,11 +110,11 @@ export function AdminPrayerModule({
               <tbody className="divide-y divide-emerald-100">
                 {salvationDecisions.map((rsvp) => (
                   <tr key={rsvp.id}>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 text-xs text-ink-600">
                       {new Date(rsvp.createdAt).toLocaleDateString(locale === "am" ? "am-ET" : "en-US")}
                     </td>
                     <td className="px-4 py-3 font-medium text-navy-900">{rsvp.fullName}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 text-xs text-ink-600">
                       {rsvp.email} {rsvp.phone ? `· ${rsvp.phone}` : ""}
                     </td>
                   </tr>
@@ -129,14 +129,14 @@ export function AdminPrayerModule({
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-navy-900">
-            <HeartHandshake className="h-4 w-4 text-amber-600" aria-hidden="true" />
+            <HeartHandshake className="h-4 w-4 text-gold-600" aria-hidden="true" />
             {dict.admin.prayerArmyMemberBadge}: {armyMemberCount}
           </p>
           <button
             type="button"
             onClick={handleExport}
             disabled={sorted.length === 0}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-lg border border-ink-300 px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-ivory-50 disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Export Prayer List & Prayer Army Roster (CSV)
@@ -147,7 +147,7 @@ export function AdminPrayerModule({
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as CategoryFilter)}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-lg border border-ink-300 px-3 py-2 text-sm"
           >
             <option value="all">All Categories</option>
             {PRAYER_NEED_CATEGORIES.map((category) => (
@@ -159,7 +159,7 @@ export function AdminPrayerModule({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-lg border border-ink-300 px-3 py-2 text-sm"
           >
             <option value="all">All Statuses</option>
             <option value="needs-prayer">Needs Prayer</option>
@@ -168,15 +168,15 @@ export function AdminPrayerModule({
         </div>
 
         {sorted.length === 0 ? (
-          <p className="text-sm text-slate-500">{dict.admin.noDataLabel}</p>
+          <p className="text-sm text-ink-500">{dict.admin.noDataLabel}</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {sorted.map((prayer) => (
-              <li key={prayer.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <li key={prayer.id} className="rounded-xl border border-ink-200 bg-white p-4 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-medium text-navy-900">{prayer.fullName}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-ink-500">
                       {prayer.email ?? ""} {prayer.phone ? `· ${prayer.phone}` : ""}
                     </p>
                   </div>
@@ -185,12 +185,12 @@ export function AdminPrayerModule({
                       {prayer.category}
                     </span>
                     {prayer.isConfidential && (
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
+                      <span className="rounded-full bg-ivory-100 px-2 py-0.5 text-xs font-semibold text-ink-600">
                         {dict.admin.confidentialBadge}
                       </span>
                     )}
                     {prayer.joinedPrayerArmy && (
-                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">
+                      <span className="rounded-full bg-gold-50 px-2 py-0.5 text-xs font-semibold text-gold-700">
                         {dict.admin.prayerArmyMemberBadge}
                       </span>
                     )}
@@ -201,9 +201,9 @@ export function AdminPrayerModule({
                     )}
                   </div>
                 </div>
-                <p className="mt-2 text-sm text-slate-600">{prayer.requestText}</p>
+                <p className="mt-2 text-sm text-ink-600">{prayer.requestText}</p>
                 <div className="mt-3 flex items-center justify-between gap-3">
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-ink-400">
                     {new Date(prayer.createdAt).toLocaleString(locale === "am" ? "am-ET" : "en-US")} ·{" "}
                     {prayer.prayedCount} 🙏
                   </p>
@@ -213,7 +213,7 @@ export function AdminPrayerModule({
                       onClick={() => handleMarkPrayedOver(prayer.id)}
                       disabled={pendingId === prayer.id}
                       className={cn(
-                        "rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-60"
+                        "rounded-lg border border-gold-300 bg-gold-50 px-3 py-1.5 text-xs font-semibold text-gold-800 hover:bg-gold-100 disabled:opacity-60"
                       )}
                     >
                       {dict.admin.markPrayedOverButton}

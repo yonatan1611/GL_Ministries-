@@ -17,7 +17,7 @@ export function BookStoreClient({ locale, books }: { locale: Locale; books: Book
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex items-center justify-end rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="flex items-center justify-end rounded-2xl border border-ink-200 bg-white p-5 shadow-sm">
         <button
           type="button"
           onClick={() => setIsCartOpen(true)}
@@ -36,18 +36,18 @@ export function BookStoreClient({ locale, books }: { locale: Locale; books: Book
 
       <div className="rounded-2xl border border-navy-800 bg-navy-950 p-6 text-white sm:p-8">
         <h2 className="font-display text-lg font-bold">{dict.booksPage.bulkOrderTitle}</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">{dict.booksPage.bulkOrderBody}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-300">{dict.booksPage.bulkOrderBody}</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <a
             href={`mailto:${HQ_EMAIL}?subject=Bulk Book Order Inquiry`}
-            className="flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
+            className="flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white hover:bg-gold-700"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             {dict.booksPage.bulkOrderHqCta}
           </a>
           <a
             href={`mailto:${DC_EMAIL}?subject=Bulk Book Order Inquiry`}
-            className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-navy-800"
+            className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-ink-200 hover:bg-navy-800"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             {dict.booksPage.bulkOrderUsCta}

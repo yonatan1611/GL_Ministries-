@@ -276,7 +276,7 @@ export function AdminBooksModule({
     const id = `admin-book-${key}`;
     return (
       <div>
-        <label htmlFor={id} className="mb-1 block text-xs font-medium text-slate-600">
+        <label htmlFor={id} className="mb-1 block text-xs font-medium text-ink-600">
           {label}
         </label>
         {isTextarea ? (
@@ -285,7 +285,7 @@ export function AdminBooksModule({
             rows={3}
             value={value}
             onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
           />
         ) : (
           <input
@@ -293,7 +293,7 @@ export function AdminBooksModule({
             type="text"
             value={value}
             onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
           />
         )}
       </div>
@@ -304,13 +304,13 @@ export function AdminBooksModule({
     <div className="flex flex-col gap-6">
       <h1 className="font-display text-xl font-bold text-navy-900">Book Store Catalog & Customer Orders</h1>
 
-      <div className="flex gap-2 border-b border-slate-200">
+      <div className="flex gap-2 border-b border-ink-200">
         <button
           type="button"
           onClick={() => setSubTab("orders")}
           className={cn(
             "rounded-t-lg px-4 py-2 text-sm font-semibold",
-            subTab === "orders" ? "border-b-2 border-amber-600 text-amber-700" : "text-slate-500 hover:text-slate-700"
+            subTab === "orders" ? "border-b-2 border-gold-600 text-gold-700" : "text-ink-500 hover:text-ink-700"
           )}
         >
           Customer Orders & Fulfillment
@@ -320,7 +320,7 @@ export function AdminBooksModule({
           onClick={() => setSubTab("catalog")}
           className={cn(
             "rounded-t-lg px-4 py-2 text-sm font-semibold",
-            subTab === "catalog" ? "border-b-2 border-amber-600 text-amber-700" : "text-slate-500 hover:text-slate-700"
+            subTab === "catalog" ? "border-b-2 border-gold-600 text-gold-700" : "text-ink-500 hover:text-ink-700"
           )}
         >
           Manage Books Catalog
@@ -337,7 +337,7 @@ export function AdminBooksModule({
               type="button"
               onClick={handleExport}
               disabled={sorted.length === 0}
-              className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-lg border border-ink-300 px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-ivory-50 disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               {dict.admin.exportCsvButton}
@@ -345,11 +345,11 @@ export function AdminBooksModule({
           </div>
 
           {sorted.length === 0 ? (
-            <p className="text-sm text-slate-500">{dict.admin.noDataLabel}</p>
+            <p className="text-sm text-ink-500">{dict.admin.noDataLabel}</p>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <div className="overflow-x-auto rounded-xl border border-ink-200 bg-white">
               <table className="w-full min-w-[900px] text-left text-sm">
-                <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <thead className="bg-ivory-50 text-xs uppercase tracking-wide text-ink-500">
                   <tr>
                     <th className="px-4 py-3">Date</th>
                     <th className="px-4 py-3">Order</th>
@@ -360,18 +360,18 @@ export function AdminBooksModule({
                     <th className="px-4 py-3">Fulfillment</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-ink-100">
                   {sorted.map((order) => (
                     <tr key={order.id}>
-                      <td className="px-4 py-3 text-xs text-slate-500">
+                      <td className="px-4 py-3 text-xs text-ink-500">
                         {new Date(order.createdAt).toLocaleDateString(locale === "am" ? "am-ET" : "en-US")}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-slate-600">{order.orderNumber}</td>
+                      <td className="px-4 py-3 font-mono text-xs text-ink-600">{order.orderNumber}</td>
                       <td className="px-4 py-3">
                         <p className="font-medium text-navy-900">{order.customerName}</p>
-                        <p className="text-xs text-slate-500">{order.customerEmail}</p>
+                        <p className="text-xs text-ink-500">{order.customerEmail}</p>
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-600">
+                      <td className="px-4 py-3 text-xs text-ink-600">
                         {order.items.map((item) => `${item.titleEn} (${item.format} ×${item.quantity})`).join(", ")}
                       </td>
                       <td className="px-4 py-3 font-semibold text-navy-900">${order.totalUsd.toLocaleString()}</td>
@@ -380,7 +380,7 @@ export function AdminBooksModule({
                           className={
                             order.paymentStatus === "completed"
                               ? "rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700"
-                              : "rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700"
+                              : "rounded-full bg-gold-50 px-2 py-0.5 text-xs font-semibold text-gold-700"
                           }
                         >
                           {order.paymentStatus}
@@ -391,7 +391,7 @@ export function AdminBooksModule({
                           value={order.fulfillmentStatus ?? "pending"}
                           onChange={(e) => handleFulfillmentChange(order, e.target.value as FulfillmentStatus)}
                           disabled={busyId === order.id}
-                          className="rounded-lg border border-slate-300 px-2 py-1 text-xs"
+                          className="rounded-lg border border-ink-300 px-2 py-1 text-xs"
                         >
                           {FULFILLMENT_STATUSES.map((status) => (
                             <option key={status} value={status}>
@@ -412,23 +412,23 @@ export function AdminBooksModule({
       {subTab === "catalog" && (
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-4">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-500">
               Edit any title below, star one as the current Monthly Partner Offer (only one book carries it at a
               time), or delete a title entirely.
             </p>
 
             {books.length === 0 ? (
-              <p className="text-sm text-slate-500">{dict.admin.noDataLabel}</p>
+              <p className="text-sm text-ink-500">{dict.admin.noDataLabel}</p>
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {books.map((book) => (
-                  <div key={book.id} className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <div key={book.id} className="flex flex-col gap-3 rounded-xl border border-ink-200 bg-white p-4 shadow-sm">
                     <div className="flex gap-3">
-                      <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded-lg border border-amber-500/30 bg-navy-900">
+                      <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded-lg border border-gold-500/30 bg-navy-900">
                         {book.coverImageUrl ? (
                           <BookCoverImage src={book.coverImageUrl} alt={book.titleEn} fill className="object-cover" />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center text-[10px] text-amber-300">
+                          <div className="flex h-full w-full items-center justify-center text-[10px] text-gold-300">
                             No Cover
                           </div>
                         )}
@@ -437,10 +437,10 @@ export function AdminBooksModule({
                         <p className="truncate text-sm font-semibold text-navy-900">
                           {locale === "am" ? book.titleAm : book.titleEn}
                         </p>
-                        <p className="mt-0.5 h-8 overflow-hidden px-0 pt-0 text-xs leading-4 text-slate-500">
+                        <p className="mt-0.5 h-8 overflow-hidden px-0 pt-0 text-xs leading-4 text-ink-500">
                           {locale === "am" ? book.synopsisAm : book.synopsisEn}
                         </p>
-                        <p className="mt-1 text-xs font-semibold text-amber-700">
+                        <p className="mt-1 text-xs font-semibold text-gold-700">
                           ${book.priceUsdPdf} PDF / ${book.priceUsdPrint} Print
                         </p>
                       </div>
@@ -448,7 +448,7 @@ export function AdminBooksModule({
 
                     <div className="flex flex-wrap items-center gap-2">
                       {book.isMonthlySpecialOffer ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-gold-100 px-2.5 py-0.5 text-xs font-bold text-gold-800">
                           <Gift className="h-3 w-3" aria-hidden="true" />
                           Featured Monthly Offer
                         </span>
@@ -457,14 +457,14 @@ export function AdminBooksModule({
                           type="button"
                           onClick={() => handleToggleOffer(book)}
                           disabled={busyId === book.id}
-                          className="flex items-center gap-1 rounded-full border border-slate-300 px-2.5 py-0.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-60"
+                          className="flex items-center gap-1 rounded-full border border-ink-300 px-2.5 py-0.5 text-xs font-semibold text-ink-600 hover:bg-ivory-50 disabled:opacity-60"
                         >
                           <Star className="h-3 w-3" aria-hidden="true" />
                           Make Monthly Offer
                         </button>
                       )}
                       {book.inStock === false && (
-                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-500">
+                        <span className="rounded-full bg-ivory-100 px-2.5 py-0.5 text-xs font-semibold text-ink-500">
                           Out of Stock
                         </span>
                       )}
@@ -474,7 +474,7 @@ export function AdminBooksModule({
                       <button
                         type="button"
                         onClick={() => startEdit(book)}
-                        className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                        className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-ink-300 px-2.5 py-1.5 text-xs font-semibold text-ink-700 hover:bg-ivory-50"
                       >
                         <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         Edit
@@ -495,17 +495,17 @@ export function AdminBooksModule({
             )}
           </div>
 
-          <form onSubmit={handleSubmit} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <form onSubmit={handleSubmit} className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <p className="flex items-center gap-1.5 text-sm font-semibold text-navy-900">
-                {editingId ? <Pencil className="h-4 w-4 text-amber-600" aria-hidden="true" /> : <Plus className="h-4 w-4 text-amber-600" aria-hidden="true" />}
+                {editingId ? <Pencil className="h-4 w-4 text-gold-600" aria-hidden="true" /> : <Plus className="h-4 w-4 text-gold-600" aria-hidden="true" />}
                 {editingId ? "Edit Book Details" : "Add a New Book to the Store"}
               </p>
               {editingId && (
                 <button
                   type="button"
                   onClick={cancelEdit}
-                  className="flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-700"
+                  className="flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-700"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                   Cancel
@@ -514,39 +514,39 @@ export function AdminBooksModule({
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[auto_1fr]">
-              <div className="relative h-40 w-28 shrink-0 overflow-hidden rounded-lg border border-amber-500/30 bg-navy-900">
+              <div className="relative h-40 w-28 shrink-0 overflow-hidden rounded-lg border border-gold-500/30 bg-navy-900">
                 {form.coverImageUrl ? (
                   <BookCoverImage src={form.coverImageUrl} alt="Cover preview" fill className="object-cover" />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center text-center text-[10px] text-amber-300">
+                  <div className="flex h-full w-full items-center justify-center text-center text-[10px] text-gold-300">
                     No Cover Selected
                   </div>
                 )}
               </div>
               <div className="flex flex-col gap-2">
-                <label className="mb-1 block text-xs font-medium text-slate-600">Book Cover Image</label>
+                <label className="mb-1 block text-xs font-medium text-ink-600">Book Cover Image</label>
                 <input
                   ref={fileInputRef}
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={(e) => handleFileChosen(e.target.files?.[0] ?? null)}
-                  className="block w-full text-xs text-slate-600"
+                  className="block w-full text-xs text-ink-600"
                 />
                 {isUploading && (
-                  <p className="flex items-center gap-1 text-xs text-slate-500">
+                  <p className="flex items-center gap-1 text-xs text-ink-500">
                     <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                     Uploading...
                   </p>
                 )}
-                <p className="text-xs text-slate-400">— or —</p>
+                <p className="text-xs text-ink-400">— or —</p>
                 <div className="flex items-center gap-2">
-                  <Upload className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                  <Upload className="h-3.5 w-3.5 shrink-0 text-ink-400" aria-hidden="true" />
                   <input
                     type="text"
                     placeholder="Paste an image URL, e.g. https://i.ytimg.com/vi/.../hqdefault.jpg"
                     value={form.coverImageUrl}
                     onChange={(e) => setForm((f) => ({ ...f, coverImageUrl: e.target.value }))}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="w-full rounded-lg border border-ink-300 px-3 py-2 text-xs"
                   />
                 </div>
               </div>
@@ -571,21 +571,21 @@ export function AdminBooksModule({
             <div className="mt-3">{field("topics", "Topics / Categories (comma-separated, e.g. Holy Spirit, Prayer, Discipleship)")}</div>
 
             <div className="mt-4 flex flex-wrap items-center gap-4">
-              <label className="flex items-center gap-2 text-sm text-slate-700">
+              <label className="flex items-center gap-2 text-sm text-ink-700">
                 <input
                   type="checkbox"
                   checked={form.isMonthlySpecialOffer}
                   onChange={(e) => setForm((f) => ({ ...f, isMonthlySpecialOffer: e.target.checked }))}
-                  className="h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                  className="h-4 w-4 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
                 />
                 Feature this book as the &quot;Monthly Partner Special Offer&quot; on the Homepage &amp; Give Page
               </label>
             </div>
 
             {form.isMonthlySpecialOffer && (
-              <div className="mt-3 grid grid-cols-1 gap-3 rounded-lg bg-slate-50 p-3 sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-1 gap-3 rounded-lg bg-ivory-50 p-3 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="admin-book-offer-start" className="mb-1 block text-xs font-medium text-slate-600">
+                  <label htmlFor="admin-book-offer-start" className="mb-1 block text-xs font-medium text-ink-600">
                     Offer Starts (optional — blank means always, until it ends)
                   </label>
                   <input
@@ -593,11 +593,11 @@ export function AdminBooksModule({
                     type="date"
                     value={form.monthlyOfferStartDate}
                     onChange={(e) => setForm((f) => ({ ...f, monthlyOfferStartDate: e.target.value }))}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label htmlFor="admin-book-offer-end" className="mb-1 block text-xs font-medium text-slate-600">
+                  <label htmlFor="admin-book-offer-end" className="mb-1 block text-xs font-medium text-ink-600">
                     Offer Ends (optional — blank means it never auto-expires)
                   </label>
                   <input
@@ -605,19 +605,19 @@ export function AdminBooksModule({
                     type="date"
                     value={form.monthlyOfferEndDate}
                     onChange={(e) => setForm((f) => ({ ...f, monthlyOfferEndDate: e.target.value }))}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                   />
                 </div>
               </div>
             )}
 
             <div className="mt-4 flex flex-wrap items-center gap-4">
-              <label className="flex items-center gap-2 text-sm text-slate-700">
+              <label className="flex items-center gap-2 text-sm text-ink-700">
                 <input
                   type="checkbox"
                   checked={form.inStock}
                   onChange={(e) => setForm((f) => ({ ...f, inStock: e.target.checked }))}
-                  className="h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                  className="h-4 w-4 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
                 />
                 In Stock
               </label>
@@ -628,7 +628,7 @@ export function AdminBooksModule({
             <button
               type="submit"
               disabled={isSubmitting || isUploading}
-              className="mt-4 flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+              className="mt-4 flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
             >
               {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {editingId ? "Update Book Details" : "+ Add Book to Store"}

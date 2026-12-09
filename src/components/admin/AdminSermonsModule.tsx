@@ -179,28 +179,28 @@ export function AdminSermonsModule({
           the homepage Hero background video. Edited by re-running
           `scripts/build-hero-montage.sh` with a new clip list, not
           from this panel. */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
         <p className="flex items-center gap-1.5 text-sm font-semibold text-navy-900">
-          <Film className="h-4 w-4 text-amber-600" aria-hidden="true" />
+          <Film className="h-4 w-4 text-gold-600" aria-hidden="true" />
           Hero Montage Clips (Homepage Background)
         </p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-ink-500">
           The 4 real sanctuary moments crossfaded into the homepage Hero video. To change these, update{" "}
-          <code className="rounded bg-slate-100 px-1 py-0.5">HERO_MONTAGE_CLIPS</code> in{" "}
-          <code className="rounded bg-slate-100 px-1 py-0.5">src/data/social-media.ts</code> and re-run{" "}
-          <code className="rounded bg-slate-100 px-1 py-0.5">scripts/build-hero-montage.sh</code>.
+          <code className="rounded bg-ivory-100 px-1 py-0.5">HERO_MONTAGE_CLIPS</code> in{" "}
+          <code className="rounded bg-ivory-100 px-1 py-0.5">src/data/social-media.ts</code> and re-run{" "}
+          <code className="rounded bg-ivory-100 px-1 py-0.5">scripts/build-hero-montage.sh</code>.
         </p>
         <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {heroClips.map((clip, index) => (
             <li
               key={`${clip.youtubeId}-${clip.startTime}`}
-              className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"
+              className="flex items-center justify-between gap-3 rounded-lg border border-ink-200 bg-ivory-50 px-3 py-2"
             >
               <div className="min-w-0">
                 <p className="truncate text-xs font-semibold text-navy-900">
                   {index + 1}. {clip.label}
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-ink-500">
                   {clip.startTime}–{clip.endTime}
                 </p>
               </div>
@@ -208,7 +208,7 @@ export function AdminSermonsModule({
                 href={`https://www.youtube.com/watch?v=${clip.youtubeId}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 font-mono text-[11px] text-amber-700 hover:underline"
+                className="shrink-0 font-mono text-[11px] text-gold-700 hover:underline"
               >
                 {clip.youtubeId}
               </a>
@@ -218,18 +218,18 @@ export function AdminSermonsModule({
       </div>
 
       {/* Dual-channel sync header */}
-      <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-ink-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm font-semibold text-navy-900">
             {dict.admin.totalLabel}: {sermons.length}
           </p>
-          {syncMessage && <p className="text-xs text-slate-500">{syncMessage}</p>}
+          {syncMessage && <p className="text-xs text-ink-500">{syncMessage}</p>}
         </div>
         <button
           type="button"
           onClick={handleSync}
           disabled={isSyncing}
-          className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+          className="flex items-center gap-1.5 rounded-lg border border-ink-300 px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-ivory-50 disabled:opacity-60"
         >
           <RefreshCcw className={cn("h-3.5 w-3.5", isSyncing && "animate-spin")} aria-hidden="true" />
           {isSyncing ? dict.admin.syncingLabel : dict.admin.syncYoutubeButton}
@@ -249,7 +249,7 @@ export function AdminSermonsModule({
             onClick={() => setChannelFilter(tab.id)}
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs font-bold",
-              channelFilter === tab.id ? "border-navy-900 bg-navy-900 text-white" : "border-slate-300 text-slate-600 hover:bg-slate-50"
+              channelFilter === tab.id ? "border-navy-900 bg-navy-900 text-white" : "border-ink-300 text-ink-600 hover:bg-ivory-50"
             )}
           >
             {tab.label}
@@ -258,11 +258,11 @@ export function AdminSermonsModule({
       </div>
 
       {sorted.length === 0 ? (
-        <p className="text-sm text-slate-500">{dict.admin.noDataLabel}</p>
+        <p className="text-sm text-ink-500">{dict.admin.noDataLabel}</p>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-ink-200 bg-white">
           <table className="w-full min-w-[800px] text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+            <thead className="bg-ivory-50 text-xs uppercase tracking-wide text-ink-500">
               <tr>
                 <th className="px-4 py-3">Title</th>
                 <th className="px-4 py-3">Channel</th>
@@ -273,7 +273,7 @@ export function AdminSermonsModule({
                 <th className="px-4 py-3">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-ink-100">
               {sorted.map((sermon) => (
                 <tr key={sermon.id}>
                   <td className="px-4 py-3 font-medium text-navy-900">
@@ -283,19 +283,19 @@ export function AdminSermonsModule({
                     <span
                       className={cn(
                         "rounded-full px-2 py-0.5 text-xs font-semibold",
-                        sermon.channelSource === "DC" ? "bg-blue-50 text-blue-700" : "bg-amber-50 text-amber-700"
+                        sermon.channelSource === "DC" ? "bg-blue-50 text-blue-700" : "bg-gold-50 text-gold-700"
                       )}
                     >
                       {sermon.channelSource === "DC" ? "🇺🇸 DC" : "🇪🇹 Ethiopia"}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-slate-600">{sermon.speakerEn}</td>
+                  <td className="px-4 py-3 text-ink-600">{sermon.speakerEn}</td>
                   <td className="px-4 py-3">
                     <span className="rounded-full bg-navy-50 px-2 py-0.5 text-xs font-semibold text-navy-700">
                       {sermon.topic}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-xs text-slate-500">{sermon.yearLabel}</td>
+                  <td className="px-4 py-3 text-xs text-ink-500">{sermon.yearLabel}</td>
                   <td className="px-4 py-3">
                     <button
                       type="button"
@@ -304,7 +304,7 @@ export function AdminSermonsModule({
                       aria-pressed={Boolean(sermon.featured)}
                       className={cn(
                         "flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold disabled:opacity-60",
-                        sermon.featured ? "bg-emerald-50 text-emerald-700" : "border border-slate-300 text-slate-500 hover:bg-slate-50"
+                        sermon.featured ? "bg-emerald-50 text-emerald-700" : "border border-ink-300 text-ink-500 hover:bg-ivory-50"
                       )}
                     >
                       <Star className={cn("h-3 w-3", sermon.featured && "fill-emerald-700")} aria-hidden="true" />
@@ -317,7 +317,7 @@ export function AdminSermonsModule({
                         href={`https://www.youtube.com/watch?v=${sermon.youtubeId}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-xs text-amber-700 hover:underline"
+                        className="font-mono text-xs text-gold-700 hover:underline"
                       >
                         {sermon.youtubeId}
                       </a>
@@ -339,13 +339,13 @@ export function AdminSermonsModule({
         </div>
       )}
 
-      <form onSubmit={handleAddSermon} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <form onSubmit={handleAddSermon} className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
         <p className="flex items-center gap-1.5 text-sm font-semibold text-navy-900">
-          <Plus className="h-4 w-4 text-amber-600" aria-hidden="true" />
+          <Plus className="h-4 w-4 text-gold-600" aria-hidden="true" />
           {dict.admin.addSermonTitle}
         </p>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[96px_1fr]">
-          <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-amber-500/30 bg-navy-900">
+          <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-gold-500/30 bg-navy-900">
             {previewVideoId ? (
               <MinistryImage
                 src={getYoutubeThumbnailUrl(previewVideoId)}
@@ -355,13 +355,13 @@ export function AdminSermonsModule({
                 className="object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-center text-[9px] text-amber-300">
+              <div className="flex h-full w-full items-center justify-center text-center text-[9px] text-gold-300">
                 No Preview
               </div>
             )}
           </div>
           <div>
-            <label htmlFor="admin-sermon-url" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="admin-sermon-url" className="mb-1 block text-xs font-medium text-ink-600">
               {dict.admin.youtubeUrlLabel}
             </label>
             <input
@@ -370,13 +370,13 @@ export function AdminSermonsModule({
               value={form.youtubeUrlOrId}
               onChange={(e) => setForm((f) => ({ ...f, youtubeUrlOrId: e.target.value }))}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
             />
           </div>
         </div>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="admin-sermon-title" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="admin-sermon-title" className="mb-1 block text-xs font-medium text-ink-600">
               Title (optional — pulled from YouTube if left blank)
             </label>
             <input
@@ -384,11 +384,11 @@ export function AdminSermonsModule({
               type="text"
               value={form.titleEn}
               onChange={(e) => setForm((f) => ({ ...f, titleEn: e.target.value }))}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label htmlFor="admin-sermon-speaker" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="admin-sermon-speaker" className="mb-1 block text-xs font-medium text-ink-600">
               Speaker (optional)
             </label>
             <input
@@ -396,18 +396,18 @@ export function AdminSermonsModule({
               type="text"
               value={form.speakerEn}
               onChange={(e) => setForm((f) => ({ ...f, speakerEn: e.target.value }))}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label htmlFor="admin-sermon-topic" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="admin-sermon-topic" className="mb-1 block text-xs font-medium text-ink-600">
               Topic
             </label>
             <select
               id="admin-sermon-topic"
               value={form.topic}
               onChange={(e) => setForm((f) => ({ ...f, topic: e.target.value as FormState["topic"] }))}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
             >
               {SERMON_TOPICS.map((topic) => (
                 <option key={topic} value={topic}>
@@ -417,14 +417,14 @@ export function AdminSermonsModule({
             </select>
           </div>
           <div>
-            <label htmlFor="admin-sermon-channel" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="admin-sermon-channel" className="mb-1 block text-xs font-medium text-ink-600">
               {dict.admin.addSermonChannelLabel}
             </label>
             <select
               id="admin-sermon-channel"
               value={form.channelSource}
               onChange={(e) => setForm((f) => ({ ...f, channelSource: e.target.value as ChannelSource }))}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
             >
               {(Object.keys(CHANNEL_LABELS) as ChannelSource[]).map((channel) => (
                 <option key={channel} value={channel}>
@@ -434,12 +434,12 @@ export function AdminSermonsModule({
             </select>
           </div>
         </div>
-        <label className="mt-3 flex items-center gap-2 text-sm text-slate-700">
+        <label className="mt-3 flex items-center gap-2 text-sm text-ink-700">
           <input
             type="checkbox"
             checked={form.alsoPostHighlight}
             onChange={(e) => setForm((f) => ({ ...f, alsoPostHighlight: e.target.checked }))}
-            className="h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+            className="h-4 w-4 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
           />
           Also post this to &quot;Recent Updates &amp; Highlights&quot; on the Homepage
         </label>
@@ -447,7 +447,7 @@ export function AdminSermonsModule({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-4 flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+          className="mt-4 flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
         >
           {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
           {dict.admin.addSermonButton}

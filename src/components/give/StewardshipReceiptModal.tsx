@@ -84,11 +84,11 @@ export function StewardshipReceiptModal({ locale, receipt, onClose }: Stewardshi
       title={dict.give.receiptModalTitle}
       closeLabel={dict.buttons.close}
     >
-      <div className="flex flex-col gap-4 text-sm text-slate-700">
-        <p className="text-center text-sm text-slate-600">{dict.give.receiptThankYou}</p>
+      <div className="flex flex-col gap-4 text-sm text-ink-700">
+        <p className="text-center text-sm text-ink-600">{dict.give.receiptThankYou}</p>
 
-        <div className="rounded-xl border border-dashed border-amber-400 bg-amber-50 p-4 text-center">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
+        <div className="rounded-xl border border-dashed border-gold-400 bg-gold-50 p-4 text-center">
+          <p className="text-xs font-semibold uppercase tracking-wide text-gold-700">
             {dict.give.receiptReferenceLabel}
           </p>
           <p className="mt-1 font-mono text-lg font-bold text-navy-900">{receipt.referenceId}</p>
@@ -96,28 +96,28 @@ export function StewardshipReceiptModal({ locale, receipt, onClose }: Stewardshi
 
         <dl className="flex flex-col gap-2">
           <div className="flex justify-between">
-            <dt className="text-slate-500">{dict.give.amountSectionLabel}</dt>
+            <dt className="text-ink-500">{dict.give.amountSectionLabel}</dt>
             <dd className="font-semibold text-navy-900">
               {amountLabel} · {frequencyLabel}
             </dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">{dict.give.fundLabel}</dt>
+            <dt className="text-ink-500">{dict.give.fundLabel}</dt>
             <dd className="text-right font-medium text-navy-900">{dict.give.funds[receipt.fund]}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-slate-500">{dict.forms.fullName}</dt>
+            <dt className="text-ink-500">{dict.forms.fullName}</dt>
             <dd className="font-medium text-navy-900">{receipt.donorName}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-slate-500">{locale === "am" ? "ቀን" : "Date"}</dt>
+            <dt className="text-ink-500">{locale === "am" ? "ቀን" : "Date"}</dt>
             <dd className="font-medium text-navy-900">
               {new Date(receipt.submittedAt).toLocaleDateString(locale === "am" ? "am-ET" : "en-US")}
             </dd>
           </div>
           {(receipt.monthlyOfferBookTitleEn || receipt.monthlyOfferBookTitleAm) && (
-            <div className="flex justify-between gap-4 border-t border-slate-100 pt-2">
-              <dt className="text-slate-500">{dict.give.partnershipBannerTitle}</dt>
+            <div className="flex justify-between gap-4 border-t border-ink-100 pt-2">
+              <dt className="text-ink-500">{dict.give.partnershipBannerTitle}</dt>
               <dd className="text-right font-medium text-navy-900">
                 {locale === "am" ? receipt.monthlyOfferBookTitleAm : receipt.monthlyOfferBookTitleEn}
               </dd>
@@ -129,7 +129,7 @@ export function StewardshipReceiptModal({ locale, receipt, onClose }: Stewardshi
           <button
             type="button"
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="flex items-center gap-1.5 rounded-lg border border-ink-300 px-4 py-2 text-sm font-semibold text-ink-700 hover:bg-ivory-50"
           >
             <Printer className="h-4 w-4" aria-hidden="true" />
             {dict.give.printReceipt}
@@ -137,7 +137,7 @@ export function StewardshipReceiptModal({ locale, receipt, onClose }: Stewardshi
           <button
             type="button"
             onClick={handleDownload}
-            className="flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
+            className="flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white hover:bg-gold-700"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             {dict.give.downloadReceipt}

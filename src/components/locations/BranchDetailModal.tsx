@@ -33,26 +33,26 @@ export function BranchDetailModal({ locale, location, onClose, onPlanVisit }: Br
       title={`${location.nameEn} · ${location.nameAm}`}
       closeLabel={dict.buttons.close}
     >
-      <div className="flex flex-col gap-4 text-sm text-slate-700">
+      <div className="flex flex-col gap-4 text-sm text-ink-700">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
             {dict.locationsPage.synodOversightLabel}
           </p>
           <p className="mt-1">{synodEntry ? (locale === "am" ? synodEntry.labelAm : synodEntry.labelEn) : location.synod}</p>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
             {dict.locationsPage.addressLabel}
           </p>
           <p className="mt-1 flex items-start gap-2">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
             {location.address}
           </p>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
             {dict.locationsPage.serviceTimesLabel}
           </p>
           <p className="mt-1 leading-relaxed">
@@ -60,13 +60,13 @@ export function BranchDetailModal({ locale, location, onClose, onPlanVisit }: Br
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
-          <a href={`tel:${location.phone}`} className="flex items-center gap-2 hover:text-amber-700">
-            <Phone className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+        <div className="flex flex-col gap-2 rounded-xl bg-ivory-50 p-4">
+          <a href={`tel:${location.phone}`} className="flex items-center gap-2 hover:text-gold-700">
+            <Phone className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
             {location.phone}
           </a>
-          <a href={`mailto:${location.email}`} className="flex items-center gap-2 hover:text-amber-700">
-            <Mail className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+          <a href={`mailto:${location.email}`} className="flex items-center gap-2 hover:text-gold-700">
+            <Mail className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
             {location.email}
           </a>
         </div>
@@ -76,7 +76,7 @@ export function BranchDetailModal({ locale, location, onClose, onPlanVisit }: Br
             href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="flex items-center gap-1.5 rounded-lg border border-ink-300 px-4 py-2 text-sm font-semibold text-ink-700 hover:bg-ivory-50"
           >
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
             {dict.locationsPage.openInMaps}
@@ -84,7 +84,7 @@ export function BranchDetailModal({ locale, location, onClose, onPlanVisit }: Br
           <button
             type="button"
             onClick={() => onPlanVisit(location)}
-            className="flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
+            className="flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white hover:bg-gold-700"
           >
             {dict.locationsPage.planVisit}
           </button>

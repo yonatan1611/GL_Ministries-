@@ -27,7 +27,7 @@ export default async function AboutPage({ params }: LocalePageProps) {
   const dict = getDictionary(locale);
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-ivory-50">
       <div className="bg-navy-800 px-4 py-14 text-center sm:px-6 lg:px-8">
         <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
           <BlurText text={dict.about.pageTitle} animateBy="words" direction="top" delay={80} as="span" />

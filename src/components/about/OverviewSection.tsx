@@ -31,12 +31,12 @@ export function OverviewSection({ locale }: { locale: Locale }) {
           <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
             {dict.about.partnerBannerTitle}
           </h3>
-          <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="max-w-xl text-sm leading-relaxed text-ink-300 sm:text-base">
             {dict.about.partnerBannerBody}
           </p>
           <Link
             href={`/${locale}/give`}
-            className="mt-2 flex items-center gap-2 rounded-lg bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+            className="mt-2 flex items-center gap-2 rounded-lg bg-gold-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gold-700"
           >
             <HandHeart className="h-4 w-4" aria-hidden="true" />
             {dict.about.partnerCta}
@@ -45,19 +45,19 @@ export function OverviewSection({ locale }: { locale: Locale }) {
       </div>
 
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-        <div id="vision" className="rounded-2xl border border-slate-200 bg-white p-6">
+        <div id="vision" className="rounded-2xl border border-ink-200 bg-white p-6">
           <h3 className="font-display text-lg font-bold text-navy-900">
             {dict.about.visionLabel}
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+          <p className="mt-3 text-sm leading-relaxed text-ink-600">
             {locale === "am" ? VISION_MISSION.visionAm : VISION_MISSION.visionEn}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+        <div className="rounded-2xl border border-ink-200 bg-white p-6">
           <h3 className="font-display text-lg font-bold text-navy-900">
             {dict.about.missionLabel}
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+          <p className="mt-3 text-sm leading-relaxed text-ink-600">
             {locale === "am" ? VISION_MISSION.missionAm : VISION_MISSION.missionEn}
           </p>
         </div>
@@ -71,12 +71,12 @@ export function OverviewSection({ locale }: { locale: Locale }) {
           {CORE_COMMITMENTS.map((commitment) => (
             <div
               key={commitment.titleEn}
-              className="rounded-2xl border border-slate-200 bg-white p-6"
+              className="rounded-2xl border border-ink-200 bg-white p-6"
             >
-              <p className="font-display text-base font-bold text-amber-700">
+              <p className="font-display text-base font-bold text-gold-700">
                 {locale === "am" ? commitment.titleAm : commitment.titleEn}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2 text-sm leading-relaxed text-ink-600">
                 {locale === "am" ? commitment.descriptionAm : commitment.descriptionEn}
               </p>
             </div>

@@ -98,16 +98,16 @@ export function GlobalPrayerArmyAndScripture({
   }
 
   return (
-    <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:px-8">
+    <section className="bg-ivory-50 px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-2">
         {/* Left: Today's Key Scripture & A Prayer for Today */}
         <div id="todays-scripture">
           <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl text-balance">
             <SplitText text={dict.dailyWord.sectionTitle} animateBy="words" as="span" />
           </h2>
-          <p className="mt-3 text-sm text-slate-600 sm:text-base">{dict.dailyWord.sectionSubtitle}</p>
+          <p className="mt-3 text-sm text-ink-600 sm:text-base">{dict.dailyWord.sectionSubtitle}</p>
 
-          <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-ink-500">
             {dict.dailyWord.selectDayLabel}
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -122,7 +122,7 @@ export function GlobalPrayerArmyAndScripture({
                   "flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold transition-colors",
                   devotional.id === activeId
                     ? "bg-navy-800 text-white"
-                    : "bg-white text-slate-600 ring-1 ring-slate-300 hover:bg-slate-100"
+                    : "bg-white text-ink-600 ring-1 ring-ink-300 hover:bg-ivory-100"
                 )}
               >
                 {index + 1}
@@ -130,7 +130,7 @@ export function GlobalPrayerArmyAndScripture({
             ))}
           </div>
 
-          <div className="relative mt-6 overflow-hidden border-t-4 border-amber-600 bg-navy-950 p-6 text-white sm:p-8">
+          <div className="relative mt-6 overflow-hidden border-t-4 border-gold-600 bg-navy-950 p-6 text-white sm:p-8">
             <Particles
               className="absolute inset-0"
               particleColors={["#60A5FA", "#93C5FD", "#FFFFFF"]}
@@ -138,15 +138,15 @@ export function GlobalPrayerArmyAndScripture({
               speed={0.15}
               moveParticlesOnHover
             />
-            <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs text-amber-400">
+            <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs text-gold-400">
               <span className="font-semibold uppercase tracking-wide">{dict.dailyWord.todayLabel}</span>
               <span>{active.dateLabel}</span>
             </div>
             <h3 className="mt-4 font-display text-xl font-bold">
               {locale === "am" ? active.titleAm : active.titleEn}
             </h3>
-            <p className="mt-1 text-sm font-semibold text-amber-300">{scriptureRef}</p>
-            <blockquote className="mt-4 border-l-2 border-amber-500 pl-4 text-base italic leading-relaxed text-navy-100">
+            <p className="mt-1 text-sm font-semibold text-gold-300">{scriptureRef}</p>
+            <blockquote className="mt-4 border-l-2 border-gold-500 pl-4 text-base italic leading-relaxed text-navy-100">
               {verseText}
             </blockquote>
 
@@ -171,7 +171,7 @@ export function GlobalPrayerArmyAndScripture({
               </p>
 
               <div className="mt-5 rounded-xl bg-navy-900 p-4">
-                <p className="text-sm font-medium italic text-amber-200">
+                <p className="text-sm font-medium italic text-gold-200">
                   {locale === "am" ? active.prayerDeclarationAm : active.prayerDeclarationEn}
                 </p>
               </div>
@@ -199,15 +199,15 @@ export function GlobalPrayerArmyAndScripture({
 
         {/* Right: Take Your Place — Global Prayer Army */}
         <div id="global-prayer-army">
-          <HeartHandshake className="h-8 w-8 text-amber-600" aria-hidden="true" />
+          <HeartHandshake className="h-8 w-8 text-gold-600" aria-hidden="true" />
           <h2 className="mt-4 font-display text-2xl font-bold text-navy-900 sm:text-3xl text-balance">
             <SplitText text={dict.prayerArmySection.sectionTitle} animateBy="words" as="span" />
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
             {dict.prayerArmySection.sectionSubtitle}
           </p>
           {stats && stats.totalPrayerArmyMembers > 0 && (
-            <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-amber-700">
+            <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-gold-700">
               <Users className="h-4 w-4" aria-hidden="true" />
               {dict.prayerArmySection.memberCountTemplate.replace(
                 "{count}",
@@ -215,7 +215,7 @@ export function GlobalPrayerArmyAndScripture({
               )}
             </p>
           )}
-          <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-amber-700">
+          <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-gold-700">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
             <span>
               {dict.dailyWord.todayLabel}: {scriptureRef}
@@ -230,9 +230,9 @@ export function GlobalPrayerArmyAndScripture({
           <button
             type="button"
             onClick={openPrayerModal}
-            className="mt-6 flex min-h-11 w-full items-center justify-center gap-2 border border-[#E6DFD3] bg-white px-6 py-4 text-sm font-semibold text-navy-900 shadow-md hover:bg-slate-50 lg:hidden"
+            className="mt-6 flex min-h-11 w-full items-center justify-center gap-2 border border-[#E6DFD3] bg-white px-6 py-4 text-sm font-semibold text-navy-900 shadow-md hover:bg-ivory-50 lg:hidden"
           >
-            <HeartHandshake className="h-4 w-4 text-amber-600" aria-hidden="true" />
+            <HeartHandshake className="h-4 w-4 text-gold-600" aria-hidden="true" />
             {dict.prayerModal.submitLabel}
           </button>
 
@@ -247,11 +247,11 @@ export function GlobalPrayerArmyAndScripture({
                 <h3 className="font-display text-lg font-bold text-navy-900">
                   {dict.prayerModal.confirmTitle}
                 </h3>
-                <p className="text-sm text-slate-600">{dict.prayerModal.confirmBody}</p>
+                <p className="text-sm text-ink-600">{dict.prayerModal.confirmBody}</p>
                 <button
                   type="button"
                   onClick={() => setIsPrayerConfirmed(false)}
-                  className="mt-3 w-full rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+                  className="mt-3 w-full rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700"
                 >
                   {dict.buttons.close}
                 </button>

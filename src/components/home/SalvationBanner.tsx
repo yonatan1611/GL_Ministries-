@@ -96,7 +96,7 @@ export function SalvationBanner({ locale }: { locale: Locale }) {
         speed={0.6}
       />
       <div className="relative">
-        <p className="font-crest text-sm font-bold uppercase tracking-[0.3em] text-amber-400">{dict.salvation.label}</p>
+        <p className="font-crest text-sm font-bold uppercase tracking-[0.3em] text-gold-400">{dict.salvation.label}</p>
         <h2 className="mx-auto mt-3 max-w-2xl font-display text-2xl font-bold text-white sm:text-3xl text-balance">
           <SplitText text={dict.salvation.headline} animateBy="words" as="span" />
         </h2>
@@ -104,7 +104,7 @@ export function SalvationBanner({ locale }: { locale: Locale }) {
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="rounded border border-blue-400/50 bg-brand-logo-gradient px-8 py-3.5 font-nav text-sm font-extrabold uppercase tracking-wider shadow-lg hover:brightness-110"
+            className="rounded border border-blue-400/50 bg-brand-logo-gradient px-8 py-3.5 font-sans text-sm font-extrabold uppercase tracking-wider shadow-lg hover:brightness-110"
           >
             <GradientText colors={["#60A5FA", "#FFFFFF", "#38BDF8", "#60A5FA"]} animationSpeed={6}>
               {dict.salvation.ctaButton}
@@ -123,41 +123,41 @@ export function SalvationBanner({ locale }: { locale: Locale }) {
           <div className="flex flex-col items-center gap-3 py-4 text-center">
             <CheckCircle2 className="h-10 w-10 text-emerald-600" aria-hidden="true" />
             <h3 className="font-display text-lg font-bold text-navy-900">{dict.actionModal.confirmTitle}</h3>
-            <p className="text-sm text-slate-600">{dict.actionModal.confirmBody}</p>
+            <p className="text-sm text-ink-600">{dict.actionModal.confirmBody}</p>
             <button
               type="button"
               onClick={handleClose}
-              className="mt-3 w-full rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+              className="mt-3 w-full rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700"
             >
               {dict.buttons.close}
             </button>
           </div>
         ) : (
-          <div className="flex flex-col gap-5 text-sm text-slate-700">
+          <div className="flex flex-col gap-5 text-sm text-ink-700">
             <div>
               <p className="leading-relaxed">{dict.salvation.prayerIntro}</p>
-              <blockquote className="mt-3 border-l-2 border-amber-500 pl-4 italic leading-relaxed text-navy-900">
+              <blockquote className="mt-3 border-l-2 border-gold-500 pl-4 italic leading-relaxed text-navy-900">
                 {dict.salvation.prayerText}
               </blockquote>
             </div>
 
-            <div className="rounded-xl bg-amber-50 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">
+            <div className="rounded-xl bg-gold-50 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gold-800">
                 {dict.salvation.scriptureRomansRef}
               </p>
-              <p className="mt-1 italic text-slate-700">{dict.salvation.scriptureRomansText}</p>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-amber-800">
+              <p className="mt-1 italic text-ink-700">{dict.salvation.scriptureRomansText}</p>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-gold-800">
                 {dict.salvation.scriptureJohnRef}
               </p>
-              <p className="mt-1 italic text-slate-700">{dict.salvation.scriptureJohnText}</p>
+              <p className="mt-1 italic text-ink-700">{dict.salvation.scriptureJohnText}</p>
             </div>
 
-            <div className="border-t border-slate-200 pt-4">
-              <p className="leading-relaxed text-slate-600">{dict.salvation.requestGuideIntro}</p>
+            <div className="border-t border-ink-200 pt-4">
+              <p className="leading-relaxed text-ink-600">{dict.salvation.requestGuideIntro}</p>
 
               <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3">
                 <div>
-                  <label htmlFor="salvation-name" className="mb-1 block text-xs font-medium text-slate-600">
+                  <label htmlFor="salvation-name" className="mb-1 block text-xs font-medium text-ink-600">
                     {dict.forms.fullName}
                   </label>
                   <input
@@ -168,14 +168,14 @@ export function SalvationBanner({ locale }: { locale: Locale }) {
                     onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
                     className={cn(
                       "w-full rounded-lg border px-3 py-2 text-sm",
-                      errors.fullName ? "border-red-500" : "border-slate-300"
+                      errors.fullName ? "border-red-500" : "border-ink-300"
                     )}
                   />
                   {errors.fullName && <p className="mt-1 text-xs text-red-600">{errors.fullName}</p>}
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="salvation-email" className="mb-1 block text-xs font-medium text-slate-600">
+                    <label htmlFor="salvation-email" className="mb-1 block text-xs font-medium text-ink-600">
                       {dict.forms.email}
                     </label>
                     <input
@@ -186,13 +186,13 @@ export function SalvationBanner({ locale }: { locale: Locale }) {
                       onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                       className={cn(
                         "w-full rounded-lg border px-3 py-2 text-sm",
-                        errors.email ? "border-red-500" : "border-slate-300"
+                        errors.email ? "border-red-500" : "border-ink-300"
                       )}
                     />
                     {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
                   </div>
                   <div>
-                    <label htmlFor="salvation-phone" className="mb-1 block text-xs font-medium text-slate-600">
+                    <label htmlFor="salvation-phone" className="mb-1 block text-xs font-medium text-ink-600">
                       {dict.forms.phone}
                     </label>
                     <input
@@ -202,7 +202,7 @@ export function SalvationBanner({ locale }: { locale: Locale }) {
                       autoComplete="tel"
                       value={form.phone}
                       onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                     />
                   </div>
                 </div>

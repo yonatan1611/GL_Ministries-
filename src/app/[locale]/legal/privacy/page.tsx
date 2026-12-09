@@ -80,15 +80,15 @@ export default async function PrivacyPolicyPage({ params }: LocalePageProps) {
   const content = CONTENT[locale];
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-ivory-50">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <h1 className="font-display text-3xl font-bold text-navy-900">{content.title}</h1>
-        <p className="mt-2 text-sm text-slate-500">{content.updated}</p>
+        <p className="mt-2 text-sm text-ink-500">{content.updated}</p>
         <div className="mt-8 flex flex-col gap-8">
           {content.sections.map((section) => (
             <section key={section.heading}>
               <h2 className="font-display text-lg font-bold text-navy-800">{section.heading}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{section.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-600">{section.body}</p>
             </section>
           ))}
         </div>

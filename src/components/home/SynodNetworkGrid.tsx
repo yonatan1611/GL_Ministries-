@@ -22,7 +22,7 @@ export function SynodNetworkGrid({ locale }: { locale: Locale }) {
           <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
             {dict.synods.sectionTitle}
           </h2>
-          <p className="mt-3 text-sm text-slate-600 sm:text-base">{dict.synods.sectionSubtitle}</p>
+          <p className="mt-3 text-sm text-ink-600 sm:text-base">{dict.synods.sectionSubtitle}</p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -30,7 +30,7 @@ export function SynodNetworkGrid({ locale }: { locale: Locale }) {
             <Link
               key={entry.synod}
               href={`/${locale}/locations?synod=${encodeURIComponent(entry.synod)}`}
-              className="group flex flex-col rounded-2xl border border-slate-200 p-6 shadow-sm transition-shadow hover:shadow-md"
+              className="group flex flex-col rounded-2xl border border-ink-200 p-6 shadow-sm transition-shadow hover:shadow-md"
             >
               {entry.synod === "East Showa" ? (
                 <MinistryImage
@@ -41,21 +41,21 @@ export function SynodNetworkGrid({ locale }: { locale: Locale }) {
                   className="h-6 w-6 rounded object-cover"
                 />
               ) : (
-                <Church className="h-6 w-6 text-amber-600" aria-hidden="true" />
+                <Church className="h-6 w-6 text-gold-600" aria-hidden="true" />
               )}
               <p className="mt-4 font-display text-3xl font-bold text-navy-900">
                 {entry.branchCount}
               </p>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
                 {dict.synods.branchesLabel}
               </p>
               <p className="mt-3 text-sm font-semibold text-navy-800">
                 {locale === "am" ? entry.labelAm : entry.labelEn}
               </p>
-              <p className="mt-2 flex-1 text-xs leading-relaxed text-slate-500">
+              <p className="mt-2 flex-1 text-xs leading-relaxed text-ink-500">
                 {locale === "am" ? entry.noteAm : entry.noteEn}
               </p>
-              <span className="mt-4 flex items-center gap-1 text-xs font-semibold text-amber-700 group-hover:underline">
+              <span className="mt-4 flex items-center gap-1 text-xs font-semibold text-gold-700 group-hover:underline">
                 {dict.synods.viewDirectory}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>

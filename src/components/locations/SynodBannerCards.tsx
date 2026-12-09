@@ -40,8 +40,8 @@ export function SynodBannerCards({
           className={cn(
             "flex min-h-[40px] shrink-0 touch-manipulation items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors",
             activeSynod === "all"
-              ? "border-amber-500 bg-amber-50 text-amber-800"
-              : "border-slate-300 bg-white text-slate-600"
+              ? "border-gold-500 bg-gold-50 text-gold-800"
+              : "border-ink-300 bg-white text-ink-600"
           )}
         >
           <Globe2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -57,7 +57,7 @@ export function SynodBannerCards({
               aria-pressed={isActive}
               className={cn(
                 "flex min-h-[40px] shrink-0 touch-manipulation items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors",
-                isActive ? "border-amber-500 bg-amber-50 text-amber-800" : "border-slate-300 bg-white text-slate-600"
+                isActive ? "border-gold-500 bg-gold-50 text-gold-800" : "border-ink-300 bg-white text-ink-600"
               )}
             >
               {locale === "am" ? entry.labelAm : entry.labelEn} ({entry.branchCount})
@@ -72,7 +72,7 @@ export function SynodBannerCards({
           spotlightColor="rgba(37, 99, 235, 0.22)"
           className={cn(
             "rounded-2xl border shadow-sm transition-colors",
-            activeSynod === "all" ? "border-amber-500 bg-amber-50" : "border-slate-200 bg-white hover:border-amber-300"
+            activeSynod === "all" ? "border-gold-500 bg-gold-50" : "border-ink-200 bg-white hover:border-gold-300"
           )}
         >
           <button
@@ -81,12 +81,12 @@ export function SynodBannerCards({
             aria-pressed={activeSynod === "all"}
             className="flex w-full flex-col items-start p-5 text-left"
           >
-            <Globe2 className="h-6 w-6 text-amber-600" aria-hidden="true" />
+            <Globe2 className="h-6 w-6 text-gold-600" aria-hidden="true" />
             <p className="mt-3 font-display text-2xl font-bold text-navy-900">
               <CountUp to={totalBranches} duration={1.5} />
             </p>
             <p className="text-sm font-semibold text-navy-800">{dict.locationsPage.allSynodsLabel}</p>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500">{dict.locationsPage.allSynodsNote}</p>
+            <p className="mt-1 text-xs leading-relaxed text-ink-500">{dict.locationsPage.allSynodsNote}</p>
           </button>
         </SpotlightCard>
 
@@ -98,7 +98,7 @@ export function SynodBannerCards({
               spotlightColor="rgba(37, 99, 235, 0.22)"
               className={cn(
                 "rounded-2xl border shadow-sm transition-colors",
-                isActive ? "border-amber-500 bg-amber-50" : "border-slate-200 bg-white hover:border-amber-300"
+                isActive ? "border-gold-500 bg-gold-50" : "border-ink-200 bg-white hover:border-gold-300"
               )}
             >
               <button
@@ -118,7 +118,7 @@ export function SynodBannerCards({
                     />
                   </div>
                 ) : (
-                  <Church className="h-6 w-6 text-amber-600" aria-hidden="true" />
+                  <Church className="h-6 w-6 text-gold-600" aria-hidden="true" />
                 )}
                 <p className="mt-3 font-display text-2xl font-bold text-navy-900">
                   <CountUp to={entry.branchCount} duration={1.5} />
@@ -126,7 +126,7 @@ export function SynodBannerCards({
                 <p className="text-sm font-semibold text-navy-800">
                   {locale === "am" ? entry.labelAm : entry.labelEn}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                <p className="mt-1 text-xs leading-relaxed text-ink-500">
                   {locale === "am" ? entry.noteAm : entry.noteEn}
                 </p>
               </button>

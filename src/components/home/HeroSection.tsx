@@ -301,7 +301,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
                 getYoutubeAutoplayEmbedUrl(activeClip.youtubeId, timestampToSeconds(activeClip.startTime))
               )
             }
-            className="absolute bottom-4 right-4 z-10 hidden rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-300/80 backdrop-blur-sm transition hover:bg-white/10 hover:text-white md:block"
+            className="absolute bottom-4 right-4 z-10 hidden rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-ink-300/80 backdrop-blur-sm transition hover:bg-white/10 hover:text-white md:block"
           >
             {activeClip.label}
           </button>
@@ -325,7 +325,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
           <BlurText text={dict.hero.headline} animateBy="words" direction="top" delay={60} duration={0.8} />
         </h1>
 
-        <p className="mb-10 hidden max-w-2xl text-xs font-normal leading-relaxed text-slate-200/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] md:block sm:text-base">
+        <p className="mb-10 hidden max-w-2xl text-xs font-normal leading-relaxed text-ink-200/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] md:block sm:text-base">
           {dict.hero.subtitle}
         </p>
 
@@ -374,7 +374,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
         <button
           type="button"
           onClick={() => setIsWatchOpen(true)}
-          className="mt-5 hidden items-center gap-2 text-sm text-slate-300 transition-colors hover:text-white md:inline-flex"
+          className="mt-5 hidden items-center gap-2 text-sm text-ink-300 transition-colors hover:text-white md:inline-flex"
         >
           <PlayCircle className="h-4 w-4" aria-hidden="true" />
           {dict.hero.ctaWatch}

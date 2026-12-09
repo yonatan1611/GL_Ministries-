@@ -95,13 +95,13 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
           <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl text-balance">
             {dict.stayConnected.sectionTitle}
           </h2>
-          <p className="mt-3 text-sm text-slate-600 sm:text-base">{dict.stayConnected.subheadline}</p>
+          <p className="mt-3 text-sm text-ink-600 sm:text-base">{dict.stayConnected.subheadline}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div>
-              <label htmlFor="sc-first-name" className="mb-1 block text-xs font-medium text-slate-600">
+              <label htmlFor="sc-first-name" className="mb-1 block text-xs font-medium text-ink-600">
                 {dict.forms.firstName}
               </label>
               <input
@@ -112,7 +112,7 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
                 onChange={(e) => setForm((f) => ({ ...f, firstName: e.target.value }))}
                 className={cn(
                   "w-full rounded border px-3 py-2 text-sm",
-                  errors.firstName ? "border-red-500" : "border-slate-300"
+                  errors.firstName ? "border-red-500" : "border-ink-300"
                 )}
               />
               {errors.firstName && <p className="mt-1 text-xs text-red-600">{errors.firstName}</p>}
@@ -122,7 +122,7 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
                 optional phone, per the mobile forms simplification) —
                 still fully available at lg+. */}
             <div className="hidden lg:block">
-              <label htmlFor="sc-last-name" className="mb-1 block text-xs font-medium text-slate-600">
+              <label htmlFor="sc-last-name" className="mb-1 block text-xs font-medium text-ink-600">
                 {dict.forms.lastName}
               </label>
               <input
@@ -133,7 +133,7 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
                 onChange={(e) => setForm((f) => ({ ...f, lastName: e.target.value }))}
                 className={cn(
                   "w-full rounded border px-3 py-2 text-sm",
-                  errors.lastName ? "border-red-500" : "border-slate-300"
+                  errors.lastName ? "border-red-500" : "border-ink-300"
                 )}
               />
               {errors.lastName && <p className="mt-1 text-xs text-red-600">{errors.lastName}</p>}
@@ -141,8 +141,8 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
           </div>
 
           <div>
-            <label htmlFor="sc-email" className="mb-1 block text-xs font-medium text-slate-600">
-              {dict.forms.email} <span className="text-crimson-600">*</span>
+            <label htmlFor="sc-email" className="mb-1 block text-xs font-medium text-ink-600">
+              {dict.forms.email} <span className="text-red-600">*</span>
             </label>
             <input
               id="sc-email"
@@ -153,14 +153,14 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
               onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
               className={cn(
                 "w-full rounded border px-3 py-2 text-sm",
-                errors.email ? "border-red-500" : "border-slate-300"
+                errors.email ? "border-red-500" : "border-ink-300"
               )}
             />
             {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
           </div>
 
           <div>
-            <label htmlFor="sc-phone" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="sc-phone" className="mb-1 block text-xs font-medium text-ink-600">
               {dict.forms.phone} (SMS / WhatsApp / Telegram)
             </label>
             <input
@@ -170,49 +170,49 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
               autoComplete="tel"
               value={form.phone}
               onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-              className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded border border-ink-300 px-3 py-2 text-sm"
             />
           </div>
 
-          <div className="flex flex-col gap-2.5 rounded bg-slate-50 p-4">
-            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
+          <div className="flex flex-col gap-2.5 rounded bg-ivory-50 p-4">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink-700">
               <input
                 type="checkbox"
                 checked={form.wantsUpdates}
                 onChange={(e) => setForm((f) => ({ ...f, wantsUpdates: e.target.checked }))}
-                className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                className="size-5 shrink-0 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
               />
               {dict.stayConnected.checkboxUpdates}
             </label>
-            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink-700">
               <input
                 type="checkbox"
                 checked={form.agreesInformational}
                 onChange={(e) => setForm((f) => ({ ...f, agreesInformational: e.target.checked }))}
-                className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                className="size-5 shrink-0 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
               />
               {dict.stayConnected.checkboxInformational}
             </label>
-            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink-700">
               <input
                 type="checkbox"
                 checked={form.agreesDonationSolicitation}
                 onChange={(e) => setForm((f) => ({ ...f, agreesDonationSolicitation: e.target.checked }))}
-                className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                className="size-5 shrink-0 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
               />
               {dict.stayConnected.checkboxDonation}
             </label>
-            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink-700">
               <input
                 type="checkbox"
                 required
                 checked={form.agreesPrivacyPolicy}
                 onChange={(e) => setForm((f) => ({ ...f, agreesPrivacyPolicy: e.target.checked }))}
-                className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                className="size-5 shrink-0 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
               />
               <span>
                 {privacyBefore}
-                <Link href={`/${locale}/legal/privacy`} className="underline hover:text-amber-700">
+                <Link href={`/${locale}/legal/privacy`} className="underline hover:text-gold-700">
                   {dict.footer.privacyPolicy}
                 </Link>
                 {privacyAfter}
@@ -223,12 +223,12 @@ export function StayConnectedSignupSection({ locale }: { locale: Locale }) {
             )}
           </div>
 
-          <p className="text-[13px] leading-relaxed text-slate-500">{dict.stayConnected.tcpaDisclosure}</p>
+          <p className="text-[13px] leading-relaxed text-ink-500">{dict.stayConnected.tcpaDisclosure}</p>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded bg-gradient-to-r from-[#1B365D] to-[#2563EB] px-4 py-3.5 font-nav text-sm font-extrabold uppercase tracking-wider text-white hover:brightness-110 disabled:opacity-60"
+            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded bg-gradient-to-r from-[#1B365D] to-[#2563EB] px-4 py-3.5 font-sans text-sm font-extrabold uppercase tracking-wider text-white hover:brightness-110 disabled:opacity-60"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {dict.stayConnected.submitLabel}

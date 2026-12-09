@@ -172,12 +172,12 @@ export function AdminEventsModule({
         setForm((f) => ({ ...f, [key]: e.target.value })),
       className: cn(
         "w-full rounded-lg border px-3 py-2 text-sm",
-        errors[key] ? "border-red-500" : "border-slate-300"
+        errors[key] ? "border-red-500" : "border-ink-300"
       ),
     };
     return (
       <div>
-        <label htmlFor={commonProps.id} className="mb-1 block text-xs font-medium text-slate-600">
+        <label htmlFor={commonProps.id} className="mb-1 block text-xs font-medium text-ink-600">
           {label}
         </label>
         {isTextarea ? <textarea rows={2} {...commonProps} /> : <input type="text" {...commonProps} />}
@@ -201,7 +201,7 @@ export function AdminEventsModule({
                   onClick={() => setKindFilter(kind)}
                   className={cn(
                     "rounded-full border px-3 py-1.5 text-xs font-bold",
-                    kindFilter === kind ? "border-navy-900 bg-navy-900 text-white" : "border-slate-300 text-slate-600 hover:bg-slate-50"
+                    kindFilter === kind ? "border-navy-900 bg-navy-900 text-white" : "border-ink-300 text-ink-600 hover:bg-ivory-50"
                   )}
                 >
                   {kind === "all" ? `All (${rsvps.length})` : `${KIND_LABELS[kind]} (${rsvps.filter((r) => r.kind === kind).length})`}
@@ -213,7 +213,7 @@ export function AdminEventsModule({
             type="button"
             onClick={handleExport}
             disabled={sorted.length === 0}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-lg border border-ink-300 px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-ivory-50 disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             {dict.admin.exportCsvButton}
@@ -221,11 +221,11 @@ export function AdminEventsModule({
         </div>
 
         {sorted.length === 0 ? (
-          <p className="text-sm text-slate-500">{dict.admin.noDataLabel}</p>
+          <p className="text-sm text-ink-500">{dict.admin.noDataLabel}</p>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-ink-200 bg-white">
             <table className="w-full min-w-[800px] text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-ivory-50 text-xs uppercase tracking-wide text-ink-500">
                 <tr>
                   <th className="px-4 py-3">Date</th>
                   <th className="px-4 py-3">Kind</th>
@@ -234,10 +234,10 @@ export function AdminEventsModule({
                   <th className="px-4 py-3">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-ink-100">
                 {sorted.map((rsvp) => (
                   <tr key={rsvp.id}>
-                    <td className="px-4 py-3 text-xs text-slate-500">
+                    <td className="px-4 py-3 text-xs text-ink-500">
                       {new Date(rsvp.createdAt).toLocaleDateString(locale === "am" ? "am-ET" : "en-US")}
                     </td>
                     <td className="px-4 py-3">
@@ -246,10 +246,10 @@ export function AdminEventsModule({
                       </span>
                     </td>
                     <td className="px-4 py-3 font-medium text-navy-900">{rsvp.fullName}</td>
-                    <td className="px-4 py-3 text-xs text-slate-500">
+                    <td className="px-4 py-3 text-xs text-ink-500">
                       {rsvp.email} {rsvp.phone ? `· ${rsvp.phone}` : ""}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 text-xs text-ink-600">
                       {rsvp.eventId
                         ? eventTitleById[rsvp.eventId] ?? rsvp.eventId
                         : Object.entries(rsvp.details ?? {})
@@ -264,9 +264,9 @@ export function AdminEventsModule({
         )}
       </div>
 
-      <form onSubmit={handleAddEvent} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <form onSubmit={handleAddEvent} className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
         <p className="flex items-center gap-1.5 text-sm font-semibold text-navy-900">
-          <Plus className="h-4 w-4 text-amber-600" aria-hidden="true" />
+          <Plus className="h-4 w-4 text-gold-600" aria-hidden="true" />
           {dict.admin.addEventTitle}
         </p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -275,7 +275,7 @@ export function AdminEventsModule({
           {field("dateRangeEn", "Date Range (English)")}
           {field("dateRangeAm", "Date Range (Amharic)")}
           <div>
-            <label htmlFor="admin-event-endDate" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="admin-event-endDate" className="mb-1 block text-xs font-medium text-ink-600">
               Last Day of Event (hides it from the homepage once past)
             </label>
             <input
@@ -285,7 +285,7 @@ export function AdminEventsModule({
               onChange={(e) => setForm((f) => ({ ...f, endDate: e.target.value }))}
               className={cn(
                 "w-full rounded-lg border px-3 py-2 text-sm",
-                errors.endDate ? "border-red-500" : "border-slate-300"
+                errors.endDate ? "border-red-500" : "border-ink-300"
               )}
             />
             {errors.endDate && <p className="mt-1 text-xs text-red-600">{errors.endDate}</p>}
@@ -293,14 +293,14 @@ export function AdminEventsModule({
           {field("locationEn", "Location (English) — e.g. Washington, D.C. Sanctuary")}
           {field("locationAm", "Location (Amharic)")}
           <div>
-            <label htmlFor="admin-event-category" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="admin-event-category" className="mb-1 block text-xs font-medium text-ink-600">
               Category
             </label>
             <select
               id="admin-event-category"
               value={form.category}
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as FormState["category"] }))}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
             >
               {EVENT_CATEGORIES.map((category) => (
                 <option key={category} value={category}>
@@ -309,12 +309,12 @@ export function AdminEventsModule({
               ))}
             </select>
           </div>
-          <label className="flex items-center gap-2 self-end pb-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 self-end pb-2 text-sm text-ink-700">
             <input
               type="checkbox"
               checked={form.isLiveStreamed}
               onChange={(e) => setForm((f) => ({ ...f, isLiveStreamed: e.target.checked }))}
-              className="h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+              className="h-4 w-4 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
             />
             Live Streamed
           </label>
@@ -323,19 +323,19 @@ export function AdminEventsModule({
           {field("descriptionEn", "Description (English)", true)}
           {field("descriptionAm", "Description (Amharic)", true)}
         </div>
-        <label className="mt-3 flex items-center gap-2 text-sm text-slate-700">
+        <label className="mt-3 flex items-center gap-2 text-sm text-ink-700">
           <input
             type="checkbox"
             checked={form.alsoPostHighlight}
             onChange={(e) => setForm((f) => ({ ...f, alsoPostHighlight: e.target.checked }))}
-            className="h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+            className="h-4 w-4 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
           />
           Also post this to &quot;Recent Updates &amp; Highlights&quot; on the Homepage
         </label>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-4 flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+          className="mt-4 flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
         >
           {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
           {dict.admin.addEventButton}

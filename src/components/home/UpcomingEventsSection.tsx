@@ -68,7 +68,7 @@ export function UpcomingEventsSection({ locale }: { locale: Locale }) {
             <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl text-balance">
               <SplitText text={dict.eventsSection.sectionTitle} animateBy="words" as="span" />
             </h2>
-            <p className="mt-3 text-sm text-slate-600 sm:text-base">{dict.eventsSection.sectionSubtitle}</p>
+            <p className="mt-3 text-sm text-ink-600 sm:text-base">{dict.eventsSection.sectionSubtitle}</p>
           </div>
 
           <div className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto -mx-4 px-4 pb-4 md:mx-0 md:grid md:grid-cols-1 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
@@ -86,25 +86,25 @@ export function UpcomingEventsSection({ locale }: { locale: Locale }) {
                 <h3 className="mt-3 font-display text-lg font-bold text-navy-900">
                   {locale === "am" ? event.titleAm : event.titleEn}
                 </h3>
-                <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-500">
-                  <CalendarDays className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                <p className="mt-2 flex items-center gap-1.5 text-sm text-ink-500">
+                  <CalendarDays className="h-4 w-4 text-gold-600" aria-hidden="true" />
                   {locale === "am" ? event.dateRangeAm : event.dateRangeEn}
                 </p>
-                <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
-                  <MapPin className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-500">
+                  <MapPin className="h-4 w-4 text-gold-600" aria-hidden="true" />
                   {locale === "am" ? event.locationAm : event.locationEn}
                 </p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-600">
                   {locale === "am" ? event.descriptionAm : event.descriptionEn}
                 </p>
                 {event.isLiveStreamed && (
-                  <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-crimson-600">
+                  <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-red-600">
                     <Radio className="h-3.5 w-3.5" aria-hidden="true" />
                     {dict.eventsSection.liveStreamed}
                   </p>
                 )}
                 {Boolean(registeredCounts[event.id]) && (
-                  <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-amber-700">
+                  <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-gold-700">
                     <Users className="h-3.5 w-3.5" aria-hidden="true" />
                     {dict.eventsSection.registeredCountTemplate.replace(
                       "{count}",
@@ -115,7 +115,7 @@ export function UpcomingEventsSection({ locale }: { locale: Locale }) {
                 <button
                   type="button"
                   onClick={() => setActiveEvent(event)}
-                  className="mt-5 w-full rounded bg-brand-logo-gradient px-4 py-2.5 font-nav text-sm font-bold uppercase tracking-wide text-white hover:brightness-110"
+                  className="mt-5 w-full rounded bg-brand-logo-gradient px-4 py-2.5 font-sans text-sm font-bold uppercase tracking-wide text-white hover:brightness-110"
                 >
                   {dict.buttons.rsvp}
                 </button>
@@ -145,37 +145,37 @@ export function UpcomingEventsSection({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={() => setActiveAction("Volunteer")}
-              className="flex flex-col items-start border border-navy-800 bg-navy-900 p-6 text-left shadow-sm transition-colors hover:border-amber-600"
+              className="flex flex-col items-start border border-navy-800 bg-navy-900 p-6 text-left shadow-sm transition-colors hover:border-gold-600"
             >
-              <Wrench className="h-6 w-6 text-amber-400" aria-hidden="true" />
+              <Wrench className="h-6 w-6 text-gold-400" aria-hidden="true" />
               <p className="mt-4 font-display text-base font-bold text-white">{dict.actionCards.volunteerTitle}</p>
               <p className="mt-2 text-sm leading-relaxed text-navy-300">{dict.actionCards.volunteerDesc}</p>
             </button>
 
-            <div className="flex flex-col items-start border border-navy-800 bg-navy-900 p-6 text-left shadow-sm transition-colors hover:border-amber-600">
+            <div className="flex flex-col items-start border border-navy-800 bg-navy-900 p-6 text-left shadow-sm transition-colors hover:border-gold-600">
               <button type="button" onClick={() => setActiveAction("Outreach")} className="flex flex-col items-start text-left">
-                <MapPinned className="h-6 w-6 text-amber-400" aria-hidden="true" />
+                <MapPinned className="h-6 w-6 text-gold-400" aria-hidden="true" />
                 <p className="mt-4 font-display text-base font-bold text-white">{dict.actionCards.outreachTitle}</p>
                 <p className="mt-2 text-sm leading-relaxed text-navy-300">{dict.actionCards.outreachDesc}</p>
               </button>
               <Link
                 href={`/${locale}/locations?synod=Eastern+Ethiopia`}
-                className="mt-3 flex min-h-11 items-center text-sm font-semibold text-amber-400 hover:underline md:min-h-0"
+                className="mt-3 flex min-h-11 items-center text-sm font-semibold text-gold-400 hover:underline md:min-h-0"
               >
                 {dict.actionCards.outreachLinkLabel}
               </Link>
             </div>
 
-            <div className="flex flex-col items-start border border-navy-800 bg-navy-900 p-6 text-left shadow-sm transition-colors hover:border-amber-600">
+            <div className="flex flex-col items-start border border-navy-800 bg-navy-900 p-6 text-left shadow-sm transition-colors hover:border-gold-600">
               <button type="button" onClick={openPrayerModal} className="flex flex-col items-start text-left">
-                <HandHeart className="h-6 w-6 text-amber-400" aria-hidden="true" />
+                <HandHeart className="h-6 w-6 text-gold-400" aria-hidden="true" />
                 <p className="mt-4 font-display text-base font-bold text-white">{dict.actionCards.prayerTitle}</p>
                 <p className="mt-2 text-sm leading-relaxed text-navy-300">{dict.actionCards.prayerDesc}</p>
               </button>
               <button
                 type="button"
                 onClick={() => setActiveInquiry("Pastoral Counseling")}
-                className="mt-3 flex min-h-11 items-center text-sm font-semibold text-amber-400 hover:underline md:min-h-0"
+                className="mt-3 flex min-h-11 items-center text-sm font-semibold text-gold-400 hover:underline md:min-h-0"
               >
                 {dict.actionCards.pastoralCounselingCta}
               </button>
@@ -184,9 +184,9 @@ export function UpcomingEventsSection({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={() => setActiveAction("Home Groups")}
-              className="flex flex-col items-start border border-navy-800 bg-navy-900 p-6 text-left shadow-sm transition-colors hover:border-amber-600"
+              className="flex flex-col items-start border border-navy-800 bg-navy-900 p-6 text-left shadow-sm transition-colors hover:border-gold-600"
             >
-              <UsersRound className="h-6 w-6 text-amber-400" aria-hidden="true" />
+              <UsersRound className="h-6 w-6 text-gold-400" aria-hidden="true" />
               <p className="mt-4 font-display text-base font-bold text-white">{dict.actionCards.groupsTitle}</p>
               <p className="mt-2 text-sm leading-relaxed text-navy-300">{dict.actionCards.groupsDesc}</p>
             </button>

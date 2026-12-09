@@ -74,7 +74,7 @@ export function MediaTheater({ locale, sermon, mode, onModeChange, onRequestPray
           aria-pressed={mode === "ondemand"}
           className={cn(
             "rounded-lg px-4 py-2 text-sm font-semibold transition-colors",
-            mode === "ondemand" ? "bg-amber-600 text-white" : "text-slate-300 hover:bg-navy-800"
+            mode === "ondemand" ? "bg-gold-600 text-white" : "text-ink-300 hover:bg-navy-800"
           )}
         >
           {dict.sermonsPage.onDemandTabLabel}
@@ -85,7 +85,7 @@ export function MediaTheater({ locale, sermon, mode, onModeChange, onRequestPray
           aria-pressed={mode === "live"}
           className={cn(
             "flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition-colors",
-            mode === "live" ? "bg-amber-600 text-white" : "text-slate-300 hover:bg-navy-800"
+            mode === "live" ? "bg-gold-600 text-white" : "text-ink-300 hover:bg-navy-800"
           )}
         >
           <Radio className="h-4 w-4" aria-hidden="true" />
@@ -127,7 +127,7 @@ function ChannelBar({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   return (
     <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-navy-800 pt-5">
-      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+      <span className="text-xs font-semibold uppercase tracking-wide text-ink-400">
         {dict.sermonsPage.followEverywhereLabel}
       </span>
       {CHANNEL_BADGES.map(({ href, labelEn, labelAm, Icon }) => (
@@ -136,7 +136,7 @@ function ChannelBar({ locale }: { locale: Locale }) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 rounded-full border border-navy-700 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-amber-500 hover:text-amber-400"
+          className="flex items-center gap-1.5 rounded-full border border-navy-700 px-3 py-1.5 text-xs font-semibold text-ink-200 hover:border-gold-500 hover:text-gold-400"
         >
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
           {locale === "am" ? labelAm : labelEn}
@@ -231,9 +231,9 @@ function OnDemandView({
     <div>
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-400">{sermon.yearLabel}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-gold-400">{sermon.yearLabel}</p>
           <h2 className="mt-1 font-display text-xl font-bold sm:text-2xl">{title}</h2>
-          <p className="mt-1 text-sm text-slate-300">
+          <p className="mt-1 text-sm text-ink-300">
             {speaker}
             {scripture ? ` · ${scripture}` : ""}
           </p>
@@ -247,7 +247,7 @@ function OnDemandView({
               aria-pressed={playerMode === "video"}
               className={cn(
                 "rounded px-3 py-1.5 text-xs font-semibold",
-                playerMode === "video" ? "bg-amber-600 text-white" : "text-slate-300 hover:bg-navy-800"
+                playerMode === "video" ? "bg-gold-600 text-white" : "text-ink-300 hover:bg-navy-800"
               )}
             >
               {dict.sermonsPage.hdVideoMode}
@@ -258,7 +258,7 @@ function OnDemandView({
               aria-pressed={playerMode === "audio"}
               className={cn(
                 "rounded px-3 py-1.5 text-xs font-semibold",
-                playerMode === "audio" ? "bg-amber-600 text-white" : "text-slate-300 hover:bg-navy-800"
+                playerMode === "audio" ? "bg-gold-600 text-white" : "text-ink-300 hover:bg-navy-800"
               )}
             >
               {dict.sermonsPage.audioMode}
@@ -302,7 +302,7 @@ function OnDemandView({
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? dict.sermonsPage.pauseAria : dict.sermonsPage.playAria}
-                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-amber-600 text-white hover:bg-amber-700"
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold-600 text-white hover:bg-gold-700"
               >
                 {isPlaying ? (
                   <Pause className="h-6 w-6" aria-hidden="true" />
@@ -314,7 +314,7 @@ function OnDemandView({
               <AudioWaveform isPlaying={isPlaying} />
             </div>
 
-            <div className="mt-4 flex items-center gap-3 text-xs text-slate-400">
+            <div className="mt-4 flex items-center gap-3 text-xs text-ink-400">
               <span>{formatSecondsToDuration(currentTime)}</span>
               <input
                 type="range"
@@ -323,7 +323,7 @@ function OnDemandView({
                 step={1}
                 value={Math.min(currentTime, durationSeconds)}
                 onChange={(e) => handleScrub(Number(e.target.value))}
-                className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-navy-700 accent-amber-500"
+                className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-navy-700 accent-gold-500"
                 aria-label={dict.sermonsPage.audioMode}
               />
               <span>{formatSecondsToDuration(durationSeconds)}</span>
@@ -335,7 +335,7 @@ function OnDemandView({
                   type="button"
                   onClick={() => skip(-15)}
                   aria-label={dict.sermonsPage.skipBack}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-navy-700 text-slate-300 hover:bg-navy-800"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-navy-700 text-ink-300 hover:bg-navy-800"
                 >
                   <Rewind className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -343,14 +343,14 @@ function OnDemandView({
                   type="button"
                   onClick={() => skip(15)}
                   aria-label={dict.sermonsPage.skipForward}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-navy-700 text-slate-300 hover:bg-navy-800"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-navy-700 text-ink-300 hover:bg-navy-800"
                 >
                   <FastForward className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="text-xs text-slate-400">{dict.sermonsPage.speedLabel}</span>
+                <span className="text-xs text-ink-400">{dict.sermonsPage.speedLabel}</span>
                 {PLAYBACK_RATES.map((rate) => (
                   <button
                     key={rate}
@@ -359,7 +359,7 @@ function OnDemandView({
                     aria-pressed={playbackRate === rate}
                     className={cn(
                       "rounded px-2 py-1 text-xs font-semibold",
-                      playbackRate === rate ? "bg-amber-600 text-white" : "text-slate-300 hover:bg-navy-800"
+                      playbackRate === rate ? "bg-gold-600 text-white" : "text-ink-300 hover:bg-navy-800"
                     )}
                   >
                     {rate}x
@@ -376,7 +376,7 @@ function OnDemandView({
           href={getYoutubeWatchUrl(sermon.youtubeId)}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
+          className="flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white hover:bg-gold-700"
         >
           <Youtube className="h-4 w-4" aria-hidden="true" />
           {dict.sermonsPage.watchYoutube}
@@ -385,7 +385,7 @@ function OnDemandView({
           href={YOUTUBE_CHANNEL.subscribeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-navy-800"
+          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-ink-200 hover:bg-navy-800"
         >
           <Radio className="h-4 w-4" aria-hidden="true" />
           {dict.sermonsPage.subscribeYoutube}
@@ -397,7 +397,7 @@ function OnDemandView({
             onClick={() =>
               showToast(dict.sermonsPage.downloadAudioTemplate.replace("{size}", String(sermon.audioSizeMb ?? 0)), "info")
             }
-            className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-navy-800"
+            className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-ink-200 hover:bg-navy-800"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             {dict.sermonsPage.downloadAudioTemplate.replace("{size}", String(sermon.audioSizeMb ?? 0))}
@@ -406,7 +406,7 @@ function OnDemandView({
         <button
           type="button"
           onClick={handleShare}
-          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-navy-800"
+          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-ink-200 hover:bg-navy-800"
         >
           <Share2 className="h-4 w-4" aria-hidden="true" />
           {dict.sermonsPage.shareTeaching}
@@ -415,7 +415,7 @@ function OnDemandView({
           type="button"
           onClick={() => setShowStudyNotes((open) => !open)}
           aria-expanded={showStudyNotes}
-          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-navy-800"
+          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-ink-200 hover:bg-navy-800"
         >
           {showStudyNotes ? (
             <ChevronUp className="h-4 w-4" aria-hidden="true" />
@@ -427,9 +427,9 @@ function OnDemandView({
       </div>
 
       {showStudyNotes && (
-        <div className="mt-4 rounded-xl border border-navy-800 bg-navy-900 p-5 text-sm text-slate-200">
-          {scripture && <p className="font-semibold text-amber-400">{scripture}</p>}
-          {scriptureOther && <p className="text-slate-400">{scriptureOther}</p>}
+        <div className="mt-4 rounded-xl border border-navy-800 bg-navy-900 p-5 text-sm text-ink-200">
+          {scripture && <p className="font-semibold text-gold-400">{scripture}</p>}
+          {scriptureOther && <p className="text-ink-400">{scriptureOther}</p>}
           <p className="mt-3 leading-relaxed">{summary}</p>
         </div>
       )}
@@ -444,7 +444,7 @@ function AudioWaveform({ isPlaying }: { isPlaying: boolean }) {
       {bars.map((height, index) => (
         <span
           key={index}
-          className={cn("w-1.5 rounded-full bg-amber-500", isPlaying ? "animate-pulse" : "opacity-40")}
+          className={cn("w-1.5 rounded-full bg-gold-500", isPlaying ? "animate-pulse" : "opacity-40")}
           style={{
             height: `${height}px`,
             animationDelay: `${index * 90}ms`,
@@ -527,16 +527,16 @@ function LiveView({
             {dict.sermonsPage.liveNowBadge}
           </span>
         ) : (
-          <span className="rounded-full bg-navy-800 px-4 py-1.5 text-sm font-semibold text-slate-300">
+          <span className="rounded-full bg-navy-800 px-4 py-1.5 text-sm font-semibold text-ink-300">
             {dict.sermonsPage.offlineBadge}
           </span>
         )}
 
         {activeLabels && (
-          <span className="text-sm text-slate-300">{dict.schedule[activeLabels.titleKey]}</span>
+          <span className="text-sm text-ink-300">{dict.schedule[activeLabels.titleKey]}</span>
         )}
         {!isLiveNow && nextLabels && status.minutesUntilNext !== null && (
-          <span className="text-sm text-slate-300">
+          <span className="text-sm text-ink-300">
             {dict.sermonsPage.nextBroadcastLabel}: {dict.schedule[nextLabels.titleKey]} —{" "}
             {formatCountdown(status.minutesUntilNext)}
           </span>
@@ -558,15 +558,15 @@ function LiveView({
 
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="rounded-xl border border-navy-800 bg-navy-900 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-400">{dict.schedule.hqTitle}</p>
-          <p className="mt-2 text-sm text-slate-200">{dict.schedule.hqSunday}</p>
-          <p className="text-sm text-slate-200">{dict.schedule.hqWednesday}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-gold-400">{dict.schedule.hqTitle}</p>
+          <p className="mt-2 text-sm text-ink-200">{dict.schedule.hqSunday}</p>
+          <p className="text-sm text-ink-200">{dict.schedule.hqWednesday}</p>
         </div>
         <div className="rounded-xl border border-navy-800 bg-navy-900 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-400">{dict.schedule.dcTitle}</p>
-          <p className="mt-1 text-xs text-slate-500">{dict.schedule.dcAddress}</p>
-          <p className="mt-2 text-sm text-slate-200">{dict.schedule.dcSunday}</p>
-          <p className="text-sm text-slate-200">{dict.schedule.dcWednesday}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-gold-400">{dict.schedule.dcTitle}</p>
+          <p className="mt-1 text-xs text-ink-500">{dict.schedule.dcAddress}</p>
+          <p className="mt-2 text-sm text-ink-200">{dict.schedule.dcSunday}</p>
+          <p className="text-sm text-ink-200">{dict.schedule.dcWednesday}</p>
         </div>
       </div>
 
@@ -575,7 +575,7 @@ function LiveView({
           href={YOUTUBE_CHANNEL.channelUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
+          className="flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white hover:bg-gold-700"
         >
           <Youtube className="h-4 w-4" aria-hidden="true" />
           {dict.sermonsPage.watchYoutube}
@@ -584,7 +584,7 @@ function LiveView({
           href={SOCIAL_LINKS.facebookLiveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-navy-800"
+          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-ink-200 hover:bg-navy-800"
         >
           <FacebookIcon className="h-4 w-4" aria-hidden="true" />
           {dict.sermonsPage.watchFacebookLive}
@@ -593,7 +593,7 @@ function LiveView({
           href={YOUTUBE_CHANNEL.channelUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-navy-800"
+          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-ink-200 hover:bg-navy-800"
         >
           <Headphones className="h-4 w-4" aria-hidden="true" />
           {dict.sermonsPage.listenAudioStream}
@@ -601,7 +601,7 @@ function LiveView({
         <button
           type="button"
           onClick={onRequestPrayerComment}
-          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-navy-800"
+          className="flex items-center gap-1.5 rounded-lg border border-navy-700 px-4 py-2 text-sm font-semibold text-ink-200 hover:bg-navy-800"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           {dict.sermonsPage.submitPrayerComment}

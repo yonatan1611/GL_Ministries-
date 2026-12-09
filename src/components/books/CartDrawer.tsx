@@ -142,17 +142,17 @@ async function submitOrder(payload: Record<string, unknown>) {
         aria-label={dict.cart.title}
         className="relative flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden overscroll-contain rounded-t-2xl bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:rounded-2xl sm:pb-0"
       >
-        <span aria-hidden="true" className="mx-auto mb-1 mt-3 h-1.5 w-12 shrink-0 rounded-full bg-slate-300 sm:hidden" />
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4">
+        <span aria-hidden="true" className="mx-auto mb-1 mt-3 h-1.5 w-12 shrink-0 rounded-full bg-ink-300 sm:hidden" />
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink-200 bg-white px-5 py-4">
           <h2 className="flex items-center gap-2 font-display text-lg font-bold text-navy-900">
-            <ShoppingBag className="h-5 w-5 text-amber-600" aria-hidden="true" />
+            <ShoppingBag className="h-5 w-5 text-gold-600" aria-hidden="true" />
             {dict.cart.title}
           </h2>
           <button
             type="button"
             onClick={() => setIsCartOpen(false)}
             aria-label={dict.cart.closeAria}
-            className="flex h-11 w-11 touch-manipulation items-center justify-center rounded-lg text-slate-500 transition-transform active:scale-[0.98] hover:bg-slate-100"
+            className="flex h-11 w-11 touch-manipulation items-center justify-center rounded-lg text-ink-500 transition-transform active:scale-[0.98] hover:bg-ivory-100"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -160,15 +160,15 @@ async function submitOrder(payload: Record<string, unknown>) {
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {items.length === 0 ? (
-            <p className="py-10 text-center text-sm text-slate-500">{dict.cart.empty}</p>
+            <p className="py-10 text-center text-sm text-ink-500">{dict.cart.empty}</p>
           ) : (
             <ul className="flex flex-col gap-4">
               {items.map((item) => (
                 <li
                   key={`${item.bookId}-${item.format}`}
-                  className="flex gap-3 border-b border-slate-100 pb-4 last:border-0"
+                  className="flex gap-3 border-b border-ink-100 pb-4 last:border-0"
                 >
-                  <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-md border border-amber-500/30 bg-navy-900">
+                  <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-md border border-gold-500/30 bg-navy-900">
                     <BookCoverImage
                       src={item.coverImageUrl ?? MINISTRY_IMAGES.bookHearingGodsVoiceCover}
                       alt=""
@@ -178,13 +178,13 @@ async function submitOrder(payload: Record<string, unknown>) {
                   </div>
                   <div className="flex-1">
                     <p className="text-sm font-semibold text-navy-900">{lineLabel(item)}</p>
-                    <p className="text-xs text-slate-500">{formatLabel(item.format)}</p>
+                    <p className="text-xs text-ink-500">{formatLabel(item.format)}</p>
                     <div className="mt-2 flex items-center gap-2">
                       <button
                         type="button"
                         aria-label={dict.cart.decrease}
                         onClick={() => updateQuantity(item.bookId, item.format, item.quantity - 1)}
-                        className="flex h-7 w-7 items-center justify-center rounded border border-slate-300 text-slate-600 hover:bg-slate-50"
+                        className="flex h-7 w-7 items-center justify-center rounded border border-ink-300 text-ink-600 hover:bg-ivory-50"
                       >
                         <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -193,7 +193,7 @@ async function submitOrder(payload: Record<string, unknown>) {
                         type="button"
                         aria-label={dict.cart.increase}
                         onClick={() => updateQuantity(item.bookId, item.format, item.quantity + 1)}
-                        className="flex h-7 w-7 items-center justify-center rounded border border-slate-300 text-slate-600 hover:bg-slate-50"
+                        className="flex h-7 w-7 items-center justify-center rounded border border-ink-300 text-ink-600 hover:bg-ivory-50"
                       >
                         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -204,11 +204,11 @@ async function submitOrder(payload: Record<string, unknown>) {
                       type="button"
                       aria-label={`${dict.cart.remove} — ${lineLabel(item)}`}
                       onClick={() => removeItem(item.bookId, item.format)}
-                      className="text-slate-400 hover:text-red-600"
+                      className="text-ink-400 hover:text-red-600"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
-                    <div className="text-right text-xs text-slate-600">
+                    <div className="text-right text-xs text-ink-600">
                       <p>${(item.priceUsd * item.quantity).toFixed(2)}</p>
                     </div>
                   </div>
@@ -219,9 +219,9 @@ async function submitOrder(payload: Record<string, unknown>) {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-slate-200 px-5 py-4">
+          <div className="border-t border-ink-200 px-5 py-4">
             <div className="mb-4 flex items-center justify-between text-sm">
-              <span className="font-medium text-slate-600">{dict.cart.subtotalUsd}</span>
+              <span className="font-medium text-ink-600">{dict.cart.subtotalUsd}</span>
               <span className="font-semibold text-navy-900">${subtotalUsd.toFixed(2)}</span>
             </div>
 
@@ -229,15 +229,15 @@ async function submitOrder(payload: Record<string, unknown>) {
               <button
                 type="button"
                 onClick={() => setIsCheckingOut(true)}
-                className="w-full rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+                className="w-full rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700"
               >
                 {dict.cart.checkoutTitle}
               </button>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-                <p className="text-xs text-slate-500">{dict.cart.deliveryNote}</p>
+                <p className="text-xs text-ink-500">{dict.cart.deliveryNote}</p>
                 <div>
-                  <label htmlFor="cart-name" className="mb-1 block text-xs font-medium text-slate-600">
+                  <label htmlFor="cart-name" className="mb-1 block text-xs font-medium text-ink-600">
                     {dict.forms.fullName}
                   </label>
                   <input
@@ -248,13 +248,13 @@ async function submitOrder(payload: Record<string, unknown>) {
                     onChange={(e) => setForm((f) => ({ ...f, customerName: e.target.value }))}
                     className={cn(
                       "w-full rounded-lg border px-3 py-2 text-sm",
-                      errors.customerName ? "border-red-500" : "border-slate-300"
+                      errors.customerName ? "border-red-500" : "border-ink-300"
                     )}
                   />
                   {errors.customerName && <p className="mt-1 text-xs text-red-600">{errors.customerName}</p>}
                 </div>
                 <div>
-                  <label htmlFor="cart-email" className="mb-1 block text-xs font-medium text-slate-600">
+                  <label htmlFor="cart-email" className="mb-1 block text-xs font-medium text-ink-600">
                     {dict.forms.email}
                   </label>
                   <input
@@ -265,14 +265,14 @@ async function submitOrder(payload: Record<string, unknown>) {
                     onChange={(e) => setForm((f) => ({ ...f, customerEmail: e.target.value }))}
                     className={cn(
                       "w-full rounded-lg border px-3 py-2 text-sm",
-                      errors.customerEmail ? "border-red-500" : "border-slate-300"
+                      errors.customerEmail ? "border-red-500" : "border-ink-300"
                     )}
                   />
                   {errors.customerEmail && <p className="mt-1 text-xs text-red-600">{errors.customerEmail}</p>}
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="cart-city" className="mb-1 block text-xs font-medium text-slate-600">
+                    <label htmlFor="cart-city" className="mb-1 block text-xs font-medium text-ink-600">
                       {dict.forms.city}
                     </label>
                     <input
@@ -282,13 +282,13 @@ async function submitOrder(payload: Record<string, unknown>) {
                       onChange={(e) => setForm((f) => ({ ...f, shippingCity: e.target.value }))}
                       className={cn(
                         "w-full rounded-lg border px-3 py-2 text-sm",
-                        errors.shippingCity ? "border-red-500" : "border-slate-300"
+                        errors.shippingCity ? "border-red-500" : "border-ink-300"
                       )}
                     />
                     {errors.shippingCity && <p className="mt-1 text-xs text-red-600">{errors.shippingCity}</p>}
                   </div>
                   <div>
-                    <label htmlFor="cart-country" className="mb-1 block text-xs font-medium text-slate-600">
+                    <label htmlFor="cart-country" className="mb-1 block text-xs font-medium text-ink-600">
                       {dict.forms.country}
                     </label>
                     <input
@@ -298,7 +298,7 @@ async function submitOrder(payload: Record<string, unknown>) {
                       onChange={(e) => setForm((f) => ({ ...f, shippingCountry: e.target.value }))}
                       className={cn(
                         "w-full rounded-lg border px-3 py-2 text-sm",
-                        errors.shippingCountry ? "border-red-500" : "border-slate-300"
+                        errors.shippingCountry ? "border-red-500" : "border-ink-300"
                       )}
                     />
                     {errors.shippingCountry && (
@@ -309,7 +309,7 @@ async function submitOrder(payload: Record<string, unknown>) {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+                  className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
                 >
                   {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                   {dict.buttons.submit}

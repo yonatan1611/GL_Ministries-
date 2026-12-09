@@ -24,7 +24,7 @@ export async function DiscoverProductsBanner({ locale }: { locale: Locale }) {
         <div className="section-divider" aria-hidden="true">
           <span className="section-divider-diamond">◆</span>
         </div>
-        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-ink-600 sm:text-base">
           {dict.discoverProducts.body}
         </p>
 
@@ -35,19 +35,19 @@ export async function DiscoverProductsBanner({ locale }: { locale: Locale }) {
               href={`/${locale}/books`}
               className="group flex w-[80%] shrink-0 snap-start flex-col items-center gap-3 border border-[#E6DFD3] bg-white p-4 shadow-sm transition-shadow hover:shadow-md md:w-auto md:shrink"
             >
-              <div className="relative h-32 w-24 overflow-hidden rounded border border-amber-500/30 shadow">
+              <div className="relative h-32 w-24 overflow-hidden rounded border border-gold-500/30 shadow">
                 {book.coverImageUrl ? (
                   <BookCoverImage src={book.coverImageUrl} alt={book.titleEn} fill className="object-cover" />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-navy-800 to-navy-950">
-                    <BookOpen className="h-6 w-6 text-amber-300" aria-hidden="true" />
+                    <BookOpen className="h-6 w-6 text-gold-300" aria-hidden="true" />
                   </div>
                 )}
               </div>
               <p className="line-clamp-2 text-sm font-semibold text-navy-900">
                 {locale === "am" ? book.titleAm : book.titleEn}
               </p>
-              <p className="font-nav text-xs font-bold text-amber-700">
+              <p className="font-sans text-xs font-bold text-gold-700">
                 ${book.priceUsdPdf}–${book.priceUsdPrint} USD
               </p>
             </Link>
@@ -56,7 +56,7 @@ export async function DiscoverProductsBanner({ locale }: { locale: Locale }) {
 
         <Link
           href={`/${locale}/books`}
-          className="mt-10 inline-flex items-center justify-center rounded bg-brand-logo-gradient px-8 py-3.5 font-nav text-sm font-extrabold uppercase tracking-wider text-white shadow-lg hover:brightness-110"
+          className="mt-10 inline-flex items-center justify-center rounded bg-brand-logo-gradient px-8 py-3.5 font-sans text-sm font-extrabold uppercase tracking-wider text-white shadow-lg hover:brightness-110"
         >
           {dict.discoverProducts.exploreCta}
         </Link>

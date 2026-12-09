@@ -612,6 +612,10 @@ export interface UiDictionary {
     enewsletterLabel: string;
     emailUsLabel: string;
     goToTopAria: string;
+    newsletterPlaceholder: string;
+    newsletterSubmit: string;
+    newsletterConsentTemplate: string;
+    newsletterSuccessShort: string;
   };
   admin: {
     pageTitle: string;
@@ -1323,6 +1327,10 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       enewsletterLabel: "E-Newsletter & SMS Alerts",
       emailUsLabel: "Email Us",
       goToTopAria: "Go to top",
+      newsletterPlaceholder: "Your email address",
+      newsletterSubmit: "Subscribe",
+      newsletterConsentTemplate: "By subscribing, you agree to our {privacyPolicyLink}.",
+      newsletterSuccessShort: "You're subscribed!",
     },
     admin: {
       pageTitle: "Ministry Admin Portal",
@@ -2019,6 +2027,10 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       enewsletterLabel: "ኢሜል ዜናና የSMS ማንቂያ",
       emailUsLabel: "ኢሜል ይላኩልን",
       goToTopAria: "ወደ ላይ ይሂዱ",
+      newsletterPlaceholder: "የኢሜል አድራሻዎ",
+      newsletterSubmit: "ይመዝገቡ",
+      newsletterConsentTemplate: "በመመዝገብዎ፣ {privacyPolicyLink} ተቀብለዋል ማለት ነው።",
+      newsletterSuccessShort: "ተመዝግበዋል!",
     },
     admin: {
       pageTitle: "የአገልግሎት አስተዳደር መግቢያ",

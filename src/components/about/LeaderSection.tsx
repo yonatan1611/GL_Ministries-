@@ -55,7 +55,7 @@ export function LeaderSection({
           <div className="mb-5 grid grid-cols-2 gap-3 sm:max-w-md">
             {leader.portraitUrl && (
               <TiltedCard rotateAmplitude={10} scaleOnHover={1.04}>
-                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-ink-200 bg-ivory-100">
                   <MinistryImage
                     src={leader.portraitUrl}
                     alt={name}
@@ -68,7 +68,7 @@ export function LeaderSection({
             )}
             {secondaryImageUrl && (
               <TiltedCard rotateAmplitude={10} scaleOnHover={1.04}>
-                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-ink-200 bg-ivory-100">
                   <MinistryImage
                     src={secondaryImageUrl}
                     alt={secondaryImageAlt ?? name}
@@ -84,10 +84,10 @@ export function LeaderSection({
         <h3 className="font-display text-xl font-bold text-navy-900">
           <SplitText text={name} animateBy="words" as="span" />
         </h3>
-        <p className="mt-1 text-sm font-medium text-amber-700">{role}</p>
+        <p className="mt-1 text-sm font-medium text-gold-700">{role}</p>
         <div className="mt-5 flex flex-col gap-3">
           {bioParagraphs.map((paragraph, index) => (
-            <p key={index} className="text-sm leading-relaxed text-slate-600">
+            <p key={index} className="text-sm leading-relaxed text-ink-600">
               {paragraph}
             </p>
           ))}
@@ -98,7 +98,7 @@ export function LeaderSection({
             {showSermonsLink && (
               <Link
                 href={`/${locale}/sermons`}
-                className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
+                className="rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white hover:bg-gold-700"
               >
                 {dict.about.viewSermons}
               </Link>
@@ -106,7 +106,7 @@ export function LeaderSection({
             {showBooksLink && (
               <Link
                 href={`/${locale}/books`}
-                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-ink-300 px-4 py-2 text-sm font-semibold text-ink-700 hover:bg-ivory-50"
               >
                 {dict.about.viewBooks}
               </Link>
@@ -116,40 +116,40 @@ export function LeaderSection({
       </div>
 
       <div className="flex flex-col gap-5">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="rounded-2xl border border-ink-200 bg-white p-5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
             {dict.about.contactTitle}
           </p>
-          <div className="mt-3 flex flex-col gap-2 text-sm text-slate-600">
+          <div className="mt-3 flex flex-col gap-2 text-sm text-ink-600">
             <span className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
               {leader.locationBadge}
             </span>
             {extraInfo?.map((row, index) => (
               <span key={index} className="flex items-start gap-2">
-                <row.icon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+                <row.icon className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
                 {row.text}
               </span>
             ))}
-            <a href={`tel:${leader.phone}`} className="flex items-center gap-2 hover:text-amber-700">
-              <Phone className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+            <a href={`tel:${leader.phone}`} className="flex items-center gap-2 hover:text-gold-700">
+              <Phone className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
               {leader.phone}
             </a>
-            <a href={`mailto:${leader.email}`} className="flex items-center gap-2 hover:text-amber-700">
-              <Mail className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+            <a href={`mailto:${leader.email}`} className="flex items-center gap-2 hover:text-gold-700">
+              <Mail className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
               {leader.email}
             </a>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="rounded-2xl border border-ink-200 bg-white p-5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
             {dict.about.bioHighlightsTitle}
           </p>
-          <ul className="mt-3 flex flex-col gap-2 text-sm text-slate-600">
+          <ul className="mt-3 flex flex-col gap-2 text-sm text-ink-600">
             {highlights.map((highlight) => (
               <li key={highlight} className="flex gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" aria-hidden="true" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-600" aria-hidden="true" />
                 {highlight}
               </li>
             ))}

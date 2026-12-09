@@ -56,7 +56,7 @@ export default async function BooksOrderSuccessPage({ params, searchParams }: Or
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-14 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-ivory-50 px-4 py-14 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-2xl">
         {!order ? (
           <NotFoundCard locale={locale} />
@@ -73,7 +73,7 @@ export default async function BooksOrderSuccessPage({ params, searchParams }: Or
 function BackToBooksLink({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   return (
-    <Link href={`/${locale}/books`} className="mt-6 inline-block text-sm font-semibold text-amber-700 hover:text-amber-800">
+    <Link href={`/${locale}/books`} className="mt-6 inline-block text-sm font-semibold text-gold-700 hover:text-gold-800">
       &larr; {dict.cart.backToBooksLabel}
     </Link>
   );
@@ -82,9 +82,9 @@ function BackToBooksLink({ locale }: { locale: Locale }) {
 function NotFoundCard({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+    <div className="rounded-2xl border border-ink-200 bg-white p-8 text-center shadow-sm">
       <h1 className="font-display text-xl font-bold text-navy-900">{dict.cart.orderNotFoundTitle}</h1>
-      <p className="mt-2 text-sm text-slate-600">{dict.cart.orderNotFoundBody}</p>
+      <p className="mt-2 text-sm text-ink-600">{dict.cart.orderNotFoundBody}</p>
       <BackToBooksLink locale={locale} />
     </div>
   );
@@ -93,14 +93,14 @@ function NotFoundCard({ locale }: { locale: Locale }) {
 function PendingCard({ locale, order }: { locale: Locale; order: BookOrderRecord }) {
   const dict = getDictionary(locale);
   return (
-    <div className="rounded-2xl border border-amber-300 bg-white p-8 shadow-sm">
-      <div className="flex items-center gap-2 text-amber-700">
+    <div className="rounded-2xl border border-gold-300 bg-white p-8 shadow-sm">
+      <div className="flex items-center gap-2 text-gold-700">
         <Clock className="h-5 w-5" aria-hidden="true" />
         <h1 className="font-display text-xl font-bold text-navy-900">{dict.cart.pendingOrderTitle}</h1>
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-slate-600">{dict.cart.pendingOrderBody}</p>
+      <p className="mt-3 text-sm leading-relaxed text-ink-600">{dict.cart.pendingOrderBody}</p>
       <p className="mt-4 text-sm">
-        <span className="text-slate-500">{dict.cart.orderNumberLabel}: </span>
+        <span className="text-ink-500">{dict.cart.orderNumberLabel}: </span>
         <span className="font-mono font-semibold text-navy-900">{order.orderNumber}</span>
       </p>
       <BackToBooksLink locale={locale} />
@@ -116,7 +116,7 @@ function OrderCard({ locale, order }: { locale: Locale; order: BookOrderRecord }
   );
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="rounded-2xl border border-ink-200 bg-white p-8 shadow-sm">
       <div className="flex items-center gap-2 text-emerald-700">
         <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
         <p className="text-sm font-semibold uppercase tracking-wide">{dict.cart.orderThankYou}</p>
@@ -124,34 +124,34 @@ function OrderCard({ locale, order }: { locale: Locale; order: BookOrderRecord }
 
       <h1 className="mt-3 font-display text-2xl font-bold text-navy-900">{dict.cart.orderSuccessTitle}</h1>
 
-      <dl className="mt-6 flex flex-col gap-2 border-t border-slate-100 pt-4 text-sm">
+      <dl className="mt-6 flex flex-col gap-2 border-t border-ink-100 pt-4 text-sm">
         <div className="flex justify-between">
-          <dt className="text-slate-500">{dict.cart.orderNumberLabel}</dt>
+          <dt className="text-ink-500">{dict.cart.orderNumberLabel}</dt>
           <dd className="font-mono font-semibold text-navy-900">{order.orderNumber}</dd>
         </div>
         <div className="flex justify-between">
-          <dt className="text-slate-500">{dict.forms.fullName}</dt>
+          <dt className="text-ink-500">{dict.forms.fullName}</dt>
           <dd className="font-medium text-navy-900">{order.customerName}</dd>
         </div>
         <div className="flex justify-between">
-          <dt className="text-slate-500">{locale === "am" ? "ቀን" : "Date"}</dt>
+          <dt className="text-ink-500">{locale === "am" ? "ቀን" : "Date"}</dt>
           <dd className="font-medium text-navy-900">{dateLabel}</dd>
         </div>
       </dl>
 
-      <ul className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-4">
+      <ul className="mt-5 flex flex-col gap-3 border-t border-ink-100 pt-4">
         {order.items.map((item) => (
           <li key={`${item.bookId}-${item.format}`} className="flex items-center justify-between gap-4 text-sm">
             <div>
               <p className="font-medium text-navy-900">{locale === "am" ? item.titleAm : item.titleEn}</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-500">
                 {item.format} &middot; &times;{item.quantity} &middot; ${(item.unitPriceUsd * item.quantity).toFixed(2)}
               </p>
             </div>
             {item.format === "PDF" && item.downloadToken && (
               <a
                 href={`/api/books/download/${item.bookId}?order=${encodeURIComponent(order.orderNumber)}&token=${encodeURIComponent(item.downloadToken)}`}
-                className="flex shrink-0 items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-2 text-xs font-semibold text-white hover:bg-amber-700"
+                className="flex shrink-0 items-center gap-1.5 rounded-lg bg-gold-600 px-3 py-2 text-xs font-semibold text-white hover:bg-gold-700"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 {dict.cart.downloadPdfButton}
@@ -161,13 +161,13 @@ function OrderCard({ locale, order }: { locale: Locale; order: BookOrderRecord }
         ))}
       </ul>
 
-      <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-sm">
+      <div className="mt-5 flex items-center justify-between border-t border-ink-100 pt-4 text-sm">
         <span className="font-semibold text-navy-900">{dict.cart.subtotalUsd}</span>
         <span className="font-semibold text-navy-900">${order.totalUsd.toFixed(2)}</span>
       </div>
 
       {hasPrintItem && (
-        <p className="mt-4 flex items-start gap-2 rounded-lg border border-dashed border-amber-400 bg-amber-50 p-3 text-xs text-amber-800">
+        <p className="mt-4 flex items-start gap-2 rounded-lg border border-dashed border-gold-400 bg-gold-50 p-3 text-xs text-gold-800">
           <Truck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           {dict.cart.printOrderShipsNote}
         </p>

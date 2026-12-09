@@ -4,7 +4,6 @@ import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { isSupportedLocale, type Locale } from "@/lib/utils";
 import { AppProviders } from "@/components/providers/AppProviders";
-import { TopUtilityBar } from "@/components/layout/TopUtilityBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { CartDrawer } from "@/components/books/CartDrawer";
@@ -34,17 +33,6 @@ const fontSans = localFont({
   display: "swap",
 });
 
-const fontSerif = localFont({
-  src: [
-    { path: "../../assets/fonts/NotoSerif-600.woff2", weight: "600", style: "normal" },
-    { path: "../../assets/fonts/NotoSerif-600-Italic.woff2", weight: "600", style: "italic" },
-    { path: "../../assets/fonts/NotoSerif-700.woff2", weight: "700", style: "normal" },
-    { path: "../../assets/fonts/NotoSerif-700-Italic.woff2", weight: "700", style: "italic" },
-  ],
-  variable: "--font-serif",
-  display: "swap",
-});
-
 const fontEthiopic = localFont({
   src: [
     { path: "../../assets/fonts/NotoSansEthiopic-400.woff2", weight: "400", style: "normal" },
@@ -53,6 +41,17 @@ const fontEthiopic = localFont({
     { path: "../../assets/fonts/NotoSansEthiopic-700.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-ethiopic",
+  display: "swap",
+});
+
+// Amharic heading counterpart to Playfair Display — serif weight and
+// warmth for `/am` headings, keyed off `:lang(am)` in globals.css.
+const fontSerifEthiopic = localFont({
+  src: [
+    { path: "../../assets/fonts/NotoSerifEthiopic-600.woff2", weight: "600", style: "normal" },
+    { path: "../../assets/fonts/NotoSerifEthiopic-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-serif-ethiopic",
   display: "swap",
 });
 
@@ -77,17 +76,6 @@ const fontCinzel = localFont({
     { path: "../../assets/fonts/Cinzel-700.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-cinzel",
-  display: "swap",
-});
-
-// Uppercase, wide-tracking navigation links and buttons.
-const fontMontserrat = localFont({
-  src: [
-    { path: "../../assets/fonts/Montserrat-600.woff2", weight: "600", style: "normal" },
-    { path: "../../assets/fonts/Montserrat-700.woff2", weight: "700", style: "normal" },
-    { path: "../../assets/fonts/Montserrat-800.woff2", weight: "800", style: "normal" },
-  ],
-  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -169,13 +157,12 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir="ltr"
-      className={`${fontSans.variable} ${fontSerif.variable} ${fontEthiopic.variable} ${fontPlayfair.variable} ${fontCinzel.variable} ${fontMontserrat.variable}`}
+      className={`${fontSans.variable} ${fontSerifEthiopic.variable} ${fontEthiopic.variable} ${fontPlayfair.variable} ${fontCinzel.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-slate-50 font-sans text-slate-800 antialiased">
+      <body className="bg-ivory-50 font-sans text-ink-900 antialiased">
         <JsonLdSchema locale={locale} />
         <AppProviders>
-          <TopUtilityBar locale={locale} />
           <Navbar locale={locale} />
           {children}
           <Footer locale={locale} />

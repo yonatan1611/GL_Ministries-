@@ -70,7 +70,7 @@ export async function HistoricVisitationSection({ locale }: { locale: Locale }) 
                 <p className="font-display text-4xl font-extrabold text-blue-400 sm:text-5xl">
                   <CountUp to={parsed.to} suffix={parsed.suffix} separator={parsed.separator} duration={2} />
                 </p>
-                <p className="mt-2 font-nav text-xs font-bold uppercase tracking-[0.1em] text-white sm:text-sm">
+                <p className="mt-2 font-sans text-xs font-bold uppercase tracking-[0.1em] text-white sm:text-sm">
                   {locale === "am" ? stat.labelAm : stat.labelEn}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-navy-300">
@@ -85,13 +85,13 @@ export async function HistoricVisitationSection({ locale }: { locale: Locale }) 
       <div className="relative mt-12 flex flex-wrap items-center justify-center gap-4">
         <Link
           href={`/${locale}/locations`}
-          className="rounded border border-blue-400/50 bg-brand-logo-gradient px-6 py-3 font-nav text-sm font-extrabold uppercase tracking-wider text-white shadow-lg hover:brightness-110"
+          className="rounded border border-blue-400/50 bg-brand-logo-gradient px-6 py-3 font-sans text-sm font-extrabold uppercase tracking-wider text-white shadow-lg hover:brightness-110"
         >
           {dict.historicVisitation.exploreLocationsCta}
         </Link>
         <Link
           href={`/${locale}/about#history`}
-          className="rounded border border-navy-600 px-6 py-3 font-nav text-sm font-bold uppercase tracking-wider text-white hover:bg-navy-900"
+          className="rounded border border-navy-600 px-6 py-3 font-sans text-sm font-bold uppercase tracking-wider text-white hover:bg-navy-900"
         >
           {dict.historicVisitation.readHistoryCta}
         </Link>
