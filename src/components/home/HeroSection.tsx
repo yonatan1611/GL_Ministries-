@@ -89,7 +89,10 @@ export function HeroSection({ locale }: { locale: Locale }) {
   const [isWatchOpen, setIsWatchOpen] = useState(false);
   const [slideIndex, setSlideIndex] = useState(0);
   const [mounted, setMounted] = useState(false);
-  const [allowVideo, setAllowVideo] = useState(true);
+  // Defaults closed (not open-then-closed) so the <video> below never
+  // even mounts — and therefore never requests hero-montage.mp4 — on
+  // a device the matchMedia check hasn't cleared yet.
+  const [allowVideo, setAllowVideo] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [showYoutubeFallback, setShowYoutubeFallback] = useState(false);
   const [chapterIndex, setChapterIndex] = useState(0);
@@ -105,12 +108,19 @@ export function HeroSection({ locale }: { locale: Locale }) {
     return () => clearInterval(timer);
   }, []);
 
-  // Skip the self-hosted video loop on data-saver / 2G connections so
-  // the photo crossfade alone carries the background.
+  // The self-hosted montage (2.5MB) is a desktop-only background: the
+  // Ken Burns photo crossfade alone carries mobile, both to keep
+  // mobile's first load light and because autoplaying video rarely
+  // adds anything on a phone-sized hero anyway. Gated on viewport
+  // width (matches the `md` breakpoint used everywhere else for
+  // "desktop-only") and data-saver / slow connections, on any device.
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
-    if (connection?.saveData || connection?.effectiveType === "2g" || connection?.effectiveType === "slow-2g") {
-      setAllowVideo(false);
+    const prefersLessData =
+      connection?.saveData || connection?.effectiveType === "2g" || connection?.effectiveType === "slow-2g";
+    const isDesktopWidth = window.matchMedia("(min-width: 768px)").matches;
+    if (isDesktopWidth && !prefersLessData) {
+      setAllowVideo(true);
     }
     setMounted(true);
   }, []);
@@ -215,7 +225,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
             poster={HERO_VIDEO_POSTER}
             onError={() => {
               setVideoFailed(true);

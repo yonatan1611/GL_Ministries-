@@ -115,7 +115,12 @@ export function RecentHighlightsAndTeachings({
                   className="flex w-[80%] shrink-0 snap-start flex-col overflow-hidden border border-[#E6DFD3] bg-white text-left shadow-sm transition-shadow hover:shadow-md md:w-auto md:shrink"
                 >
                   <div className="relative aspect-video w-full">
-                    <BookCoverImage src={update.imageUrl} alt="" fill className="object-cover" />
+                    <BookCoverImage
+                      src={update.imageUrl}
+                      alt={locale === "am" ? update.titleAm : update.titleEn}
+                      fill
+                      className="object-cover"
+                    />
                   </div>
                   <div className="flex flex-1 flex-col gap-2 p-4">
                     <div className="flex flex-wrap items-center gap-2">
@@ -152,7 +157,7 @@ export function RecentHighlightsAndTeachings({
                   <div className="relative aspect-video w-full bg-navy-950">
                     <BookCoverImage
                       src={getYoutubeThumbnailUrl(sermon.youtubeId)}
-                      alt=""
+                      alt={locale === "am" ? sermon.titleAm : sermon.titleEn}
                       fill
                       className="object-cover"
                     />
@@ -189,7 +194,12 @@ export function RecentHighlightsAndTeachings({
         {openStory && (
           <div className="flex flex-col gap-4">
             <div className="relative aspect-video w-full overflow-hidden rounded-xl">
-              <BookCoverImage src={openStory.imageUrl} alt="" fill className="object-cover" />
+              <BookCoverImage
+                src={openStory.imageUrl}
+                alt={locale === "am" ? openStory.titleAm : openStory.titleEn}
+                fill
+                className="object-cover"
+              />
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
