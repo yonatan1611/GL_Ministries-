@@ -200,15 +200,13 @@ export function HeroSection({ locale }: { locale: Locale }) {
   const [headlineBefore, headlineAfter] = dict.hero.headline.split(dict.hero.headlineEmphasis);
 
   return (
-    <section className="relative bg-navy-950 text-white">
-      {/* Media + content wrapper, sized to the hero's own content
-          height (the `min-h-[88svh]`/`md:min-h-[88vh]` block below) —
-          NOT the full
-          `<section>`, which also contains `HeroBottomInfoStrip`. Scoping
-          it this way keeps the "now showing" pill's `bottom-4` pinned
-          to the bottom of the video itself, instead of being pushed
-          down behind the opaque info strip and hidden. */}
-      <div className="relative overflow-hidden">
+    <section className="relative flex min-h-dvh flex-col bg-navy-950 text-white">
+      {/* Media + content wrapper fills whatever space is left after
+          `HeroBottomInfoStrip` below it (via `flex-1` on a `min-h-dvh`
+          flex column) — together they always cover the full viewport
+          exactly, with no gap of body background peeking past the
+          bottom edge on first load, regardless of window height. */}
+      <div className="relative flex-1 overflow-hidden">
       <div className="absolute inset-0">
         {/* Layer 1: instant local Ken Burns photo crossfade — fades
             fully out once the self-hosted video takes over, instead of
@@ -313,7 +311,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
       </div>
 
       {/* Content sits bottom-left at every breakpoint. */}
-      <div className="relative z-10 mx-auto flex min-h-[88svh] max-w-4xl flex-col items-start justify-end px-5 pb-10 text-left sm:px-8 md:min-h-[88vh] md:pb-16">
+      <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col items-start justify-end px-5 pb-10 text-left sm:px-8 md:pb-16">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <span className="text-eyebrow font-semibold text-white/80">{dict.hero.badgeMobile}</span>
           {isLive && (

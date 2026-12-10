@@ -32,7 +32,7 @@ export function FacebookCommunitySection({ locale }: { locale: Locale }) {
           <p className="mt-3 text-sm text-ink-600 sm:text-base">{dict.community.sectionSubtitle}</p>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-4 rounded-2xl border border-ink-200 bg-ivory-50 p-6 text-center sm:flex-row sm:text-left">
+        <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-4 rounded-2xl border border-ink-200 bg-ivory-50 p-6 text-center">
           <MinistryImage
             src={FACEBOOK_PAGE_PICTURE_URL}
             alt=""
@@ -40,7 +40,7 @@ export function FacebookCommunitySection({ locale }: { locale: Locale }) {
             height={72}
             className="h-[72px] w-[72px] shrink-0 rounded-full object-cover shadow-sm"
           />
-          <div className="flex-1">
+          <div>
             <p className="font-display text-base font-bold text-navy-900">{FACEBOOK_PAGES.washingtonDc.name}</p>
             <p className="text-xs text-ink-500">facebook.com/{FACEBOOK_PAGES.washingtonDc.username}</p>
           </div>
@@ -48,7 +48,7 @@ export function FacebookCommunitySection({ locale }: { locale: Locale }) {
             href={FACEBOOK_PAGE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1877F2] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+            className="flex items-center gap-1.5 rounded-lg bg-[#1877F2] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
           >
             <Facebook className="h-4 w-4" aria-hidden="true" />
             {dict.community.followFacebook}
