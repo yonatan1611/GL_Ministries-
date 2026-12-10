@@ -208,14 +208,12 @@
     pointer-events: none;
     cursor: default;
   }
-  details.footer-group:not([open]) > *:not(summary) {
-    display: block !important;
-  }
   /* Chrome renders a closed <details>'s body through an internal
      ::details-content pseudo-element with its own `content-visibility:
-     hidden` and `height: 0`, which the `display` override above can't
-     reach — it has to be overridden directly or the body still never
-     paints even though its computed `display` reports "block". */
+     hidden` and `height: 0` — override that directly rather than
+     touching each child's own `display` (a blanket `display: block`
+     here would flatten any flex-row child, like the social icon
+     list, into a vertical stack). */
   details.footer-group:not([open])::details-content {
     block-size: auto !important;
     content-visibility: visible !important;
