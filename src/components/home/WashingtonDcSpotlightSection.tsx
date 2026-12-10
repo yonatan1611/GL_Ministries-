@@ -28,7 +28,7 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
 
   return (
     <section id="visit-dc" className="bg-ivory-50 px-5 py-16 sm:px-8 md:py-24">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2 lg:items-start">
         {/* Left: Apostle's welcome */}
         <div>
           <div className="relative inline-block">

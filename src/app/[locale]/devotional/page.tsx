@@ -28,7 +28,7 @@ export default async function DevotionalPage({ params }: LocalePageProps) {
   const devotionals = await listDevotionals();
 
   return (
-    <main className="min-h-screen bg-ivory-100">
+    <main className="min-h-screen bg-ivory-100 pt-[68px]">
       <div className="bg-navy-900 px-5 py-14 text-center sm:px-8">
         <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
           {dict.devotionalPage.pageTitle}

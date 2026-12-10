@@ -16,6 +16,14 @@
     scroll-behavior: smooth;
   }
 
+  /* The header is `fixed`, so a same-page `#anchor` jump (the mobile
+     bottom nav's Visit D.C. link, the footer's section links, etc.)
+     would otherwise land with its heading tucked directly under it. */
+  :target,
+  [id] {
+    scroll-margin-top: 80px;
+  }
+
   body {
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;

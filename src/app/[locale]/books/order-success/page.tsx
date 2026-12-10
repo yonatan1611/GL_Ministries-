@@ -56,7 +56,7 @@ export default async function BooksOrderSuccessPage({ params, searchParams }: Or
   }
 
   return (
-    <main className="min-h-screen bg-ivory-50 px-4 py-14 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-ivory-50 pt-[68px] px-4 py-14 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-2xl">
         {!order ? (
           <NotFoundCard locale={locale} />

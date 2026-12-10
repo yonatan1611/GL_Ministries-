@@ -29,7 +29,7 @@ export default async function SermonsPage({ params }: LocalePageProps) {
   const dict = getDictionary(locale);
 
   return (
-    <main className="min-h-screen bg-ivory-50">
+    <main className="min-h-screen bg-ivory-50 pt-[68px]">
       <div className="bg-navy-800 px-4 py-14 text-center sm:px-6 lg:px-8">
         <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
           {dict.sermonsPage.pageTitle}

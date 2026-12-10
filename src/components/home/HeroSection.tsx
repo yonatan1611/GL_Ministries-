@@ -287,6 +287,11 @@ export function HeroSection({ locale }: { locale: Locale }) {
             bottom-left everywhere now, so only the lower portion of
             the video/slides ever needs legibility help. */}
         <div className="absolute inset-x-0 bottom-0 h-[75%] bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent" />
+        {/* A second, top-anchored scrim just for the fixed header
+            riding over this hero — guarantees its white nav text stays
+            readable no matter how bright the Ken Burns photo/video
+            frame underneath it happens to be. */}
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-navy-950/70 to-transparent" />
         <div className="absolute inset-0 bg-navy-950/15" />
 
         {/* Whisper-quiet "now showing" chapter pill — clicking it opens

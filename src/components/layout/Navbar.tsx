@@ -139,7 +139,7 @@ export function Navbar({ locale }: { locale: Locale }) {
   // hooks — this component still renders for every other route.)
   if (pathname.includes("/admin")) return null;
 
-  const linkBase = "border-b-2 border-transparent py-1 text-sm font-medium transition-colors";
+  const linkBase = "whitespace-nowrap border-b-2 border-transparent py-1 text-sm font-medium transition-colors";
   const linkIdle = transparent ? "text-white/90 hover:border-gold-400 hover:text-white" : "text-ink-700 hover:border-gold-500 hover:text-navy-900";
   const linkActiveClass = transparent ? "border-gold-400 text-white" : "border-gold-500 text-navy-900";
 
@@ -202,7 +202,7 @@ export function Navbar({ locale }: { locale: Locale }) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 transition-colors duration-300",
+        "fixed inset-x-0 top-0 z-40 transition-colors duration-300",
         transparent ? "bg-transparent" : "border-b border-ink-900/5 bg-ivory-50/95 shadow-soft backdrop-blur-md"
       )}
     >
@@ -216,17 +216,26 @@ export function Navbar({ locale }: { locale: Locale }) {
             priority
             className="h-10 w-10 shrink-0 rounded-full object-cover shadow-sm ring-1 ring-black/5"
           />
-          <LogoWordmark
-            label={locale === "am" ? dict.brand.name : "GOSPEL LIGHT"}
-            tone={transparent ? "dark" : "light"}
-            className="hidden sm:block"
-          />
+          <span className="hidden min-w-0 flex-col leading-tight sm:flex">
+            <LogoWordmark
+              label={locale === "am" ? dict.brand.name : "GOSPEL LIGHT"}
+              tone={transparent ? "dark" : "light"}
+            />
+            <span
+              className={cn(
+                "mt-0.5 truncate text-[10px] font-semibold uppercase tracking-[0.18em]",
+                transparent ? "text-white/70" : "text-ink-500"
+              )}
+            >
+              {locale === "am" ? dict.brand.tagline : "Ministries International"}
+            </span>
+          </span>
           <span className={cn("truncate font-display text-base font-bold sm:hidden", transparent ? "text-white" : "text-navy-900")}>
             {locale === "am" ? dict.brand.name : "Gospel Light"}
           </span>
         </Link>
 
-        <nav aria-label={dict.a11y.primaryNav} className="hidden items-center gap-6 lg:flex">
+        <nav aria-label={dict.a11y.primaryNav} className="hidden items-center gap-5 xl:flex">
           <Link
             href={`/${locale}`}
             aria-current={pathname === `/${locale}` ? "page" : undefined}
@@ -364,7 +373,7 @@ export function Navbar({ locale }: { locale: Locale }) {
             aria-label={isMobileOpen ? dict.a11y.closeMenu : dict.a11y.openMenu}
             onClick={() => setIsMobileOpen((open) => !open)}
             className={cn(
-              "flex h-11 w-11 items-center justify-center rounded-full lg:hidden",
+              "flex h-11 w-11 items-center justify-center rounded-full xl:hidden",
               transparent ? "text-white hover:bg-white/10" : "text-navy-900 hover:bg-navy-900/5"
             )}
           >
@@ -377,7 +386,7 @@ export function Navbar({ locale }: { locale: Locale }) {
         <nav
           id="mobile-navigation-menu"
           aria-label={dict.a11y.mobileNav}
-          className="fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-navy-950 px-5 pb-28 pt-24 lg:hidden"
+          className="fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-navy-950 px-5 pb-28 pt-24 xl:hidden"
         >
           <form onSubmit={handleSearchSubmit} className="mb-5 flex items-center gap-2">
             <input

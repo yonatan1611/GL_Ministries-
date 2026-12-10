@@ -80,7 +80,7 @@ export default async function PrivacyPolicyPage({ params }: LocalePageProps) {
   const content = CONTENT[locale];
 
   return (
-    <main className="min-h-screen bg-ivory-50">
+    <main className="min-h-screen bg-ivory-50 pt-[68px]">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <h1 className="font-display text-3xl font-bold text-navy-900">{content.title}</h1>
         <p className="mt-2 text-sm text-ink-500">{content.updated}</p>
