@@ -33,13 +33,13 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
         <div>
           <div className="relative inline-block">
             <div className="absolute -bottom-3 -right-3 h-full w-full rounded-2xl border-2 border-gold-500" aria-hidden="true" />
-            <div className="relative h-56 w-44 overflow-hidden rounded-2xl shadow-soft sm:h-64 sm:w-52">
+            <div className="relative h-56 w-56 overflow-hidden rounded-2xl shadow-soft sm:h-64 sm:w-64">
               <MinistryImage
                 src={MINISTRY_IMAGES.apostleDanielPortrait}
                 alt={dict.dcSpotlight.galleryApostleAlt}
                 fill
                 sizes="(min-width: 1024px) 25vw, 50vw"
-                className="object-cover"
+                className="object-cover object-[70%_30%]"
               />
             </div>
           </div>
