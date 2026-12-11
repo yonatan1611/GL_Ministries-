@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Church, MapPin, PlayCircle, Users } from "lucide-react";
+import { Church, MapPin, PlayCircle } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import { MINISTRY_IMAGES, MINISTRY_VIDEO_IDS } from "@/data/social-media";
 import { getYoutubeAutoplayEmbedUrl } from "@/lib/youtube";
@@ -14,17 +14,16 @@ import { RotatingText } from "@/components/react-bits/RotatingText";
 import { SpotlightCard } from "@/components/react-bits/SpotlightCard";
 import { SplitText } from "@/components/react-bits/SplitText";
 
-const DC_SANCTUARY_ADDRESS = "2401 Virginia Ave NW, Washington, DC 20037";
-const DC_ADMIN_OFFICE_ADDRESS = "85 South Bragg St, Suite 200, Alexandria, VA 22312";
-const DC_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DC_SANCTUARY_ADDRESS)}`;
+const SANCTUARY_ADDRESS = "85 South Bragg St, Alexandria, VA 22314";
+const DC_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SANCTUARY_ADDRESS)}`;
 const WATCH_EMBED_URL = getYoutubeAutoplayEmbedUrl(MINISTRY_VIDEO_IDS.worshipChoir);
 
 /**
- * "Welcome to Gospel Light Washington, D.C. — Plan Your Visit" flagship
+ * "Welcome to Gospel Light Alexandria, VA — Plan Your Visit" flagship
  * section: a Facebook/YouTube-sourced photo gallery on the left and the
- * D.C. sanctuary's history + DMV community ministries on the right,
- * anchored at `#visit-dc` so the hero card's "Plan Your Visit" link and
- * the locations directory can both jump straight to it.
+ * Alexandria sanctuary's history + DMV community ministries on the
+ * right, anchored at `#visit-dc` so the hero card's "Plan Your Visit"
+ * link and the locations directory can both jump straight to it.
  */
 export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -103,16 +102,6 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
               <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoSanctuaryBody}</p>
             </SpotlightCard>
             <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
-              <MapPin className="h-5 w-5 text-amber-600" aria-hidden="true" />
-              <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoOfficeTitle}</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoOfficeBody}</p>
-            </SpotlightCard>
-            <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
-              <Users className="h-5 w-5 text-amber-600" aria-hidden="true" />
-              <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoCellGroupsTitle}</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoCellGroupsBody}</p>
-            </SpotlightCard>
-            <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
               <Church className="h-5 w-5 text-amber-600" aria-hidden="true" />
               <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoMissionBridgeTitle}</p>
               <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoMissionBridgeBody}</p>
@@ -136,7 +125,6 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
               {dict.dcSpotlight.ctaPlanVisit}
             </button>
           </div>
-          <p className="mt-3 text-sm text-slate-400">{DC_ADMIN_OFFICE_ADDRESS}</p>
         </div>
       </div>
 

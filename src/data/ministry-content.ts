@@ -895,7 +895,7 @@ export const LEADERS: LeaderProfile[] = [
     bioParagraphsEn: [
       "Apostle Daniel Makonnen was born again during the historic 1970s Ethiopian Evangelical Awakening, coming to faith amid severe persecution under the Marxist-Leninist Derg regime — a season that forged an unshakeable conviction in the authority of Scripture and the power of prayer.",
       "For more than 43 years, he has carried a full-time apostolic and teaching ministry across Ethiopia, North America, Europe, and Africa, proclaiming the gospel of Jesus Christ with clarity and conviction.",
-      "He founded Gospel Light Church in Addis Ababa at Aware — now the ministry's international headquarters — and has overseen the planting of 32 branch churches and outreach stations spanning the Addis Ababa, East Showa, and Eastern Ethiopia Synods, together with the North American branch in Washington, D.C.",
+      "He founded Gospel Light Church in Addis Ababa at Aware — now the ministry's international headquarters — and has overseen the planting of 32 branch churches and outreach stations spanning the Addis Ababa, East Showa, and Eastern Ethiopia Synods, together with the North American branch in Alexandria, VA.",
       "He is the author of foundational Amharic discipleship works, including Christian Spiritual Growth (የክርስትና እድገት) and Hearing the Voice of God (የእግዚአብሔር ድምጽ), and continues to host international broadcast teachings reaching the Ethiopian diaspora worldwide.",
     ],
     bioParagraphsAm: [
@@ -923,31 +923,31 @@ export const LEADERS: LeaderProfile[] = [
     slug: "pastor-aberham-bedasso",
     nameEn: "Pastor Aberham Bedasso",
     nameAm: "ፓስተር አብርሃም በዳሶ",
-    roleEn: "Senior Pastor, Washington, D.C. Branch",
-    roleAm: "ከፍተኛ ፓስተር፣ የዋሽንግተን ዲሲ አጥቢያ",
-    locationBadge: "2401 Virginia Ave NW, Washington, DC 20037",
+    roleEn: "Senior Pastor, Alexandria, VA Branch",
+    roleAm: "ከፍተኛ ፓስተር፣ የአሌክሳንድሪያ ቫርጂኒያ አጥቢያ",
+    locationBadge: "85 South Bragg St, Alexandria, VA 22314",
     email: CONTACT_EMAILS.dc,
     phone: CONTACT_PHONES.dc,
     bioParagraphsEn: [
-      "Pastor Aberham Bedasso serves as Senior Pastor of the Gospel Light Ministries International congregation in Washington, D.C., shepherding a vibrant community of Ethiopian diaspora families, young adults, and intercessors across the Washington Metropolitan Area and Northern Virginia.",
-      "Under his leadership, the Washington, D.C. Church — meeting at 2401 Virginia Ave NW and administered from the Alexandria, Virginia office — has grown into the ministry's North American headquarters, equipping believers for discipleship, worship, and compassionate outreach in the diaspora context.",
+      "Pastor Aberham Bedasso serves as Senior Pastor of the Gospel Light Ministries International congregation in Alexandria, Virginia, shepherding a vibrant community of Ethiopian diaspora families, young adults, and intercessors across the Washington, D.C., Maryland, and Virginia (DMV) area.",
+      "Under his leadership, the Alexandria, VA Sanctuary — meeting at 85 South Bragg St — has grown into the ministry's North American headquarters, equipping believers for discipleship, worship, and compassionate outreach in the diaspora context.",
       "Pastor Aberham coordinates cross-continental mission support between the North American congregation and the rural outreach stations of the Eastern Ethiopia Synod, mobilizing diaspora giving and prayer toward church planting, humanitarian relief, and leadership development back home.",
       "He continues to build intercessory prayer teams and leadership pipelines that carry Gospel Light Ministries' vision of uncompromising biblical truth and generational discipleship into the next generation of the Ethiopian diaspora.",
     ],
     bioParagraphsAm: [
-      "ፓስተር አብርሃም በዳሶ በዋሽንግተን ዲሲ የሚገኘውን የወንጌል ብርሃን አለማቀፍ አገልግሎት አጥቢያ በከፍተኛ ፓስተርነት ያገለግላል፤ በዋሽንግተን ሜትሮፖሊታን አካባቢና በሰሜን ቨርጂኒያ የሚገኙ የኢትዮጵያ ዲያስፖራ ቤተሰቦችን፣ ወጣቶችንና አማላጆችን ይመራል።",
-      "በእርሱ መሪነት፣ በ2401 Virginia Ave NW የሚገኘውና ከAlexandria, Virginia ቢሮ የሚተዳደረው የዋሽንግተን ዲሲ ቤተክርስቲያን የአገልግሎቱ የሰሜን አሜሪካ ዋና ቢሮ ሆኖ አድጓል፤ አማኞችን ለደቀ መዝሙርነት፣ ለአምልኮና ለርህራሄ ስርጭት አገልግሎት በዲያስፖራ ህይወት ውስጥ ያዘጋጃል።",
+      "ፓስተር አብርሃም በዳሶ በአሌክሳንድሪያ ቫርጂኒያ የሚገኘውን የወንጌል ብርሃን አለማቀፍ አገልግሎት አጥቢያ በከፍተኛ ፓስተርነት ያገለግላል፤ በዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢ የሚገኙ የኢትዮጵያ ዲያስፖራ ቤተሰቦችን፣ ወጣቶችንና አማላጆችን ይመራል።",
+      "በእርሱ መሪነት፣ በ85 South Bragg St የሚገኘው የአሌክሳንድሪያ ቫርጂኒያ አጥቢያ የአገልግሎቱ የሰሜን አሜሪካ ዋና ቢሮ ሆኖ አድጓል፤ አማኞችን ለደቀ መዝሙርነት፣ ለአምልኮና ለርህራሄ ስርጭት አገልግሎት በዲያስፖራ ህይወት ውስጥ ያዘጋጃል።",
       "ፓስተር አብርሃም በሰሜን አሜሪካ አጥቢያና በምስራቅ ኢትዮጵያ ሲኖዶስ የገጠር ስርጭት ጣቢያዎች መካከል ያለውን የአህጉራት ድንበር ተሻጋሪ ተልዕኮ ድጋፍ ያስተባብራል፤ ለቤተክርስቲያን ተከላ፣ ለርህራሄ እርዳታና ለመሪነት ስልጠና የዲያስፖራ ልገሳና ጸሎት ያነቃቃል።",
       "የወንጌል ብርሃን አገልግሎት ራዕይ የሆነውን ያልተደለዘ የመጽሐፍ ቅዱስ እውነትና የትውልድ ደቀ መዝሙርነት ለኢትዮጵያዊ ዲያስፖራ ቀጣይ ትውልድ ለማስተላለፍ የምልጃ ጸሎት ቡድኖችንና የመሪነት መስመሮችን መገንባቱን ይቀጥላል።",
     ],
     highlightsEn: [
-      "Senior Pastor, Washington, D.C. Branch",
+      "Senior Pastor, Alexandria, VA Branch",
       "Leads North American headquarters congregation",
       "Coordinates diaspora-to-Ethiopia mission support",
       "Builds intercessory prayer & leadership teams",
     ],
     highlightsAm: [
-      "ከፍተኛ ፓስተር፣ የዋሽንግተን ዲሲ አጥቢያ",
+      "ከፍተኛ ፓስተር፣ የአሌክሳንድሪያ ቫርጂኒያ አጥቢያ",
       "የሰሜን አሜሪካ ዋና ቢሮ አጥቢያን ይመራል",
       "ከዲያስፖራ ወደ ኢትዮጵያ የሚደረግ ተልዕኮ ድጋፍ ያስተባብራል",
       "የምልጃ ጸሎትና የመሪነት ቡድኖችን ይገነባል",
@@ -1076,12 +1076,12 @@ export const HISTORY_TIMELINE: HistoryMilestone[] = [
   },
   {
     era: "2000s–Present",
-    titleEn: "Washington, D.C. Sanctuary & Alexandria, VA North American Hub",
-    titleAm: "የዋሽንግተን ዲሲ ቤተመቅደስና የአሌክሳንድሪያ ቫርጂኒያ ሰሜን አሜሪካ ማዕከል",
+    titleEn: "Alexandria, VA Sanctuary & North American Hub",
+    titleAm: "የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስና ሰሜን አሜሪካ ማዕከል",
     descriptionEn:
-      "The 1989 vision came full circle with a permanent Washington, D.C. worship sanctuary and an Alexandria, Virginia administrative office, together forming the ministry's North American hub — serving the Ethiopian diaspora and coordinating mission support back to Ethiopia under Pastor Aberham Bedasso.",
+      "The 1989 vision came full circle with a permanent worship sanctuary and administrative office in Alexandria, Virginia, forming the ministry's North American hub — serving the Ethiopian diaspora across the Washington, D.C., Maryland, and Virginia (DMV) area and coordinating mission support back to Ethiopia under Pastor Aberham Bedasso.",
     descriptionAm:
-      "የ1989 ራዕይ በቋሚ የዋሽንግተን ዲሲ አምልኮ ቤተመቅደስና በአሌክሳንድሪያ ቫርጂኒያ የአስተዳደር ቢሮ ተጠናቀቀ፤ ሁለቱም በፓስተር አብርሃም በዳሶ አስተዳዳሪነት የኢትዮጵያ ዲያስፖራን የሚያገለግልና ወደ ኢትዮጵያ የሚደረግ ተልዕኮ ድጋፍ የሚያስተባብር የሰሜን አሜሪካ ማዕከል ሆነ።",
+      "የ1989 ራዕይ በአሌክሳንድሪያ ቫርጂኒያ በቋሚ አምልኮ ቤተመቅደስና የአስተዳደር ቢሮ ተጠናቀቀ፤ ይህም በፓስተር አብርሃም በዳሶ አስተዳዳሪነት የዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢ ያለውን የኢትዮጵያ ዲያስፖራን የሚያገለግልና ወደ ኢትዮጵያ የሚደረግ ተልዕኮ ድጋፍ የሚያስተባብር የሰሜን አሜሪካ ማዕከል ሆነ።",
   },
   {
     era: "2026",
@@ -1227,8 +1227,8 @@ export const UPCOMING_EVENTS_2026: MinistryEvent[] = [
     dateRangeEn: "December 5, 2026",
     dateRangeAm: "ታህሳስ 5, 2026",
     endDate: "2026-12-05",
-    locationEn: "Washington, D.C. Church, 2401 Virginia Ave NW",
-    locationAm: "የዋሽንግተን ዲሲ ቤተክርስቲያን፣ 2401 Virginia Ave NW",
+    locationEn: "Alexandria, VA Sanctuary, 85 South Bragg St",
+    locationAm: "የአሌክሳንድሪያ ቫርጂኒያ አጥቢያ፣ 85 South Bragg St",
     category: "Youth & Worship",
     descriptionEn:
       "An evening of worship, family fellowship, and prayer for the Ethiopian diaspora community in the Washington Metropolitan Area, hosted by Pastor Aberham Bedasso and live streamed for congregations nationwide.",
@@ -1270,45 +1270,23 @@ export const NEWS_HIGHLIGHTS: NewsHighlight[] = [
     id: "update-overflow-worship-renewal",
     slug: "overflow-worship-renewal-services",
     titleEn:
-      "Overflow Worship & Renewal Services at Gospel Light International Church, Washington, D.C. & Across 32 Ethiopian Branches",
-    titleAm: "በወንጌል ብርሃን ዓለም አቀፍ ቤተክርስቲያን ዋሽንግተን ዲሲ እና በ32 የኢትዮጵያ አጥቢያዎች የተትረፈረፈ አምልኮና ተሐድሶ አገልግሎቶች",
+      "Overflow Worship & Renewal Services at Gospel Light International Church, Alexandria, VA & Across 32 Ethiopian Branches",
+    titleAm: "በወንጌል ብርሃን ዓለም አቀፍ ቤተክርስቲያን አሌክሳንድሪያ ቫርጂኒያ እና በ32 የኢትዮጵያ አጥቢያዎች የተትረፈረፈ አምልኮና ተሐድሶ አገልግሎቶች",
     category: "Special Announcement",
     summaryEn:
-      "Weekend services at the Washington, D.C. Sanctuary and across the 32 Ethiopian branch churches saw standing-room-only attendance this month, with extended altar calls and reports of healing, restoration, and new commitments to Christ.",
+      "Weekend services at the Alexandria, VA Sanctuary and across the 32 Ethiopian branch churches saw standing-room-only attendance this month, with extended altar calls and reports of healing, restoration, and new commitments to Christ.",
     summaryAm:
-      "በዚህ ወር በዋሽንግተን ዲሲ ቤተመቅደስ እና በ32 የኢትዮጵያ አጥቢያ ቤተክርስቲያኖች የሳምንት ስብከቶች ቦታ እስኪያጥር ድረስ ተገኝነት ነበራቸው፤ የተራዘሙ የመሠዊያ ጥሪዎች፣ የፈውስ፣ የማደስና ለክርስቶስ አዲስ ቁርጠኝነት ዘገባዎች ታዝበዋል።",
+      "በዚህ ወር በአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ እና በ32 የኢትዮጵያ አጥቢያ ቤተክርስቲያኖች የሳምንት ስብከቶች ቦታ እስኪያጥር ድረስ ተገኝነት ነበራቸው፤ የተራዘሙ የመሠዊያ ጥሪዎች፣ የፈውስ፣ የማደስና ለክርስቶስ አዲስ ቁርጠኝነት ዘገባዎች ታዝበዋል።",
     contentEn:
-      "Across both continents this month, congregations at Gospel Light International Church in Washington, D.C. and all 32 branch churches and outreach stations in Ethiopia reported overflow attendance at weekend worship and renewal services. In Washington, D.C., Sunday and Wednesday gatherings extended well past their usual close as the altar call drew dozens forward for prayer, with pastoral staff reporting testimonies of physical healing, marriages restored, and a wave of first-time commitments to Christ among younger attendees.\n\nThe same spirit of renewal was echoed from Aware International HQ in Addis Ababa to the rural outreach stations of the Eastern Ethiopia Synod, where local pastors described some of the fullest sanctuaries in recent memory. Apostle Daniel Makonnen, reflecting on the reports from both sides of the Atlantic, called it \"a fresh wind of the same Spirit that birthed this ministry in the 1970s — still moving, still gathering, still saving.\"\n\nThe ministry is inviting Partners worldwide to continue standing in prayer as both continents press into this season of visitation, and has added extra Wednesday evening prayer gatherings at the D.C. Sanctuary through the end of the month to sustain the momentum.",
+      "Across both continents this month, congregations at Gospel Light International Church in Alexandria, VA and all 32 branch churches and outreach stations in Ethiopia reported overflow attendance at weekend worship and renewal services. At the Alexandria, VA Sanctuary, Sunday and Wednesday gatherings extended well past their usual close as the altar call drew dozens forward for prayer, with pastoral staff reporting testimonies of physical healing, marriages restored, and a wave of first-time commitments to Christ among younger attendees.\n\nThe same spirit of renewal was echoed from Aware International HQ in Addis Ababa to the rural outreach stations of the Eastern Ethiopia Synod, where local pastors described some of the fullest sanctuaries in recent memory. Apostle Daniel Makonnen, reflecting on the reports from both sides of the Atlantic, called it \"a fresh wind of the same Spirit that birthed this ministry in the 1970s — still moving, still gathering, still saving.\"\n\nThe ministry is inviting Partners worldwide to continue standing in prayer as both continents press into this season of visitation, and has added extra Wednesday evening prayer gatherings at the Alexandria, VA Sanctuary through the end of the month to sustain the momentum.",
     contentAm:
-      "በዚህ ወር በሁለቱም አህጉራት፣ በዋሽንግተን ዲሲ የወንጌል ብርሃን ዓለም አቀፍ ቤተክርስቲያንና በኢትዮጵያ ውስጥ ባሉት 32 አጥቢያ ቤተክርስቲያኖችና ስርጭት ጣቢያዎች ለሳምንት መጨረሻ አምልኮና ተሐድሶ አገልግሎቶች ከፍተኛ ተገኝነት ተመዝግቧል። በዋሽንግተን ዲሲ፣ የሰንበትና የረቡዕ ስብሰባዎች ከተለመደው ጊዜ ባለፈ ረዘም ያሉ ነበሩ፤ የመሠዊያ ጥሪው ለጸሎት ብዙዎችን ወደ ፊት ስቦ አምጥቷል፤ የአገልግሎት ሰራተኞችም ስለ ሰውነት ፈውስ፣ ስለ ተመሠረቱ ትዳሮችና በወጣቶች መካከል ስለ ብዙ አዳዲስ ለክርስቶስ ቁርጠኝነት መመስከር ገልጸዋል።\n\nየዚሁ ተሐድሶ መንፈስ ከአዲስ አበባ ከአዋሬ ዓለም አቀፍ ዋና ቢሮ እስከ ምስራቅ ኢትዮጵያ ሲኖዶስ የገጠር ስርጭት ጣቢያዎች ድረስ ተስተጋብቶ ነበር፤ የአካባቢው ፓስተሮችም በቅርብ ጊዜ ከነበሩት እጅግ የተሞሉ ቤተመቅደሶች አንዱ እንደነበር ገልጸዋል። ሐዋሪያው ዳንኤል መኮንን ከሁለቱም የአትላንቲክ ጎኖች የተሰሙትን ዘገባዎች ሲያስተነትኑ \"በ1970ዎቹ ይህን አገልግሎት የወለደው የመንፈስ ትኩስ ነፍስ ነው — አሁንም የሚንቀሳቀስ፣ አሁንም የሚሰበስብ፣ አሁንም የሚያድን\" ብለዋል።\n\nአገልግሎቱ በዓለም ዙሪያ ያሉ አጋሮች ሁለቱም አህጉራት በዚህ የመጎብኘት ወቅት ውስጥ ሲገሰግሱ በጸሎት እንዲቆሙ ጥሪ እያቀረበ ሲሆን፣ ይህንን ግስጋሴ ለማስጠንከር እስከ ወሩ መጨረሻ ድረስ በዲሲ ቤተመቅደስ ተጨማሪ የረቡዕ ምሽት የጸሎት ስብሰባዎችን ጨምሯል።",
+      "በዚህ ወር በሁለቱም አህጉራት፣ በአሌክሳንድሪያ ቫርጂኒያ የወንጌል ብርሃን ዓለም አቀፍ ቤተክርስቲያንና በኢትዮጵያ ውስጥ ባሉት 32 አጥቢያ ቤተክርስቲያኖችና ስርጭት ጣቢያዎች ለሳምንት መጨረሻ አምልኮና ተሐድሶ አገልግሎቶች ከፍተኛ ተገኝነት ተመዝግቧል። በአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ፣ የሰንበትና የረቡዕ ስብሰባዎች ከተለመደው ጊዜ ባለፈ ረዘም ያሉ ነበሩ፤ የመሠዊያ ጥሪው ለጸሎት ብዙዎችን ወደ ፊት ስቦ አምጥቷል፤ የአገልግሎት ሰራተኞችም ስለ ሰውነት ፈውስ፣ ስለ ተመሠረቱ ትዳሮችና በወጣቶች መካከል ስለ ብዙ አዳዲስ ለክርስቶስ ቁርጠኝነት መመስከር ገልጸዋል።\n\nየዚሁ ተሐድሶ መንፈስ ከአዲስ አበባ ከአዋሬ ዓለም አቀፍ ዋና ቢሮ እስከ ምስራቅ ኢትዮጵያ ሲኖዶስ የገጠር ስርጭት ጣቢያዎች ድረስ ተስተጋብቶ ነበር፤ የአካባቢው ፓስተሮችም በቅርብ ጊዜ ከነበሩት እጅግ የተሞሉ ቤተመቅደሶች አንዱ እንደነበር ገልጸዋል። ሐዋሪያው ዳንኤል መኮንን ከሁለቱም የአትላንቲክ ጎኖች የተሰሙትን ዘገባዎች ሲያስተነትኑ \"በ1970ዎቹ ይህን አገልግሎት የወለደው የመንፈስ ትኩስ ነፍስ ነው — አሁንም የሚንቀሳቀስ፣ አሁንም የሚሰበስብ፣ አሁንም የሚያድን\" ብለዋል።\n\nአገልግሎቱ በዓለም ዙሪያ ያሉ አጋሮች ሁለቱም አህጉራት በዚህ የመጎብኘት ወቅት ውስጥ ሲገሰግሱ በጸሎት እንዲቆሙ ጥሪ እያቀረበ ሲሆን፣ ይህንን ግስጋሴ ለማስጠንከር እስከ ወሩ መጨረሻ ድረስ በአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ ተጨማሪ የረቡዕ ምሽት የጸሎት ስብሰባዎችን ጨምሯል።",
     imageUrl: "/images/hero/hero-hd-3.jpg",
     videoUrl: "5wNOAS6kUQ8",
-    locationLabel: "Washington, D.C. Sanctuary & 32 Ethiopian Branches",
+    locationLabel: "Alexandria, VA Sanctuary & 32 Ethiopian Branches",
     publishedDateLabel: "November 2026",
     isPinnedLeadStory: true,
     createdAt: "2026-11-02T00:00:00.000Z",
-  },
-  {
-    id: "update-dc-broadcast-expansion",
-    slug: "dc-broadcast-home-fellowship-expansion",
-    titleEn:
-      "Gospel Light Church, DC (@gospellightchurchdc6393) Expands Weekly Live Broadcasts & DMV Home Fellowship Groups",
-    titleAm: "የወንጌል ብርሃን ቤተክርስቲያን ዲሲ (@gospellightchurchdc6393) ሳምንታዊ ቀጥታ ስርጭትና የDMV ቤት ኅብረት ቡድኖችን አስፍቷል",
-    category: "Washington, D.C. Sanctuary",
-    summaryEn:
-      "Gospel Light Church, DC is now live-streaming both Sunday and Wednesday services on YouTube in full, and has launched three new home fellowship groups across the DMV (D.C., Maryland, Virginia) area for members unable to attend in person.",
-    summaryAm:
-      "የወንጌል ብርሃን ቤተክርስቲያን ዲሲ አሁን ሁለቱንም የሰንበትና የረቡዕ አገልግሎቶች ሙሉ በሙሉ በዩቲዩብ ቀጥታ እያስተላለፈ ሲሆን፣ በአካል መገኘት ለማይችሉ አባላት በDMV (ዲሲ፣ ሜሪላንድ፣ ቨርጂኒያ) አካባቢ ሦስት አዳዲስ የቤት ኅብረት ቡድኖችን አስጀምሯል።",
-    contentEn:
-      "Gospel Light Church, DC has expanded its YouTube presence (@gospellightchurchdc6393) to carry both Sunday morning and Wednesday evening services live, in full, rather than highlight clips alone — giving the growing Ethiopian diaspora community across the Washington, D.C., Maryland, and Virginia (DMV) region a direct line into every service even when they cannot make the drive to the Alexandria, VA sanctuary.\n\nAlongside the broadcast expansion, the church has launched three new home fellowship groups meeting weekly in Alexandria, Silver Spring, and Woodbridge, each led by a trained lay leader and following the same \"Christian Spiritual Growth\" discipleship track taught at the main sanctuary. Pastor Abreham Getachew noted that the groups exist specifically for members \"who need the Word brought closer to their own table\" — new immigrants adjusting to life in the DMV, young families balancing long work hours, and elderly members for whom the sanctuary commute has become difficult.\n\nMembers interested in joining a home fellowship group, or in volunteering with the broadcast ministry team, are encouraged to reach out through the church's regular Sunday announcements or the D.C. office.",
-    contentAm:
-      "የወንጌል ብርሃን ቤተክርስቲያን ዲሲ የዩቲዩብ ተገኝነቱን (@gospellightchurchdc6393) አስፍቶ ሁለቱንም የሰንበት ጠዋትና የረቡዕ ምሽት አገልግሎቶች ሙሉ በሙሉ በቀጥታ እያስተላለፈ ነው፤ ይህም በአካል ወደ አሌክሳንድሪያ ቨርጂኒያ ቤተመቅደስ መምጣት ለማይችሉ በዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢ ለሚያድገው የኢትዮጵያ ዲያስፖራ ማህበረሰብ ወደ እያንዳንዱ አገልግሎት ቀጥተኛ መስመር ይከፍታል።\n\nከስርጭት መስፋፋቱ ጎን ለጎን፣ ቤተክርስቲያኑ በአሌክሳንድሪያ፣ በሲልቨር ስፕሪንግና በውድብሪጅ በየሳምንቱ የሚሰበሰቡ ሦስት አዳዲስ የቤት ኅብረት ቡድኖችን አስጀምሯል፤ እያንዳንዱም በሰለጠነ ተራ መሪ የሚመራና በዋናው ቤተመቅደስ እንደሚሰጠው ዓይነት \"የክርስትና እድገት\" የደቀ መዝሙርነት ትምህርት የሚከተል ነው። ፓስተር አብርሃም ጌታቸው እነዚህ ቡድኖች በተለይ \"ቃሉ ወደ ገዛ ጠረጴዛቸው ይበልጥ እንዲቀርብላቸው ለሚያስፈልጋቸው\" አባላት እንደተዘጋጁ ገልጸዋል — በDMV ህይወት ለሚስተካክሉ አዲስ ስደተኞች፣ ረዥም የስራ ጊዜ ለሚያስተናግዱ ወጣት ቤተሰቦችና ወደ ቤተመቅደስ መንገድ ለከበዳቸው ዕድሜ ለገፉ አባላት።\n\nበቤት ኅብረት ቡድን ለመቀላቀል ወይም በስርጭት አገልግሎት ቡድን በፈቃደኝነት ለማገልገል የሚፈልጉ አባላት በመደበኛው የሰንበት ማስታወቂያ ወይም በዲሲ ቢሮ በኩል እንዲጠይቁ ይበረታታሉ።",
-    imageUrl: "/images/hero/pastor-aberham-dc.jpg",
-    videoUrl: "2jnqsYe7vG8",
-    locationLabel: "Washington, D.C. Sanctuary",
-    publishedDateLabel: "November 2026",
-    isPinnedLeadStory: false,
-    createdAt: "2026-11-04T00:00:00.000Z",
   },
   {
     id: "update-eastern-ethiopia-outreach-growth",

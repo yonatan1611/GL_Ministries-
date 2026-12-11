@@ -208,7 +208,7 @@ export const HERO_MONTAGE_CLIPS: HeroMontageClip[] = [
     endTime: "00:15:05",
   },
   {
-    label: "Prayer & Exaltation • Washington, D.C. Sanctuary",
+    label: "Prayer & Exaltation • Alexandria, VA Sanctuary",
     youtubeId: MINISTRY_VIDEO_IDS.dcGiveMeThisLivingWater,
     startTime: "00:12:00",
     endTime: "00:12:05",
@@ -275,8 +275,8 @@ export const IMPACT_STATS: ImpactStat[] = [
     id: "impact-continental-hqs",
     value: "2",
     labelEn: "Continental Headquarters",
-    labelAm: "አህጉራዊ ዋና ቢሮዎች (አዲስ አበባ እና ዋሽንግተን ዲሲ)",
-    detailEn: "Aware HQ in Addis Ababa, Ethiopia & Washington, D.C. / Alexandria, VA",
-    detailAm: "አዋሬ (አዲስ አበባ) እና ዋሽንግተን ዲሲ / አሌክሳንድሪያ",
+    labelAm: "አህጉራዊ ዋና ቢሮዎች (አዲስ አበባ እና አሌክሳንድሪያ ቫርጂኒያ)",
+    detailEn: "Aware HQ in Addis Ababa, Ethiopia & Alexandria, VA",
+    detailAm: "አዋሬ (አዲስ አበባ) እና አሌክሳንድሪያ ቫርጂኒያ",
   },
 ];

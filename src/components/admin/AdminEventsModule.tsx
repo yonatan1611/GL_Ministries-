@@ -44,7 +44,7 @@ const EMPTY_FORM: FormState = {
 type KindFilter = "all" | RsvpRecord["kind"];
 const KIND_LABELS: Record<RsvpRecord["kind"], string> = {
   event: "Event RSVPs",
-  "plan-your-visit": "Plan Your Visit (2401 Virginia Ave NW)",
+  "plan-your-visit": "Plan Your Visit (85 South Bragg St, Alexandria, VA)",
   "ministry-action": "Volunteer / Outreach / Home Groups",
   salvation: "Salvation Decisions",
   "contact-inquiry": "Contact Inquiries",
@@ -290,7 +290,7 @@ export function AdminEventsModule({
             />
             {errors.endDate && <p className="mt-1 text-xs text-red-600">{errors.endDate}</p>}
           </div>
-          {field("locationEn", "Location (English) — e.g. Washington, D.C. Sanctuary")}
+          {field("locationEn", "Location (English) — e.g. Alexandria, VA Sanctuary")}
           {field("locationAm", "Location (Amharic)")}
           <div>
             <label htmlFor="admin-event-category" className="mb-1 block text-xs font-medium text-slate-600">

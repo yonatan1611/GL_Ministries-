@@ -220,9 +220,7 @@ async function ReceiptCard({ locale, donation }: { locale: Locale; donation: Don
       <div className="mt-2 flex items-start gap-2 text-xs text-slate-500">
         <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>
-          Gospel Light Ministries International &middot; 85 South Bragg St, Suite 200, Alexandria, VA 22312
-          <br />
-          Washington, D.C. Sanctuary &middot; 2401 Virginia Ave NW, Washington, DC 20037
+          Gospel Light Ministries International &middot; 85 South Bragg St, Alexandria, VA 22314
         </span>
       </div>
       <div className="mt-1 flex items-center gap-2 text-xs text-slate-500">

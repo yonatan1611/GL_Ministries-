@@ -65,7 +65,7 @@ export const DONATION_FUNDS = [
   "Global Revival Crusades & Live Broadcasts",
   "Global Missions & 32 Ethiopian Branch Churches",
   "Aware International HQ Sanctuary",
-  "Washington DC Sanctuary",
+  "Alexandria, VA Sanctuary",
   "Compassion & Humanitarian Relief",
 ] as const;
 
@@ -359,7 +359,7 @@ export const HOME_GROUP_CITIES = [
   "Adama",
   "Harar",
   "Dire Dawa",
-  "Washington, D.C. / Alexandria, VA",
+  "Alexandria, VA",
 ] as const;
 export type HomeGroupCity = (typeof HOME_GROUP_CITIES)[number];
 
@@ -594,7 +594,7 @@ export type UpdateBookOrderFulfillmentInput = z.infer<typeof updateBookOrderFulf
 // ---------------------------------------------------------------------------
 
 export const NEWS_HIGHLIGHT_CATEGORIES = [
-  "Washington, D.C. Sanctuary",
+  "Alexandria, VA Sanctuary",
   "Revival & Crusade Report",
   "Ethiopian Synod Update",
   "Special Announcement",

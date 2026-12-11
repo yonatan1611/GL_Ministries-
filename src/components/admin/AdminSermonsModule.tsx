@@ -130,7 +130,7 @@ export function AdminSermonsModule({
         body: JSON.stringify({
           titleEn: sermon.titleEn,
           titleAm: sermon.titleAm,
-          category: sermon.channelSource === "DC" ? "Washington, D.C. Sanctuary" : "Ethiopian Synod Update",
+          category: sermon.channelSource === "DC" ? "Alexandria, VA Sanctuary" : "Ethiopian Synod Update",
           summaryEn: sermon.summaryEn || `A new teaching from ${sermon.speakerEn}.`,
           summaryAm: sermon.summaryAm,
           contentEn: sermon.summaryEn || `A new teaching from ${sermon.speakerEn}.`,

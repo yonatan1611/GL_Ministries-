@@ -48,13 +48,13 @@ export function JsonLdSchema({ locale }: { locale: Locale }) {
     department: [
       {
         "@type": ["Church", "ReligiousOrganization"],
-        name: `${ENGLISH_NAME} — Washington, D.C.`,
+        name: `${ENGLISH_NAME} — Alexandria, VA`,
         address: {
           "@type": "PostalAddress",
-          streetAddress: "2401 Virginia Ave NW",
-          addressLocality: "Washington",
-          addressRegion: "DC",
-          postalCode: "20037",
+          streetAddress: "85 South Bragg St",
+          addressLocality: "Alexandria",
+          addressRegion: "VA",
+          postalCode: "22314",
           addressCountry: "US",
         },
         telephone: DC_PHONE,

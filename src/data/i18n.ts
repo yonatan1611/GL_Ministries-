@@ -120,8 +120,6 @@ export interface UiDictionary {
     infoSanctuaryBody: string;
     infoOfficeTitle: string;
     infoOfficeBody: string;
-    infoCellGroupsTitle: string;
-    infoCellGroupsBody: string;
     infoMissionBridgeTitle: string;
     infoMissionBridgeBody: string;
     ctaDirections: string;
@@ -556,7 +554,7 @@ export interface UiDictionary {
       | "Global Revival Crusades & Live Broadcasts"
       | "Global Missions & 32 Ethiopian Branch Churches"
       | "Aware International HQ Sanctuary"
-      | "Washington DC Sanctuary"
+      | "Alexandria, VA Sanctuary"
       | "Compassion & Humanitarian Relief",
       string
     >;
@@ -671,7 +669,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     brand: {
       name: "Gospel Light Ministries",
       tagline: "የወንጌል ብርሃን አለማቀፍ አገልግሎት",
-      subtitle: "Washington, D.C. • Addis Ababa • 33 Global Churches",
+      subtitle: "Alexandria, VA • Addis Ababa • 32 Ethiopian Congregations",
     },
     topBar: {
       motto: "Building a legacy of faith—yesterday, today, and forever!",
@@ -683,7 +681,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       donateLabel: "Donate Now",
       contactLabel: "Contact",
       productsLabel: "Products",
-      sanctuaryLabel: "Washington, D.C. Sanctuary",
+      sanctuaryLabel: "Alexandria, VA Sanctuary",
     },
     nav: {
       home: "Home",
@@ -710,20 +708,20 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       home: "Home",
       watch: "Watch",
       prayer: "Prayer",
-      visit: "Visit D.C.",
+      visit: "Visit Us",
       give: "Give",
       liveBadge: "LIVE",
-      callDcAria: "Call the Washington, D.C. sanctuary",
+      callDcAria: "Call the Alexandria, VA sanctuary",
     },
     hero: {
-      badge: "Gospel Light International Church • Washington, D.C.",
-      badgeMobile: "Washington, D.C. · Sundays",
-      headline: "A Sanctuary of Worship, Prayer & Truth in the Nation's Capital",
+      badge: "Gospel Light International Church • Alexandria, VA",
+      badgeMobile: "Alexandria, VA · Sundays",
+      headline: "A Sanctuary of Worship, Prayer & Truth in the DMV",
       subtitle:
-        "Gathering every Sunday in Washington, D.C. and connecting 32 branch churches across Ethiopia in the love of Christ.",
+        "Gathering every Sunday in Alexandria, VA and connecting 32 branch churches across Ethiopia in the love of Christ.",
       ctaPrimary: "Donate Now",
       ctaSecondary: "Prayer Requests",
-      ctaWatch: "Watch Latest Washington, D.C. Service",
+      ctaWatch: "Watch Latest Alexandria, VA Service",
       ctaWatchLiveShort: "Watch Live",
       ctaWatchLatestShort: "Watch Latest",
       ctaPlanVisitShort: "Plan a Visit",
@@ -734,10 +732,10 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       closeVideoAria: "Close video",
     },
     heroStrip: {
-      sanctuaryLabel: "Washington, D.C. Sanctuary",
+      sanctuaryLabel: "Alexandria, VA Sanctuary",
       scheduleLabel: "Worship Schedule",
       globalLabel: "Global Family",
-      globalValue: "Washington, D.C. Flagship + 32 Ethiopian Branches",
+      globalValue: "Alexandria, VA Global Family + 32 Ethiopian Branches",
       planVisitCta: "Plan Your Visit",
       exploreLocationsCta: "Explore Locations",
     },
@@ -745,8 +743,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       hqTitle: "Aware International HQ (Addis Ababa)",
       hqSunday: "Sunday Worship 9:00 AM – 12:30 PM EAT (UTC+3)",
       hqWednesday: "Wednesday Revival & Prayer 5:30 PM EAT (UTC+3)",
-      dcTitle: "Washington, D.C. Sanctuary",
-      dcAddress: "2401 Virginia Ave NW",
+      dcTitle: "Alexandria, VA Sanctuary",
+      dcAddress: "85 South Bragg St",
       dcSunday: "Sunday Worship 10:00 AM EST (UTC-5)",
       dcWednesday: "Wednesday Bible Study & Prayer 7:00 PM EST (UTC-5)",
       dcSundayShort: "Sunday",
@@ -755,21 +753,18 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       joinLive: "Join Live Now",
     },
     dcSpotlight: {
-      eyebrow: "Welcome to Gospel Light Washington, D.C.",
+      eyebrow: "Welcome to Gospel Light Alexandria, VA",
       heading: "Plan Your Visit",
       historyParagraph:
-        "In 1989, while pastoring in Washington, D.C., Apostle Daniel Makonnen received the divine vision for Gospel Light Ministries International. Today, our Washington, D.C. congregation at 2401 Virginia Ave NW stands as our North American flagship sanctuary—serving families across D.C., Maryland, and Northern Virginia while partnering directly with our Aware International Headquarters and 32 branch churches across Ethiopia.",
-      galleryPastorAlt: "Pastor Aberham Bedasso ministering in Washington, D.C.",
+        "In 1989, while pastoring in Washington, D.C., Apostle Daniel Makonnen received the divine vision for Gospel Light Ministries International. Today, our congregation at 85 South Bragg St, Alexandria, VA stands as our North American sanctuary—serving families across D.C., Maryland, and Northern Virginia while partnering directly with our Aware International Headquarters and 32 branch churches across Ethiopia.",
+      galleryPastorAlt: "Pastor Aberham Bedasso ministering in Alexandria, VA",
       galleryApostleAlt: "Apostle Daniel Makonnen teaching the Word",
       galleryWorshipAlt: "Live sanctuary worship & choir",
       watchAria: "Watch the worship video",
-      infoSanctuaryTitle: "Foggy Bottom Sanctuary",
-      infoSanctuaryBody: "2401 Virginia Ave NW, Washington, DC 20037 — steps from Foggy Bottom Metro & Watergate/GWU parking.",
+      infoSanctuaryTitle: "Alexandria, VA Sanctuary",
+      infoSanctuaryBody: "85 South Bragg St, Alexandria, VA 22314.",
       infoOfficeTitle: "Alexandria Ministry Office",
-      infoOfficeBody: "85 South Bragg St, Suite 200, Alexandria, VA 22312",
-      infoCellGroupsTitle: "DMV Home Cell Groups",
-      infoCellGroupsBody:
-        "Weekly fellowship groups across Washington D.C., Silver Spring/Takoma Park (MD), and Alexandria/Arlington (VA).",
+      infoOfficeBody: "85 South Bragg St, Alexandria, VA 22314",
       infoMissionBridgeTitle: "Global Mission Bridge",
       infoMissionBridgeBody:
         "Direct prayer and stewardship support for our 32 Ethiopian congregations in Addis Ababa, Adama, Meki, Harar, Dire Dawa, Hirna, Chiro, and 16 rural mission stations.",
@@ -903,7 +898,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       sectionTitle: "Get Involved",
       sectionSubtitle: "Four real ways to serve with Gospel Light Ministries — in Ethiopia, North America, or from wherever you are.",
       volunteerTitle: "Volunteer",
-      volunteerDesc: "Serve on the Choir, Media & Technical, Hospitality, Youth, or Translation team at Aware HQ or Washington, D.C.",
+      volunteerDesc: "Serve on the Choir, Media & Technical, Hospitality, Youth, or Translation team at Aware HQ or Alexandria, VA.",
       outreachTitle: "Rural Outreach",
       outreachDesc: "Sponsor or join a mission trip to the 22 rural outreach stations of the Eastern Ethiopia Synod.",
       outreachLinkLabel: "View the 22 Outreach Stations",
@@ -911,7 +906,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       prayerDesc: "Submit an urgent prayer request to our intercessory team, any hour of the day or night.",
       pastoralCounselingCta: "Request Pastoral Counseling Instead",
       groupsTitle: "Fellowship Groups",
-      groupsDesc: "Find a home cell group near you in Addis Ababa, Adama, Harar, Dire Dawa, or Washington, D.C. / Alexandria, VA.",
+      groupsDesc: "Find a home cell group near you in Addis Ababa, Adama, Harar, Dire Dawa, or Alexandria, VA.",
     },
     actionModal: {
       teamLabel: "Which team?",
@@ -929,7 +924,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         Adama: "Adama",
         Harar: "Harar",
         "Dire Dawa": "Dire Dawa",
-        "Washington, D.C. / Alexandria, VA": "Washington, D.C. / Alexandria, VA",
+        "Alexandria, VA": "Alexandria, VA",
       },
       noteLabel: "Anything else we should know?",
       submitLabel: "Submit",
@@ -946,7 +941,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     community: {
       sectionTitle: "Ministry in Action — Facebook & YouTube Community",
       sectionSubtitle:
-        "Real moments from our congregations in Addis Ababa and Washington, D.C. — follow along on Facebook and YouTube.",
+        "Real moments from our congregations in Addis Ababa and Alexandria, VA — follow along on Facebook and YouTube.",
       followFacebook: "Follow & Watch Live on Facebook",
       watchYoutube: "Watch on YouTube",
       galleryLabel: "Photo & Media Gallery",
@@ -981,7 +976,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     contactModal: {
       officeLabel: "Which office should receive this?",
       officeEthiopia: "Ethiopia HQ (Addis Ababa)",
-      officeUs: "Washington, D.C. Office (USA)",
+      officeUs: "Alexandria, VA Office (USA)",
       confirmTitle: "Message Sent",
       confirmBody: "Thank you — our pastoral team will be in touch soon.",
     },
@@ -1035,7 +1030,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     sermonsPage: {
       pageTitle: "Sermons & Live Stream",
       pageSubtitle:
-        "Watch or listen to messages from Apostle Daniel Makonnen and our pastoral team, or join the live broadcast from Addis Ababa and Washington, D.C.",
+        "Watch or listen to messages from Apostle Daniel Makonnen and our pastoral team, or join the live broadcast from Addis Ababa and Alexandria, VA.",
       searchPlaceholder: "Search sermons, speakers, or scripture…",
       allTopicsLabel: "All Teachings",
       allSpeakersLabel: "All Speakers",
@@ -1103,10 +1098,10 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       openInMaps: "Open in Google Maps",
       planVisit: "Plan Your Visit / Contact Pastor",
       addressLabel: "Address",
-      flagshipBadge: "Flagship Sanctuaries",
-      flagshipHeading: "Washington, D.C. & Aware International HQ",
-      flagshipDcLabel: "Washington, D.C. Sanctuary & Alexandria, VA US Office",
-      flagshipDcBody: "2401 Virginia Ave NW, Washington, DC 20037 · 85 South Bragg St, Suite 200, Alexandria, VA 22312",
+      flagshipBadge: "Global Family Sanctuaries",
+      flagshipHeading: "Alexandria, VA & Aware International HQ",
+      flagshipDcLabel: "Alexandria, VA Sanctuary & US Office",
+      flagshipDcBody: "85 South Bragg St, Alexandria, VA 22314",
       flagshipAwareLabel: "Aware International HQ — Addis Ababa",
       flagshipAwareBody: "Aware, Kirkos Sub-City, P.O. Box 12992, Addis Ababa, Ethiopia",
     },
@@ -1183,7 +1178,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     give: {
       sectionTitle: "Give Toward the Work of the Gospel",
       pageSubtitle:
-        "Partner with Gospel Light Ministries International through secure online giving — supporting 32 congregations across Ethiopia and our Washington, D.C. sanctuary.",
+        "Partner with Gospel Light Ministries International through secure online giving — supporting 32 congregations across Ethiopia and our Alexandria, VA sanctuary.",
       currencyUsd: "USD ($)",
       frequencyOneTime: "One-Time Gift",
       frequencyMonthly: "Monthly Ministry Partner",
@@ -1250,7 +1245,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "Publishes Apostle Daniel Makonnen's Amharic and English discipleship manuals used in Bible schools and local churches.",
       impactBroadcastTitle: "Global Satellite & Digital Broadcast",
       impactBroadcastBody:
-        "Carries sermons and live services to the Ethiopian diaspora worldwide, from Addis Ababa to Washington, D.C.",
+        "Carries sermons and live services to the Ethiopian diaspora worldwide, from Addis Ababa to Alexandria, VA.",
       taxBadgeTitle: "Secure & Tax-Deductible",
       taxBadgeBody:
         "256-bit TLS encryption protects every gift. US donors receive a 501(c)(3) tax-deductible receipt.",
@@ -1265,7 +1260,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "Global Missions & 32 Ethiopian Branch Churches":
           "Global Missions & 32 Ethiopian Branch Churches (የኢትዮጵያ 32 አጥቢያዎች)",
         "Aware International HQ Sanctuary": "Aware International HQ Sanctuary — Addis Ababa (አዋሬ ዋና ቢሮ)",
-        "Washington DC Sanctuary": "Washington, D.C. Sanctuary & DMV Ministry (ዋሽንግተን ዲሲ አጥቢያ)",
+        "Alexandria, VA Sanctuary": "Alexandria, VA Sanctuary & DMV Ministry (አሌክሳንድሪያ ቫርጂኒያ አጥቢያ)",
         "Compassion & Humanitarian Relief": "Compassion & Humanitarian Relief (የበጎ አድራጎት አገልግሎት)",
       },
     },
@@ -1297,7 +1292,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     footer: {
       missionStatement:
-        "Serving 32 congregations across Ethiopia and our Washington, D.C. sanctuary in North America with the unchanging Gospel of Jesus Christ — uncompromising biblical truth, Spirit-empowered worship, and generational discipleship.",
+        "Serving 32 congregations across Ethiopia and our Alexandria, VA sanctuary in North America with the unchanging Gospel of Jesus Christ — uncompromising biblical truth, Spirit-empowered worship, and generational discipleship.",
       rightsReserved: "Gospel Light Ministries International. All rights reserved.",
       updatedLabel: "Updated November 2026",
       tithelyCta: "Give via Tithe.ly",
@@ -1372,7 +1367,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       pauseVideo: "Pause video",
       primaryNav: "Primary Navigation",
       mobileNav: "Mobile navigation menu",
-      callDcSanctuary: "Call Washington, D.C. Sanctuary",
+      callDcSanctuary: "Call Alexandria, VA Sanctuary",
       directionsToDc: "Google Maps Directions",
     },
   },
@@ -1380,7 +1375,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     brand: {
       name: "የወንጌል ብርሃን አለማቀፍ አገልግሎት",
       tagline: "Gospel Light Ministries International",
-      subtitle: "ዋሽንግተን ዲሲ • አዲስ አበባ • 33 ዓለም አቀፍ አጥቢያዎች",
+      subtitle: "አሌክሳንድሪያ ቫርጂኒያ • አዲስ አበባ • 32 የኢትዮጵያ አጥቢያዎች",
     },
     topBar: {
       motto: "የእምነት ቅርስን መገንባት — ትናንት፣ ዛሬ እና ለዘላለም!",
@@ -1392,7 +1387,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       donateLabel: "ይለግሱ",
       contactLabel: "አግኙን",
       productsLabel: "ምርቶች",
-      sanctuaryLabel: "ዋሽንግተን ዲሲ ቤተመቅደስ",
+      sanctuaryLabel: "አሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ",
     },
     nav: {
       home: "ዋና ገጽ",
@@ -1422,16 +1417,16 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       visit: "ይጎብኙን",
       give: "ይለግሱ",
       liveBadge: "ቀጥታ",
-      callDcAria: "የዋሽንግተን ዲሲ ቤተመቅደስን ይደውሉ",
+      callDcAria: "የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስን ይደውሉ",
     },
     hero: {
-      badge: "የወንጌል ብርሃን ዓለም አቀፍ ቤተክርስቲያን • ዋሽንግተን ዲሲ",
-      badgeMobile: "ዋሽንግተን ዲሲ · እሁድ",
-      headline: "በዋሽንግተን ዲሲ የአምልኮ፣ የጸሎት እና የእውነት መቅደስ",
-      subtitle: "በዋሽንግተን ዲሲ እና በኢትዮጵያ በሚገኙ 32 አጥቢያዎች በክርስቶስ ፍቅር የምንሰበሰብ ቤተሰብ።",
+      badge: "የወንጌል ብርሃን ዓለም አቀፍ ቤተክርስቲያን • አሌክሳንድሪያ ቫርጂኒያ",
+      badgeMobile: "አሌክሳንድሪያ ቫርጂኒያ · እሁድ",
+      headline: "በDMV አካባቢ የአምልኮ፣ የጸሎት እና የእውነት መቅደስ",
+      subtitle: "በአሌክሳንድሪያ ቫርጂኒያ እና በኢትዮጵያ በሚገኙ 32 አጥቢያዎች በክርስቶስ ፍቅር የምንሰበሰብ ቤተሰብ።",
       ctaPrimary: "አሁን ይለግሱ",
       ctaSecondary: "የጸሎት ጥያቄ ያቅርቡ",
-      ctaWatch: "የቅርብ ጊዜውን የዋሽንግተን ዲሲ አገልግሎት ይከታተሉ",
+      ctaWatch: "የቅርብ ጊዜውን የአሌክሳንድሪያ ቫርጂኒያ አገልግሎት ይከታተሉ",
       ctaWatchLiveShort: "ቀጥታ ይከታተሉ",
       ctaWatchLatestShort: "የቅርብ ጊዜውን ይመልከቱ",
       ctaPlanVisitShort: "ጉብኝት ያቅዱ",
@@ -1442,10 +1437,10 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       closeVideoAria: "ቪዲዮውን ይዝጉ",
     },
     heroStrip: {
-      sanctuaryLabel: "የዋሽንግተን ዲሲ ቤተመቅደስ",
+      sanctuaryLabel: "የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ",
       scheduleLabel: "የአምልኮ መርሃግብር",
       globalLabel: "ዓለም አቀፍ ቤተሰብ",
-      globalValue: "ዋሽንግተን ዲሲ ዋና አጥቢያ + 32 የኢትዮጵያ አጥቢያዎች",
+      globalValue: "አሌክሳንድሪያ ቫርጂኒያ ዓለም አቀፍ ቤተሰብ + 32 የኢትዮጵያ አጥቢያዎች",
       planVisitCta: "ጉብኝትዎን ያቅዱ",
       exploreLocationsCta: "አጥቢያዎችን ይመልከቱ",
     },
@@ -1453,8 +1448,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       hqTitle: "አዋሬ ዓለም አቀፍ ዋና ቢሮ (አዲስ አበባ)",
       hqSunday: "የሰንበት አምልኮ ከጠዋቱ 9፡00 – 12፡30 (EAT, UTC+3)",
       hqWednesday: "የረቡዕ የተሃድሶና ጸሎት ከቀኑ 5፡30 (EAT, UTC+3)",
-      dcTitle: "የዋሽንግተን ዲሲ ቤተመቅደስ",
-      dcAddress: "2401 Virginia Ave NW",
+      dcTitle: "የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ",
+      dcAddress: "85 South Bragg St",
       dcSunday: "የሰንበት አምልኮ ከጠዋቱ 10፡00 (EST, UTC-5)",
       dcWednesday: "የረቡዕ የመጽሐፍ ቅዱስ ጥናትና ጸሎት ከምሽቱ 7፡00 (EST, UTC-5)",
       dcSundayShort: "እሁድ",
@@ -1463,21 +1458,18 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       joinLive: "አሁን ቀጥታ ይከታተሉ",
     },
     dcSpotlight: {
-      eyebrow: "እንኳን ወደ ወንጌል ብርሃን ዋሽንግተን ዲሲ በደህና መጡ",
+      eyebrow: "እንኳን ወደ ወንጌል ብርሃን አሌክሳንድሪያ ቫርጂኒያ በደህና መጡ",
       heading: "ጉብኝትዎን ያቅዱ",
       historyParagraph:
-        "በ1989 ዓ.ም. ሐዋሪያው ዳንኤል መኮንን በዋሽንግተን ዲሲ እያገለገሉ ሳሉ ለወንጌል ብርሃን ዓለም አቀፍ አገልግሎት መንፈሳዊ ራዕይን ተቀበሉ። ዛሬ በ2401 Virginia Ave NW የምትገኘው የዋሽንግተን ዲሲ ጉባኤያችን የሰሜን አሜሪካ ዋና ቤተመቅደሳችን ሆና፣ በዲሲ፣ በሜሪላንድና በሰሜን ቫርጂኒያ ያሉ ቤተሰቦችን እያገለገለች ከአዋሬ ዓለም አቀፍ ዋና ቢሮና ከ32ቱ የኢትዮጵያ አጥቢያዎች ጋር በቀጥታ ትሰራለች።",
-      galleryPastorAlt: "ፓስተር አብርሃም በዳሶ በዋሽንግተን ዲሲ እያገለገሉ",
+        "በ1989 ዓ.ም. ሐዋሪያው ዳንኤል መኮንን በዋሽንግተን ዲሲ እያገለገሉ ሳሉ ለወንጌል ብርሃን ዓለም አቀፍ አገልግሎት መንፈሳዊ ራዕይን ተቀበሉ። ዛሬ በ85 South Bragg St, Alexandria, VA የምትገኘው ጉባኤያችን የሰሜን አሜሪካ ዋና ቤተመቅደሳችን ሆና፣ በዲሲ፣ በሜሪላንድና በሰሜን ቫርጂኒያ ያሉ ቤተሰቦችን እያገለገለች ከአዋሬ ዓለም አቀፍ ዋና ቢሮና ከ32ቱ የኢትዮጵያ አጥቢያዎች ጋር በቀጥታ ትሰራለች።",
+      galleryPastorAlt: "ፓስተር አብርሃም በዳሶ በአሌክሳንድሪያ ቫርጂኒያ እያገለገሉ",
       galleryApostleAlt: "ሐዋሪያው ዳንኤል መኮንን ቃሉን እያስተማሩ",
       galleryWorshipAlt: "ቀጥታ የቤተመቅደስ አምልኮና ዝማሬ",
       watchAria: "የአምልኮ ቪዲዮውን ይከታተሉ",
-      infoSanctuaryTitle: "የፎጊ ቦተም ቤተመቅደስ",
-      infoSanctuaryBody: "2401 Virginia Ave NW, Washington, DC 20037 — ከFoggy Bottom Metro እና ከWatergate/GWU ፓርኪንግ በእግር ርቀት።",
+      infoSanctuaryTitle: "የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ",
+      infoSanctuaryBody: "85 South Bragg St, Alexandria, VA 22314።",
       infoOfficeTitle: "የአሌክሳንድሪያ አገልግሎት ቢሮ",
-      infoOfficeBody: "85 South Bragg St, Suite 200, Alexandria, VA 22312",
-      infoCellGroupsTitle: "የDMV የቤት ህብረት ቡድኖች",
-      infoCellGroupsBody:
-        "በዋሽንግተን ዲሲ፣ በሲልቨር ስፕሪንግ/ታኮማ ፓርክ (ሜሪላንድ) እና በአሌክሳንድሪያ/አርሊንግተን (ቫርጂኒያ) ሳምንታዊ ህብረት ቡድኖች።",
+      infoOfficeBody: "85 South Bragg St, Alexandria, VA 22314",
       infoMissionBridgeTitle: "ዓለም አቀፍ ተልዕኮ ድልድይ",
       infoMissionBridgeBody:
         "በአዲስ አበባ፣ በአዳማ፣ በመቂ፣ በሐረር፣ በድሬዳዋ፣ በሒርናና በጭሮ እና በ16 የገጠር ተልዕኮ ጣቢያዎች ለሚገኙ 32 የኢትዮጵያ ጉባኤዎች ቀጥታ የጸሎትና የድጎማ ድጋፍ።",
@@ -1609,7 +1601,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       sectionTitle: "ይሳተፉ",
       sectionSubtitle: "ከወንጌል ብርሃን አገልግሎት ጋር ለማገልገል አራት እውነተኛ መንገዶች — በኢትዮጵያ፣ በሰሜን አሜሪካ ወይም ባሉበት ቦታ።",
       volunteerTitle: "በአገልግሎት ይሳተፉ",
-      volunteerDesc: "በአዋሬ ዋና ቢሮ ወይም በዋሽንግተን ዲሲ በመዘምራን፣ በሚዲያና ቴክኒክ፣ በእንግዳ ተቀባይነት፣ በወጣቶች ወይም በትርጉም ቡድን ያገልግሉ።",
+      volunteerDesc: "በአዋሬ ዋና ቢሮ ወይም በአሌክሳንድሪያ ቫርጂኒያ በመዘምራን፣ በሚዲያና ቴክኒክ፣ በእንግዳ ተቀባይነት፣ በወጣቶች ወይም በትርጉም ቡድን ያገልግሉ።",
       outreachTitle: "ወንጌል ስርጭት እና ተልዕኮ",
       outreachDesc: "በምስራቅ ኢትዮጵያ ሲኖዶስ ውስጥ ላሉት 22 የገጠር ስርጭት ጣቢያዎች የተልዕኮ ጉዞ ይደግፉ ወይም ይቀላቀሉ።",
       outreachLinkLabel: "22ቱን የስርጭት ጣቢያዎች ይዩ",
@@ -1617,7 +1609,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       prayerDesc: "በቀንም በሌሊትም በማንኛውም ሰዓት ለአማላጅ ቡድናችን አስቸኳይ የጸሎት ጥያቄ ያስገቡ።",
       pastoralCounselingCta: "በምትኩ የእረኝነት ምክር ይጠይቁ",
       groupsTitle: "የቤት ለቤት ኅብረት",
-      groupsDesc: "በአዲስ አበባ፣ በአዳማ፣ በሐረር፣ በድሬዳዋ ወይም በዋሽንግተን ዲሲ/አሌክሳንድሪያ ቫርጂኒያ የቤት ኅብረት ቡድን ያግኙ።",
+      groupsDesc: "በአዲስ አበባ፣ በአዳማ፣ በሐረር፣ በድሬዳዋ ወይም በአሌክሳንድሪያ ቫርጂኒያ የቤት ኅብረት ቡድን ያግኙ።",
     },
     actionModal: {
       teamLabel: "የትኛው ቡድን?",
@@ -1635,7 +1627,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         Adama: "አዳማ",
         Harar: "ሐረር",
         "Dire Dawa": "ድሬዳዋ",
-        "Washington, D.C. / Alexandria, VA": "ዋሽንግተን ዲሲ / አሌክሳንድሪያ ቫርጂኒያ",
+        "Alexandria, VA": "አሌክሳንድሪያ ቫርጂኒያ",
       },
       noteLabel: "ሌላ ማሳወቅ የሚፈልጉት ነገር አለ?",
       submitLabel: "አስገባ",
@@ -1651,7 +1643,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     community: {
       sectionTitle: "አገልግሎታችን በተግባር — የFacebook እና YouTube ማህበረሰብ",
-      sectionSubtitle: "ከአዲስ አበባና ከዋሽንግተን ዲሲ አጥቢያዎቻችን የተወሰዱ እውነተኛ ቅጽበቶች — በFacebook እና YouTube ይከታተሉን።",
+      sectionSubtitle: "ከአዲስ አበባና ከአሌክሳንድሪያ ቫርጂኒያ አጥቢያዎቻችን የተወሰዱ እውነተኛ ቅጽበቶች — በFacebook እና YouTube ይከታተሉን።",
       followFacebook: "በFacebook ይከተሉንና ቀጥታ ይከታተሉ",
       watchYoutube: "በYouTube ይከታተሉ",
       galleryLabel: "የፎቶና ሚዲያ ማዕከል",
@@ -1686,7 +1678,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     contactModal: {
       officeLabel: "ይህ ለየትኛው ቢሮ ይድረስ?",
       officeEthiopia: "የኢትዮጵያ ዋና ቢሮ (አዲስ አበባ)",
-      officeUs: "የዋሽንግተን ዲሲ ቢሮ (አሜሪካ)",
+      officeUs: "የአሌክሳንድሪያ ቫርጂኒያ ቢሮ (አሜሪካ)",
       confirmTitle: "መልእክት ተልኳል",
       confirmBody: "እናመስግናለን — የአስተዳደግ ቡድናችን በቅርቡ ያገኙዎታል።",
     },
@@ -1739,7 +1731,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     sermonsPage: {
       pageTitle: "ስብከቶችና ቀጥታ ስርጭት",
       pageSubtitle:
-        "ከሐዋሪያው ዳንኤል መኮንንና ከፓስተሮቻችን የተሰጡ መልእክቶችን ይከታተሉ ወይም ያድምጡ፤ ወይም ከአዲስ አበባና ከዋሽንግተን ዲሲ የሚተላለፈውን ቀጥታ ስርጭት ይቀላቀሉ።",
+        "ከሐዋሪያው ዳንኤል መኮንንና ከፓስተሮቻችን የተሰጡ መልእክቶችን ይከታተሉ ወይም ያድምጡ፤ ወይም ከአዲስ አበባና ከአሌክሳንድሪያ ቫርጂኒያ የሚተላለፈውን ቀጥታ ስርጭት ይቀላቀሉ።",
       searchPlaceholder: "ስብከቶችን፣ ሰባኪዎችን ወይም ጥቅሶችን ይፈልጉ…",
       allTopicsLabel: "ሁሉም ትምህርቶች",
       allSpeakersLabel: "ሁሉም ሰባኪዎች",
@@ -1806,10 +1798,10 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       openInMaps: "በGoogle Maps ይክፈቱ",
       planVisit: "ጉብኝትዎን ያቅዱ / ፓስተርን ያግኙ",
       addressLabel: "አድራሻ",
-      flagshipBadge: "ዋና ቤተመቅደሶች",
-      flagshipHeading: "ዋሽንግተን ዲሲ እና አዋሬ ዓለም አቀፍ ዋና ቢሮ",
-      flagshipDcLabel: "የዋሽንግተን ዲሲ ቤተመቅደስ እና የአሌክሳንድሪያ ቫርጂኒያ ቢሮ",
-      flagshipDcBody: "2401 Virginia Ave NW, Washington, DC 20037 · 85 South Bragg St, Suite 200, Alexandria, VA 22312",
+      flagshipBadge: "ዓለም አቀፍ ቤተሰብ ቤተመቅደሶች",
+      flagshipHeading: "አሌክሳንድሪያ ቫርጂኒያ እና አዋሬ ዓለም አቀፍ ዋና ቢሮ",
+      flagshipDcLabel: "የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስና ቢሮ",
+      flagshipDcBody: "85 South Bragg St, Alexandria, VA 22314",
       flagshipAwareLabel: "አዋሬ ዓለም አቀፍ ዋና ቢሮ — አዲስ አበባ",
       flagshipAwareBody: "አዋሬ፣ ቂርቆስ ክፍለ ከተማ፣ ፖ.ሳ.ቁ. 12992፣ አዲስ አበባ፣ ኢትዮጵያ",
     },
@@ -1885,7 +1877,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     give: {
       sectionTitle: "ለወንጌል ስራ ይስጡ",
       pageSubtitle:
-        "በኢትዮጵያ የሚገኙ 32 አጥቢያዎችንና የዋሽንግተን ዲሲ ቤተመቅደሳችንን በሚደግፍ አስተማማኝ የመስመር ላይ ስጦታ ከወንጌል ብርሃን አለማቀፍ አገልግሎት ጋር ይተባበሩ።",
+        "በኢትዮጵያ የሚገኙ 32 አጥቢያዎችንና የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደሳችንን በሚደግፍ አስተማማኝ የመስመር ላይ ስጦታ ከወንጌል ብርሃን አለማቀፍ አገልግሎት ጋር ይተባበሩ።",
       currencyUsd: "የአሜሪካ ዶላር ($)",
       frequencyOneTime: "አንድ ጊዜ ስጦታ",
       frequencyMonthly: "ወርሃዊ አጋር",
@@ -1948,7 +1940,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       impactPressTitle: "GLM Press እና የመጽሐፍ ቅዱስ ትርጉም",
       impactPressBody: "በሐዋሪያው ዳንኤል መኮንን የተዘጋጁ የአማርኛና የእንግሊዝኛ ደቀ መዝሙርነት መጻሕፍትን ያሳትማል።",
       impactBroadcastTitle: "ዓለም አቀፍ ሳተላይትና ዲጂታል ስርጭት",
-      impactBroadcastBody: "ከአዲስ አበባ እስከ ዋሽንግተን ዲሲ ለዓለም ዙሪያ ለሚገኝ ዲያስፖራ ስብከቶችንና ቀጥታ አገልግሎቶችን ያስተላልፋል።",
+      impactBroadcastBody: "ከአዲስ አበባ እስከ አሌክሳንድሪያ ቫርጂኒያ ለዓለም ዙሪያ ለሚገኝ ዲያስፖራ ስብከቶችንና ቀጥታ አገልግሎቶችን ያስተላልፋል።",
       taxBadgeTitle: "አስተማማኝና ከቀረጥ ነፃ",
       taxBadgeBody:
         "256-bit TLS ምስጠራ ሁሉንም ስጦታ ይጠብቃል። የአሜሪካ ለጋሾች የ501(c)(3) ከቀረጥ ነፃ ደረሰኝ ይቀበላሉ።",
@@ -1962,7 +1954,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "Global Missions & 32 Ethiopian Branch Churches":
           "የኢትዮጵያ 32 አጥቢያዎች (Global Missions & 32 Ethiopian Branch Churches)",
         "Aware International HQ Sanctuary": "አዋሬ ዋና ቢሮ (Aware International HQ Sanctuary — Addis Ababa)",
-        "Washington DC Sanctuary": "ዋሽንግተን ዲሲ አጥቢያ (Washington, D.C. Sanctuary & DMV Ministry)",
+        "Alexandria, VA Sanctuary": "አሌክሳንድሪያ ቫርጂኒያ አጥቢያ (Alexandria, VA Sanctuary & DMV Ministry)",
         "Compassion & Humanitarian Relief": "የበጎ አድራጎት አገልግሎት (Compassion & Humanitarian Relief)",
       },
     },
@@ -1993,7 +1985,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     footer: {
       missionStatement:
-        "በኢትዮጵያ የሚገኙ 32 አጥቢያዎችንና የዋሽንግተን ዲሲ ቤተመቅደሳችንን በሰሜን አሜሪካ በማይለወጠው የኢየሱስ ክርስቶስ ወንጌል የምታገለግል — ያልተደለዘ የመጽሐፍ ቅዱስ እውነት፣ በመንፈስ ቅዱስ የታጠቀ አምልኮ እና የትውልድ ደቀ መዝሙርነት።",
+        "በኢትዮጵያ የሚገኙ 32 አጥቢያዎችንና የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደሳችንን በሰሜን አሜሪካ በማይለወጠው የኢየሱስ ክርስቶስ ወንጌል የምታገለግል — ያልተደለዘ የመጽሐፍ ቅዱስ እውነት፣ በመንፈስ ቅዱስ የታጠቀ አምልኮ እና የትውልድ ደቀ መዝሙርነት።",
       rightsReserved: "የወንጌል ብርሃን አለማቀፍ አገልግሎት። መብቱ በህግ የተጠበቀ ነው።",
       updatedLabel: "የተዘመነው ህዳር 2026",
       tithelyCta: "በTithe.ly ይስጡ",
@@ -2068,7 +2060,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       pauseVideo: "ቪዲዮውን አቁም",
       primaryNav: "ዋና አሰሳ",
       mobileNav: "የተንቀሳቃሽ ስልክ አሰሳ ምናሌ",
-      callDcSanctuary: "የዋሽንግተን ዲሲ ቤተመቅደስን ይደውሉ",
+      callDcSanctuary: "የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስን ይደውሉ",
       directionsToDc: "የGoogle Maps አቅጣጫ",
     },
   },

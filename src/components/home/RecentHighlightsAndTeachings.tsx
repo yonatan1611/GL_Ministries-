@@ -12,7 +12,7 @@ import { BookCoverImage } from "@/components/books/BookCoverImage";
 import { Modal } from "@/components/ui/Modal";
 
 const CATEGORY_BADGE_CLASS: Record<NewsHighlight["category"], string> = {
-  "Washington, D.C. Sanctuary": "bg-blue-50 text-blue-700",
+  "Alexandria, VA Sanctuary": "bg-blue-50 text-blue-700",
   "Revival & Crusade Report": "bg-amber-50 text-amber-700",
   "Ethiopian Synod Update": "bg-emerald-50 text-emerald-700",
   "Special Announcement": "bg-purple-50 text-purple-700",

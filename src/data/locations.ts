@@ -577,18 +577,17 @@ export const LOCATIONS: BranchLocation[] = [
   },
   {
     id: "l31",
-    slug: "washington-dc-church-us-office",
+    slug: "alexandria-va-sanctuary-us-office",
     synod: "USA",
-    nameAm: "ዋሽንግተን ዲሲ አጥቢያ ቤተክርስቲያን እና የአሜሪካ ቢሮ",
-    nameEn: "Washington, D.C. Church & US Office",
-    city: "Washington, D.C. / Alexandria, VA",
+    nameAm: "አሌክሳንድሪያ ቫርጂኒያ አጥቢያ ቤተክርስቲያን እና የአሜሪካ ቢሮ",
+    nameEn: "Alexandria, VA Sanctuary & US Office",
+    city: "Alexandria, VA",
     type: "North America Branch",
     detailsEn:
-      "North American headquarters and congregation led by Senior Pastor Aberham Bedasso. Sunday Worship 10:00 AM EST & Wednesday Prayer 7:00 PM EST.",
+      "North American headquarters and congregation led by Senior Pastor Aberham Bedasso, serving the Washington, D.C., Maryland, and Virginia (DMV) area. Sunday Worship 10:00 AM EST & Wednesday Prayer 7:00 PM EST.",
     detailsAm:
-      "በፓስተር አብርሃም በዳሶ የሚመራ የሰሜን አሜሪካ ዋና ቢሮና አጥቢያ ቤተክርስቲያን (2401 Virginia Ave NW, Washington, DC) እና የአስተዳደር ቢሮ (Alexandria, VA)።",
-    address:
-      "Worship Sanctuary: 2401 Virginia Ave NW, Washington, DC 20037 | US Admin Office: 85 South Bragg St, Suite 200, Alexandria, VA 22312",
+      "በፓስተር አብርሃም በዳሶ የሚመራ የሰሜን አሜሪካ ዋና ቢሮና አጥቢያ ቤተክርስቲያን፣ የዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢን የምታገለግል (85 S. Bragg St, Alexandria, VA)።",
+    address: "85 South Bragg St, Alexandria, VA 22314",
     phone: DC_PHONE,
     email: DC_EMAIL,
     serviceTimesEn: "Sunday Worship 10:00 AM EST; Wednesday Prayer 7:00 PM EST.",
@@ -690,10 +689,10 @@ export const SYNOD_SUMMARY: SynodSummaryItem[] = [
     branchCount: 1,
     congregationCount: 1,
     noteEn:
-      "1 Branch & Administrative Office: Washington, D.C. Church & Alexandria, VA Office.",
+      "1 Branch & Administrative Office: Alexandria, VA Sanctuary & US Office.",
     noteAm:
-      "1 አጥቢያና የአስተዳደር ቢሮ፦ የዋሽንግተን ዲሲ ቤተክርስቲያንና የአሌክሳንድሪያ ቫርጂኒያ ቢሮ።",
-    branchNamesEn: ["Washington, D.C. Church & US Office"],
+      "1 አጥቢያና የአስተዳደር ቢሮ፦ የአሌክሳንድሪያ ቫርጂኒያ አጥቢያና ቢሮ።",
+    branchNamesEn: ["Alexandria, VA Sanctuary & US Office"],
   },
 ];
 
