@@ -84,7 +84,7 @@ const envSchema = z.object({
 
   // Official ministry contact phone numbers (Ethiopia HQ + US/DC office).
   GLM_ADDIS_PHONE: z.string().min(1).default("+251-113-718847"),
-  GLM_DC_PHONE: z.string().min(1).default("+1-202-466-4642"),
+  GLM_DC_PHONE: z.string().min(1).default("+1-703-587-5099"),
 
   // Official social/media presence — public URLs, not secrets.
   // NOTE: `web.facebook.com/EGLIC` is the URL named in the client brief,

@@ -18,7 +18,7 @@ interface NavLink {
   label: string;
 }
 
-const SANCTUARY_ADDRESS = "85 South Bragg St, Alexandria, VA 22314";
+const SANCTUARY_ADDRESS = "85 South Bragg St, Suite 600, Alexandria, VA 22312";
 const DC_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SANCTUARY_ADDRESS)}`;
 
 /**

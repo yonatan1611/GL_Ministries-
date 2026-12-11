@@ -925,7 +925,7 @@ export const LEADERS: LeaderProfile[] = [
     nameAm: "ፓስተር አብርሃም በዳሶ",
     roleEn: "Senior Pastor, Alexandria, VA Branch",
     roleAm: "ከፍተኛ ፓስተር፣ የአሌክሳንድሪያ ቫርጂኒያ አጥቢያ",
-    locationBadge: "85 South Bragg St, Alexandria, VA 22314",
+    locationBadge: "85 South Bragg St, Suite 600, Alexandria, VA 22312",
     email: CONTACT_EMAILS.dc,
     phone: CONTACT_PHONES.dc,
     bioParagraphsEn: [
