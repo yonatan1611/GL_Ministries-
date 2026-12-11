@@ -130,7 +130,6 @@ export interface UiDictionary {
     pillarWorship: string;
     pillarTeaching: string;
     pillarPrayer: string;
-    pillarChurchPlanting: string;
     welcomeMessage: string;
     welcomeSignature: string;
     joinSundayTitle: string;
@@ -788,7 +787,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       eyebrow: "Welcome to Gospel Light Alexandria, VA",
       heading: "Plan Your Visit",
       historyParagraph:
-        "In 1989, while pastoring in Washington, D.C., Apostle Daniel Makonnen received the divine vision for Gospel Light Ministries International. Today, our congregation at 85 South Bragg St, Alexandria, VA stands as our North American sanctuary—serving families across D.C., Maryland, and Northern Virginia while partnering directly with our Aware International Headquarters and 32 branch churches across Ethiopia.",
+        "In 1989, while pastoring in Washington, D.C., Apostle Daniel Makonnen received the divine vision for Gospel Light Ministries International. Today our Alexandria, VA congregation at 85 S. Bragg St, Alexandria, VA 22312 serves the Washington DC, Maryland, and Virginia (DMV) communities.\n\nIn addition, there are 32 local congregations in Ethiopia fully engaged in reaching out to their communities through the Gospel.",
       galleryPastorAlt: "Pastor Aberham Bedasso ministering in Alexandria, VA",
       galleryApostleAlt: "Apostle Daniel Makonnen teaching the Word",
       galleryWorshipAlt: "Live sanctuary worship & choir",
@@ -803,9 +802,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       ctaDirections: "Get Directions",
       ctaPlanVisit: "Plan Your Visit",
       pillarWorship: "Passionate Worship",
-      pillarTeaching: "Apostolic Teaching",
-      pillarPrayer: "24/7 Intercessory Prayer",
-      pillarChurchPlanting: "Global Church Planting",
+      pillarTeaching: "Biblical Teaching",
+      pillarPrayer: "Heartfelt Prayer",
       welcomeMessage:
         "Welcome home. Whether you're joining us in person at our Alexandria, VA sanctuary or online from anywhere in the world, you are family here. Come as you are — Christ will meet you.",
       welcomeSignature: "Apostle Daniel Makonnen",
@@ -1523,7 +1521,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       eyebrow: "እንኳን ወደ ወንጌል ብርሃን አሌክሳንድሪያ ቫርጂኒያ በደህና መጡ",
       heading: "ጉብኝትዎን ያቅዱ",
       historyParagraph:
-        "በ1989 ዓ.ም. ሐዋሪያው ዳንኤል መኮንን በዋሽንግተን ዲሲ እያገለገሉ ሳሉ ለወንጌል ብርሃን ዓለም አቀፍ አገልግሎት መንፈሳዊ ራዕይን ተቀበሉ። ዛሬ በ85 South Bragg St, Alexandria, VA የምትገኘው ጉባኤያችን የሰሜን አሜሪካ ዋና ቤተመቅደሳችን ሆና፣ በዲሲ፣ በሜሪላንድና በሰሜን ቫርጂኒያ ያሉ ቤተሰቦችን እያገለገለች ከአዋሬ ዓለም አቀፍ ዋና ቢሮና ከ32ቱ የኢትዮጵያ አጥቢያዎች ጋር በቀጥታ ትሰራለች።",
+        "በ1989 ዓ.ም. ሐዋሪያው ዳንኤል መኮንን በዋሽንግተን ዲሲ እያገለገሉ ሳሉ ለወንጌል ብርሃን ዓለም አቀፍ አገልግሎት መንፈሳዊ ራዕይን ተቀበሉ። ዛሬ በ85 S. Bragg St, Alexandria, VA 22312 የሚገኘው የአሌክሳንድሪያ ቫርጂኒያ ጉባኤያችን የዋሽንግተን ዲሲ፣ የሜሪላንድና የቫርጂኒያ (DMV) ማህበረሰቦችን ያገለግላል።\n\nበተጨማሪም በኢትዮጵያ 32 የአካባቢ አጥቢያዎች ማህበረሰቦቻቸውን በወንጌል ለማድረስ ሙሉ በሙሉ ተሰማርተዋል።",
       galleryPastorAlt: "ፓስተር አብርሃም በዳሶ በአሌክሳንድሪያ ቫርጂኒያ እያገለገሉ",
       galleryApostleAlt: "ሐዋሪያው ዳንኤል መኮንን ቃሉን እያስተማሩ",
       galleryWorshipAlt: "ቀጥታ የቤተመቅደስ አምልኮና ዝማሬ",
@@ -1538,9 +1536,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       ctaDirections: "አቅጣጫ ያግኙ",
       ctaPlanVisit: "ጉብኝትዎን ያቅዱ",
       pillarWorship: "ድንቅ አምልኮ",
-      pillarTeaching: "ሐዋሪያዊ ትምህርት",
-      pillarPrayer: "24/7 የምልጃ ጸሎት",
-      pillarChurchPlanting: "ዓለም አቀፍ ቤተክርስቲያን ተከላ",
+      pillarTeaching: "መጽሐፍ ቅዱሳዊ ትምህርት",
+      pillarPrayer: "ከልብ የሚቀርብ ጸሎት",
       welcomeMessage:
         "እንኳን በደህና መጡ። በአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደሳችን በአካል ይሁን በመስመር ላይ ከዓለም ዙሪያ የሚቀላቀሉን፣ እዚህ ቤተሰብ ነዎት። እንዳሉ ይምጡ — ክርስቶስ ያገኝዎታል።",
       welcomeSignature: "ሐዋርያ ዳንኤል መኮንን",

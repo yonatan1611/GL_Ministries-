@@ -86,12 +86,11 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
                 dict.dcSpotlight.pillarWorship,
                 dict.dcSpotlight.pillarTeaching,
                 dict.dcSpotlight.pillarPrayer,
-                dict.dcSpotlight.pillarChurchPlanting,
               ]}
               rotationInterval={3200}
             />
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-600 sm:text-base">
             {dict.dcSpotlight.historyParagraph}
           </p>
 
