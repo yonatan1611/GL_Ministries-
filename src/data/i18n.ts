@@ -123,8 +123,6 @@ export interface UiDictionary {
     infoSanctuaryBody: string;
     infoOfficeTitle: string;
     infoOfficeBody: string;
-    infoCellGroupsTitle: string;
-    infoCellGroupsBody: string;
     infoMissionBridgeTitle: string;
     infoMissionBridgeBody: string;
     ctaDirections: string;
@@ -799,9 +797,6 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       infoSanctuaryBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312.",
       infoOfficeTitle: "Alexandria Ministry Office",
       infoOfficeBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312",
-      infoCellGroupsTitle: "DMV Home Cell Groups",
-      infoCellGroupsBody:
-        "Weekly fellowship groups across Washington D.C., Silver Spring/Takoma Park (MD), and Alexandria/Arlington (VA).",
       infoMissionBridgeTitle: "Global Mission Bridge",
       infoMissionBridgeBody:
         "Direct prayer and stewardship support for our 32 Ethiopian congregations in Addis Ababa, Adama, Meki, Harar, Dire Dawa, Hirna, Chiro, and 16 rural mission stations.",
@@ -1537,9 +1532,6 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       infoSanctuaryBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312።",
       infoOfficeTitle: "የአሌክሳንድሪያ አገልግሎት ቢሮ",
       infoOfficeBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312",
-      infoCellGroupsTitle: "የDMV የቤት ህብረት ቡድኖች",
-      infoCellGroupsBody:
-        "በዋሽንግተን ዲሲ፣ በሲልቨር ስፕሪንግ/ታኮማ ፓርክ (ሜሪላንድ) እና በአሌክሳንድሪያ/አርሊንግተን (ቫርጂኒያ) ሳምንታዊ ህብረት ቡድኖች።",
       infoMissionBridgeTitle: "ዓለም አቀፍ ተልዕኮ ድልድይ",
       infoMissionBridgeBody:
         "በአዲስ አበባ፣ በአዳማ፣ በመቂ፣ በሐረር፣ በድሬዳዋ፣ በሒርናና በጭሮ እና በ16 የገጠር ተልዕኮ ጣቢያዎች ለሚገኙ 32 የኢትዮጵያ ጉባኤዎች ቀጥታ የጸሎትና የድጎማ ድጋፍ።",

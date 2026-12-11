@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { isSupportedLocale } from "@/lib/utils";
 import { listDevotionals, listNewsUpdates, listSermons } from "@/lib/db";
 import { HeroSection } from "@/components/home/HeroSection";
+import { SalvationBanner } from "@/components/home/SalvationBanner";
 import { WashingtonDcSpotlightSection } from "@/components/home/WashingtonDcSpotlightSection";
 import { WatchSection } from "@/components/home/WatchSection";
 import { HistoricVisitationSection } from "@/components/home/HistoricVisitationSection";
@@ -23,12 +24,12 @@ import { AnimatedContent } from "@/components/react-bits/AnimatedContent";
 export const dynamic = "force-dynamic";
 
 /**
- * Homepage, sequenced as one calm top-to-bottom story: Hero, Welcome +
- * Service Times, Watch, the Ethiopia Story, Get Involved + Give,
+ * Homepage, sequenced as one calm top-to-bottom story: Hero, Salvation,
+ * Plan Your Visit, Watch, the Ethiopia Story, Get Involved + Give,
  * Events, News, a Devotional teaser, a Prayer CTA, Newsletter, and a
- * closing Scripture. Everything else (Salvation, the full devotional
- * rotation, the book store) now lives on its own page, reachable from
- * the header, footer, or a teaser here.
+ * closing Scripture. The full devotional rotation and the book store
+ * still live on their own pages, reachable from the header, footer, or
+ * a teaser here.
  */
 export default async function LocaleHomePage({
   params,
@@ -50,6 +51,9 @@ export default async function LocaleHomePage({
   return (
     <main className="min-h-screen bg-ivory-50 pb-[calc(56px+env(safe-area-inset-bottom))] lg:pb-0">
       <HeroSection locale={locale} />
+      <AnimatedContent>
+        <SalvationBanner locale={locale} />
+      </AnimatedContent>
       <AnimatedContent>
         <WashingtonDcSpotlightSection locale={locale} />
       </AnimatedContent>

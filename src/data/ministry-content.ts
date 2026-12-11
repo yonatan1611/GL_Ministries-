@@ -1289,28 +1289,6 @@ export const NEWS_HIGHLIGHTS: NewsHighlight[] = [
     createdAt: "2026-11-02T00:00:00.000Z",
   },
   {
-    id: "update-dc-broadcast-expansion",
-    slug: "dc-broadcast-home-fellowship-expansion",
-    titleEn:
-      "Gospel Light Church, DC (@gospellightchurchdc6393) Expands Weekly Live Broadcasts & DMV Home Fellowship Groups",
-    titleAm: "የወንጌል ብርሃን ቤተክርስቲያን ዲሲ (@gospellightchurchdc6393) ሳምንታዊ ቀጥታ ስርጭትና የDMV ቤት ኅብረት ቡድኖችን አስፍቷል",
-    category: "Alexandria, VA Sanctuary",
-    summaryEn:
-      "Gospel Light Church, DC is now live-streaming both Sunday and Wednesday services on YouTube in full, and has launched three new home fellowship groups across the DMV (D.C., Maryland, Virginia) area for members unable to attend in person.",
-    summaryAm:
-      "የወንጌል ብርሃን ቤተክርስቲያን ዲሲ አሁን ሁለቱንም የሰንበትና የረቡዕ አገልግሎቶች ሙሉ በሙሉ በዩቲዩብ ቀጥታ እያስተላለፈ ሲሆን፣ በአካል መገኘት ለማይችሉ አባላት በDMV (ዲሲ፣ ሜሪላንድ፣ ቨርጂኒያ) አካባቢ ሦስት አዳዲስ የቤት ኅብረት ቡድኖችን አስጀምሯል።",
-    contentEn:
-      "Gospel Light Church, DC has expanded its YouTube presence (@gospellightchurchdc6393) to carry both Sunday morning and Wednesday evening services live, in full, rather than highlight clips alone — giving the growing Ethiopian diaspora community across the Washington, D.C., Maryland, and Virginia (DMV) region a direct line into every service even when they cannot make the drive to the Alexandria, VA sanctuary.\n\nAlongside the broadcast expansion, the church has launched three new home fellowship groups meeting weekly in Alexandria, Silver Spring, and Woodbridge, each led by a trained lay leader and following the same \"Christian Spiritual Growth\" discipleship track taught at the main sanctuary. Pastor Abreham Getachew noted that the groups exist specifically for members \"who need the Word brought closer to their own table\" — new immigrants adjusting to life in the DMV, young families balancing long work hours, and elderly members for whom the sanctuary commute has become difficult.\n\nMembers interested in joining a home fellowship group, or in volunteering with the broadcast ministry team, are encouraged to reach out through the church's regular Sunday announcements or the Alexandria office.",
-    contentAm:
-      "የወንጌል ብርሃን ቤተክርስቲያን ዲሲ የዩቲዩብ ተገኝነቱን (@gospellightchurchdc6393) አስፍቶ ሁለቱንም የሰንበት ጠዋትና የረቡዕ ምሽት አገልግሎቶች ሙሉ በሙሉ በቀጥታ እያስተላለፈ ነው፤ ይህም በአካል ወደ አሌክሳንድሪያ ቨርጂኒያ ቤተመቅደስ መምጣት ለማይችሉ በዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢ ለሚያድገው የኢትዮጵያ ዲያስፖራ ማህበረሰብ ወደ እያንዳንዱ አገልግሎት ቀጥተኛ መስመር ይከፍታል።\n\nከስርጭት መስፋፋቱ ጎን ለጎን፣ ቤተክርስቲያኑ በአሌክሳንድሪያ፣ በሲልቨር ስፕሪንግና በውድብሪጅ በየሳምንቱ የሚሰበሰቡ ሦስት አዳዲስ የቤት ኅብረት ቡድኖችን አስጀምሯል፤ እያንዳንዱም በሰለጠነ ተራ መሪ የሚመራና በዋናው ቤተመቅደስ እንደሚሰጠው ዓይነት \"የክርስትና እድገት\" የደቀ መዝሙርነት ትምህርት የሚከተል ነው። ፓስተር አብርሃም ጌታቸው እነዚህ ቡድኖች በተለይ \"ቃሉ ወደ ገዛ ጠረጴዛቸው ይበልጥ እንዲቀርብላቸው ለሚያስፈልጋቸው\" አባላት እንደተዘጋጁ ገልጸዋል — በDMV ህይወት ለሚስተካክሉ አዲስ ስደተኞች፣ ረዥም የስራ ጊዜ ለሚያስተናግዱ ወጣት ቤተሰቦችና ወደ ቤተመቅደስ መንገድ ለከበዳቸው ዕድሜ ለገፉ አባላት።\n\nበቤት ኅብረት ቡድን ለመቀላቀል ወይም በስርጭት አገልግሎት ቡድን በፈቃደኝነት ለማገልገል የሚፈልጉ አባላት በመደበኛው የሰንበት ማስታወቂያ ወይም በአሌክሳንድሪያ ቢሮ በኩል እንዲጠይቁ ይበረታታሉ።",
-    imageUrl: "/images/hero/pastor-aberham-dc.jpg",
-    videoUrl: "2jnqsYe7vG8",
-    locationLabel: "Alexandria, VA Sanctuary",
-    publishedDateLabel: "November 2026",
-    isPinnedLeadStory: false,
-    createdAt: "2026-11-04T00:00:00.000Z",
-  },
-  {
     id: "update-eastern-ethiopia-outreach-growth",
     slug: "eastern-ethiopia-outreach-growth",
     titleEn: "22 Rural Outreach Stations in Eastern Ethiopia Report New Believers, Baptisms & Church Planting Growth",
