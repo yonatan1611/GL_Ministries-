@@ -120,6 +120,8 @@ export interface UiDictionary {
     infoSanctuaryBody: string;
     infoOfficeTitle: string;
     infoOfficeBody: string;
+    infoCellGroupsTitle: string;
+    infoCellGroupsBody: string;
     infoMissionBridgeTitle: string;
     infoMissionBridgeBody: string;
     ctaDirections: string;
@@ -716,7 +718,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     hero: {
       badge: "Gospel Light International Church • Alexandria, VA",
       badgeMobile: "Alexandria, VA · Sundays",
-      headline: "A Sanctuary of Worship, Prayer and Gospel Proclamation",
+      headline: "A Sanctuary for Worship, Prayer and Gospel Proclamation",
       subtitle:
         "Meeting every Sunday for worship in 32 local congregations, across two continents.",
       ctaPrimary: "Donate Now",
@@ -765,6 +767,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       infoSanctuaryBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312.",
       infoOfficeTitle: "Alexandria Ministry Office",
       infoOfficeBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312",
+      infoCellGroupsTitle: "DMV Home Cell Groups",
+      infoCellGroupsBody:
+        "Weekly fellowship groups across Washington D.C., Silver Spring/Takoma Park (MD), and Alexandria/Arlington (VA).",
       infoMissionBridgeTitle: "Global Mission Bridge",
       infoMissionBridgeBody:
         "Direct prayer and stewardship support for our 32 Ethiopian congregations in Addis Ababa, Adama, Meki, Harar, Dire Dawa, Hirna, Chiro, and 16 rural mission stations.",
@@ -777,7 +782,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     salvation: {
       label: "Salvation",
-      headline: "Are you ready for Jesus to change your life?",
+      headline: "What must I do to be saved?",
       ctaButton: "Accept Jesus Today!",
       modalTitle: "Your Faith Walk & Prayer of Salvation",
       prayerIntro:
@@ -1470,6 +1475,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       infoSanctuaryBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312።",
       infoOfficeTitle: "የአሌክሳንድሪያ አገልግሎት ቢሮ",
       infoOfficeBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312",
+      infoCellGroupsTitle: "የDMV የቤት ህብረት ቡድኖች",
+      infoCellGroupsBody:
+        "በዋሽንግተን ዲሲ፣ በሲልቨር ስፕሪንግ/ታኮማ ፓርክ (ሜሪላንድ) እና በአሌክሳንድሪያ/አርሊንግተን (ቫርጂኒያ) ሳምንታዊ ህብረት ቡድኖች።",
       infoMissionBridgeTitle: "ዓለም አቀፍ ተልዕኮ ድልድይ",
       infoMissionBridgeBody:
         "በአዲስ አበባ፣ በአዳማ፣ በመቂ፣ በሐረር፣ በድሬዳዋ፣ በሒርናና በጭሮ እና በ16 የገጠር ተልዕኮ ጣቢያዎች ለሚገኙ 32 የኢትዮጵያ ጉባኤዎች ቀጥታ የጸሎትና የድጎማ ድጋፍ።",
@@ -1482,7 +1490,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     salvation: {
       label: "ድነት",
-      headline: "ኢየሱስ ሕይወትዎን እንዲለውጥ ዝግጁ ነዎት?",
+      headline: "ምን ላድርግ እድን ዘንድ?",
       ctaButton: "ዛሬ ኢየሱስን ይቀበሉ!",
       modalTitle: "የእምነት ጉዞዎና የድነት ጸሎት",
       prayerIntro: "ከኃጢአት ርቀው በኢየሱስ ክርስቶስ ላይ ለመታመን ዝግጁ ከሆኑ፣ ይህን ጸሎት ከልብዎ ከእኛ ጋር ይጸልዩ፦",

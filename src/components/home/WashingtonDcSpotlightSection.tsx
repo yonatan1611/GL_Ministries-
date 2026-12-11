@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Church, MapPin, PlayCircle } from "lucide-react";
+import { Church, MapPin, PlayCircle, Users } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import { MINISTRY_IMAGES, MINISTRY_VIDEO_IDS } from "@/data/social-media";
 import { getYoutubeAutoplayEmbedUrl } from "@/lib/youtube";
@@ -100,6 +100,11 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
               <MapPin className="h-5 w-5 text-amber-600" aria-hidden="true" />
               <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoSanctuaryTitle}</p>
               <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoSanctuaryBody}</p>
+            </SpotlightCard>
+            <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
+              <Users className="h-5 w-5 text-amber-600" aria-hidden="true" />
+              <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoCellGroupsTitle}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoCellGroupsBody}</p>
             </SpotlightCard>
             <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
               <Church className="h-5 w-5 text-amber-600" aria-hidden="true" />
