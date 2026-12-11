@@ -200,12 +200,19 @@ export function HeroSection({ locale }: { locale: Locale }) {
   const [headlineBefore, headlineAfter] = dict.hero.headline.split(dict.hero.headlineEmphasis);
 
   return (
-    <section className="relative flex min-h-dvh flex-col bg-navy-950 text-white">
+    <section className="relative flex h-dvh flex-col bg-navy-950 text-white">
       {/* Media + content wrapper fills whatever space is left after
-          `HeroBottomInfoStrip` below it (via `flex-1` on a `min-h-dvh`
+          `HeroBottomInfoStrip` below it (via `flex-1` on an `h-dvh`
           flex column) — together they always cover the full viewport
           exactly, with no gap of body background peeking past the
-          bottom edge on first load, regardless of window height. */}
+          bottom edge on first load, regardless of window height.
+          Deliberately `h-dvh` (a definite height) rather than
+          `min-h-dvh`: a flex container sized only by `min-height`
+          never counts as having a definite size, so flex-1's resolved
+          height here wouldn't count as definite either — and then the
+          content block's `h-full` below silently resolves to its own
+          content height instead of filling this wrapper, collapsing
+          the bottom-aligned hero copy up to the top of the section. */}
       <div className="relative flex-1 overflow-hidden">
       <div className="absolute inset-0">
         {/* Layer 1: instant local Ken Burns photo crossfade — fades
