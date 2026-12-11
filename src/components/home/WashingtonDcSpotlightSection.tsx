@@ -72,6 +72,11 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
             </div>
           </div>
 
+          <div className="mt-6 border-t border-ink-100 pt-6">
+            <p className="text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoCellGroupsTitle}</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink-500">{dict.dcSpotlight.infoCellGroupsBody}</p>
+          </div>
+
           <Button
             variant="primary"
             size="md"
