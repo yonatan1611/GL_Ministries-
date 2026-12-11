@@ -342,7 +342,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
               <p className="mt-2 text-sm font-semibold text-navy-900">
                 Gospel Light Ministries International
               </p>
-              <p className="text-sm text-gold-700">85 South Bragg St, Suite 200, Alexandria, VA 22312</p>
+              <p className="text-sm text-gold-700">85 South Bragg St, Alexandria, VA 22314</p>
             </div>
           )}
         </div>
@@ -514,7 +514,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
             </p>
             <p className="mt-2 flex items-start gap-2 text-sm text-ink-600">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-              85 South Bragg Street, Suite 200, Alexandria, VA 22312
+              85 South Bragg Street, Alexandria, VA 22314
             </p>
             <a href={`tel:${DC_PHONE}`} className="mt-1 flex items-center gap-2 text-sm text-ink-600 hover:text-gold-700">
               <Phone className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />

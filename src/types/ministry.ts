@@ -183,7 +183,7 @@ export interface LeaderProfile {
 }
 
 export type NewsHighlightCategory =
-  | "Washington, D.C. Sanctuary"
+  | "Alexandria, VA Sanctuary"
   | "Revival & Crusade Report"
   | "Ethiopian Synod Update"
   | "Special Announcement"

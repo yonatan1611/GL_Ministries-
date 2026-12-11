@@ -14,7 +14,7 @@ import { Badge } from "@/components/ui/Badge";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const CATEGORY_TONE: Record<NewsHighlight["category"], "gold" | "navy"> = {
-  "Washington, D.C. Sanctuary": "navy",
+  "Alexandria, VA Sanctuary": "navy",
   "Revival & Crusade Report": "gold",
   "Ethiopian Synod Update": "navy",
   "Special Announcement": "gold",

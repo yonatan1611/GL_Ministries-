@@ -3,7 +3,7 @@ import { Globe2, MapPin, Clock } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import type { Locale } from "@/lib/utils";
 
-const DC_SANCTUARY_ADDRESS = "2401 Virginia Ave NW, Washington, DC 20037";
+const SANCTUARY_ADDRESS = "85 South Bragg St, Alexandria, VA 22314";
 
 /**
  * A single, calm, translucent bar along the Hero's bottom edge —
@@ -24,7 +24,7 @@ export function HeroBottomInfoStrip({ locale }: { locale: Locale }) {
           <MapPin className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
           <p>
             <span className="font-semibold text-white">{dict.heroStrip.sanctuaryLabel}:</span>{" "}
-            {DC_SANCTUARY_ADDRESS}{" "}
+            {SANCTUARY_ADDRESS}{" "}
             <Link href={`/${locale}#visit-dc`} className="font-semibold text-gold-400 hover:text-gold-300">
               {dict.heroStrip.planVisitCta} ↓
             </Link>

@@ -106,7 +106,7 @@ export function AboutTabsClient({ locale }: { locale: Locale }) {
             extraInfo={[
               {
                 icon: MapPin,
-                text: "US Administrative Office — 85 South Bragg Street, Suite 200, Alexandria, VA 22312",
+                text: "US Administrative Office — 85 South Bragg Street, Alexandria, VA 22314",
               },
             ]}
             scheduleSection={

@@ -377,7 +377,7 @@ export function AdminUpdatesModule({
               ))}
             </select>
           </div>
-          {field("locationLabel", 'Location Badge — e.g. "Washington, D.C. Sanctuary"')}
+          {field("locationLabel", 'Location Badge — e.g. "Alexandria, VA Sanctuary"')}
           {field("publishedDateLabel", 'Date Badge — e.g. "November 2026"')}
           <div>
             <label htmlFor="admin-update-video" className="mb-1 block text-xs font-medium text-ink-600">

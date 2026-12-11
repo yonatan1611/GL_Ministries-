@@ -12,15 +12,13 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { MinistryContactModal } from "@/components/home/MinistryContactModal";
 import type { ContactInquiryType } from "@/lib/validations";
 
-const DC_SANCTUARY_ADDRESS = "2401 Virginia Ave NW, Washington, DC 20037";
-const DC_ADMIN_OFFICE_ADDRESS = "85 South Bragg St, Suite 200, Alexandria, VA 22312";
-const DC_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DC_SANCTUARY_ADDRESS)}`;
+const SANCTUARY_ADDRESS = "85 South Bragg St, Alexandria, VA 22314";
+const DC_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SANCTUARY_ADDRESS)}`;
 
 /**
  * "Welcome + Service Times" (`id="visit-dc"`) — Apostle Daniel's
  * welcome portrait and short word on the left, a single "Join Us This
- * Sunday" card (service times, sanctuary address, Alexandria office,
- * DMV cell groups) on the right.
+ * Sunday" card (service times, sanctuary address) on the right.
  */
 export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -66,22 +64,11 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" strokeWidth={1.5} aria-hidden="true" />
               <div>
-                <p className="text-ink-700">{DC_SANCTUARY_ADDRESS}</p>
+                <p className="text-ink-700">{SANCTUARY_ADDRESS}</p>
                 <a href={DC_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy-700 hover:underline">
                   {dict.dcSpotlight.ctaDirections}
                 </a>
               </div>
-            </div>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-3 border-t border-ink-100 pt-6 sm:grid-cols-2">
-            <div>
-              <p className="text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoOfficeTitle}</p>
-              <p className="mt-1 text-sm leading-relaxed text-ink-500">{DC_ADMIN_OFFICE_ADDRESS}</p>
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoCellGroupsTitle}</p>
-              <p className="mt-1 text-sm leading-relaxed text-ink-500">{dict.dcSpotlight.infoCellGroupsBody}</p>
             </div>
           </div>
 

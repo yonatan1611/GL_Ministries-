@@ -15,7 +15,7 @@ interface ExtraInfoRow {
 /**
  * Full, dignified leader biography — used for both Apostle Daniel
  * Makonnen (with sermon/book links) and Pastor Aberham Bedasso (with the
- * Washington, D.C. sanctuary + Alexandria admin office addresses).
+ * Alexandria, VA sanctuary address).
  * Replaces the legacy site's empty stub page for Pastor Bedasso
  * (`page_id=28597`) and the spelling errors on the Apostle's bio
  * ("Apostel Daniel Makonen", "edifiying", "familly").

@@ -18,8 +18,8 @@ interface NavLink {
   label: string;
 }
 
-const DC_SANCTUARY_ADDRESS = "2401 Virginia Ave NW, Washington, DC 20037";
-const DC_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DC_SANCTUARY_ADDRESS)}`;
+const SANCTUARY_ADDRESS = "85 South Bragg St, Alexandria, VA 22314";
+const DC_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SANCTUARY_ADDRESS)}`;
 
 /**
  * Transparent over the hero, ivory + blur once the page scrolls past
@@ -526,7 +526,7 @@ export function Navbar({ locale }: { locale: Locale }) {
               </span>
               <span>
                 {dict.a11y.directionsToDc}
-                <span className="block text-xs font-normal text-white/50">{DC_SANCTUARY_ADDRESS}</span>
+                <span className="block text-xs font-normal text-white/50">{SANCTUARY_ADDRESS}</span>
               </span>
             </a>
           </div>
