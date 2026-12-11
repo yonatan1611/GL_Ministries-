@@ -51,10 +51,10 @@ export function JsonLdSchema({ locale }: { locale: Locale }) {
         name: `${ENGLISH_NAME} — Alexandria, VA`,
         address: {
           "@type": "PostalAddress",
-          streetAddress: "85 South Bragg St",
+          streetAddress: "85 South Bragg St, Suite 600",
           addressLocality: "Alexandria",
           addressRegion: "VA",
-          postalCode: "22314",
+          postalCode: "22312",
           addressCountry: "US",
         },
         telephone: DC_PHONE,

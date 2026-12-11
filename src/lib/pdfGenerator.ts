@@ -264,7 +264,7 @@ export async function generateBookCertificatePdf(ctx: BookPdfContext): Promise<U
     font: helvetica,
     color: SLATE,
   });
-  page.drawText("85 South Bragg St, Alexandria, VA 22314", {
+  page.drawText("85 South Bragg St, Suite 600, Alexandria, VA 22312", {
     x: MARGIN,
     y: MARGIN - 22,
     size: 8,

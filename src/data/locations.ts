@@ -587,7 +587,7 @@ export const LOCATIONS: BranchLocation[] = [
       "North American headquarters and congregation led by Senior Pastor Aberham Bedasso, serving the Washington, D.C., Maryland, and Virginia (DMV) area. Sunday Worship 10:00 AM EST & Wednesday Prayer 7:00 PM EST.",
     detailsAm:
       "በፓስተር አብርሃም በዳሶ የሚመራ የሰሜን አሜሪካ ዋና ቢሮና አጥቢያ ቤተክርስቲያን፣ የዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢን የምታገለግል (85 S. Bragg St, Alexandria, VA)።",
-    address: "85 South Bragg St, Alexandria, VA 22314",
+    address: "85 South Bragg St, Suite 600, Alexandria, VA 22312",
     phone: DC_PHONE,
     email: DC_EMAIL,
     serviceTimesEn: "Sunday Worship 10:00 AM EST; Wednesday Prayer 7:00 PM EST.",

@@ -3,7 +3,7 @@ import { Globe2, MapPin, Clock } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import type { Locale } from "@/lib/utils";
 
-const SANCTUARY_ADDRESS = "85 South Bragg St, Alexandria, VA 22314";
+const SANCTUARY_ADDRESS = "85 South Bragg St, Suite 600, Alexandria, VA 22312";
 
 /**
  * A single, calm, translucent bar along the Hero's bottom edge —

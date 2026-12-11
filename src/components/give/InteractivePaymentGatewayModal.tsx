@@ -74,7 +74,7 @@ export function InteractivePaymentGatewayModal({
   const [cardNumber, setCardNumber] = useState("4242 4242 4242 4242");
   const [expiry, setExpiry] = useState("12/30");
   const [cvc, setCvc] = useState("123");
-  const [zip, setZip] = useState("22314");
+  const [zip, setZip] = useState("22312");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isProcessing, setIsProcessing] = useState(false);
 
