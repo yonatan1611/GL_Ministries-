@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Download, Loader2, Plus } from "lucide-react";
+import { Download, Loader2, Plus, Pencil, Trash2, X } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import { EVENT_CATEGORIES, newEventSchema } from "@/lib/validations";
 import { MINISTRY_IMAGES } from "@/data/social-media";
@@ -70,7 +70,9 @@ export function AdminEventsModule({
 }) {
   const dict = getDictionary(locale);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
+  const [editingEventId, setEditingEventId] = useState<string | null>(null);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
+  const [actionError, setActionError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
 
@@ -100,6 +102,34 @@ export function AdminEventsModule({
     );
   }
 
+  function startEditing(event: MinistryEvent) {
+    setEditingEventId(event.id);
+    setForm({ ...event, endDate: event.endDate ?? "", alsoPostHighlight: false });
+    setErrors({});
+    setActionError("");
+    document.getElementById("admin-event-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function cancelEditing() {
+    setEditingEventId(null);
+    setForm(EMPTY_FORM);
+    setErrors({});
+    setActionError("");
+  }
+
+  async function handleDeleteEvent(event: MinistryEvent) {
+    const title = locale === "am" ? event.titleAm : event.titleEn;
+    if (!window.confirm(`Delete “${title}”?`)) return;
+    setActionError("");
+    const response = await fetch(`/api/events?id=${encodeURIComponent(event.id)}`, { method: "DELETE" });
+    if (!response.ok) {
+      setActionError("Could not delete the event. Please try again.");
+      return;
+    }
+    if (editingEventId === event.id) cancelEditing();
+    onChanged();
+  }
+
   async function handleAddEvent(event: React.FormEvent) {
     event.preventDefault();
 
@@ -115,17 +145,20 @@ export function AdminEventsModule({
     }
 
     setErrors({});
+    setActionError("");
     setIsSubmitting(true);
     try {
       const response = await fetch("/api/events", {
-        method: "POST",
+        method: editingEventId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(editingEventId ? { ...form, id: editingEventId } : form),
       });
       if (response.ok) {
-        if (form.alsoPostHighlight) await postEventAsHighlight(form);
-        setForm(EMPTY_FORM);
+        if (!editingEventId && form.alsoPostHighlight) await postEventAsHighlight(form);
+        cancelEditing();
         onChanged();
+      } else {
+        setActionError("Could not save the event. Please check the details and try again.");
       }
     } finally {
       setIsSubmitting(false);
@@ -264,10 +297,37 @@ export function AdminEventsModule({
         )}
       </div>
 
-      <form onSubmit={handleAddEvent} className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
+      <section className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
+        <h2 className="font-display text-lg font-bold text-navy-900">Manage Events</h2>
+        {events.length === 0 ? (
+          <p className="mt-3 text-sm text-ink-500">No upcoming events.</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-ink-100">
+            {events.map((event) => (
+              <li key={event.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                <div>
+                  <p className="font-semibold text-navy-900">{locale === "am" ? event.titleAm : event.titleEn}</p>
+                  <p className="text-xs text-ink-500">{locale === "am" ? event.dateRangeAm : event.dateRangeEn} · {event.locationEn}</p>
+                </div>
+                <div className="flex gap-2">
+                  <button type="button" onClick={() => startEditing(event)} className="inline-flex items-center gap-1 rounded-lg border border-ink-300 px-3 py-2 text-xs font-semibold hover:bg-ivory-50">
+                    <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit
+                  </button>
+                  <button type="button" onClick={() => void handleDeleteEvent(event)} className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Delete
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {actionError && <p role="alert" className="mt-3 text-sm text-red-600">{actionError}</p>}
+      </section>
+
+      <form id="admin-event-form" onSubmit={handleAddEvent} className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
         <p className="flex items-center gap-1.5 text-sm font-semibold text-navy-900">
-          <Plus className="h-4 w-4 text-gold-600" aria-hidden="true" />
-          {dict.admin.addEventTitle}
+          {editingEventId ? <Pencil className="h-4 w-4 text-gold-600" aria-hidden="true" /> : <Plus className="h-4 w-4 text-gold-600" aria-hidden="true" />}
+          {editingEventId ? "Edit Event" : dict.admin.addEventTitle}
         </p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {field("titleEn", "Title (English)")}
@@ -323,7 +383,7 @@ export function AdminEventsModule({
           {field("descriptionEn", "Description (English)", true)}
           {field("descriptionAm", "Description (Amharic)", true)}
         </div>
-        <label className="mt-3 flex items-center gap-2 text-sm text-ink-700">
+        {!editingEventId && <label className="mt-3 flex items-center gap-2 text-sm text-ink-700">
           <input
             type="checkbox"
             checked={form.alsoPostHighlight}
@@ -331,15 +391,19 @@ export function AdminEventsModule({
             className="h-4 w-4 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
           />
           Also post this to &quot;Recent Updates &amp; Highlights&quot; on the Homepage
-        </label>
+        </label>}
+        {actionError && <p role="alert" className="mt-3 text-sm text-red-600">{actionError}</p>}
+        <div className="mt-4 flex flex-wrap gap-2">
         <button
           type="submit"
           disabled={isSubmitting}
           className="mt-4 flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
         >
           {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-          {dict.admin.addEventButton}
+          {editingEventId ? "Save Changes" : dict.admin.addEventButton}
         </button>
+        {editingEventId && <button type="button" onClick={cancelEditing} className="mt-4 inline-flex items-center gap-1 rounded-lg border border-ink-300 px-4 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ivory-50"><X className="h-4 w-4" aria-hidden="true" /> Cancel</button>}
+        </div>
       </form>
     </div>
   );

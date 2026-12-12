@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getDictionary } from "@/data/i18n";
-import { MINISTRY_IMAGES } from "@/data/social-media";
+import { MINISTRY_IMAGES, SOCIAL_LINKS } from "@/data/social-media";
 import { listImpactStats } from "@/lib/db";
 import type { Locale } from "@/lib/utils";
 import { MinistryImage } from "@/components/ui/MinistryImage";
@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CountUp } from "@/components/react-bits/CountUp";
 
-/** "43+", "32", "100,000+" -> { to: 43, suffix: "+" } / { to: 100000, suffix: "+", separator: "," }. */
+/** Parses impact-stat values such as "50+", "32", and "100,000+". */
 function parseStatValue(value: string): { to: number; suffix: string; separator: string } {
   const numericPart = value.replace(/[^0-9]/g, "");
   const suffix = value.replace(/[0-9,]/g, "");
@@ -24,7 +24,9 @@ function parseStatValue(value: string): { to: number; suffix: string; separator:
 export async function HistoricVisitationSection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const impactStats = await listImpactStats();
-  const featuredStats = impactStats.slice(0, 4);
+  const featuredStats = impactStats.slice(0, 4).map((stat) =>
+    stat.id === "impact-years-ministry" ? { ...stat, value: "50+" } : stat
+  );
 
   return (
     <section className="bg-ivory-100 px-5 py-16 sm:px-8 md:py-24">
@@ -63,7 +65,7 @@ export async function HistoricVisitationSection({ locale }: { locale: Locale }) 
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button as={Link} href={`/${locale}/give#partnership`} size="md">
+              <Button as="a" href={SOCIAL_LINKS.tithelyGivingUrl} size="md">
                 {dict.historicVisitation.partnerCta}
               </Button>
               <Button as={Link} href={`/${locale}/locations`} variant="secondary" size="md" className="on-light">

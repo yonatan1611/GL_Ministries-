@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HandHeart } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import { CORE_COMMITMENTS, VISION_MISSION } from "@/data/ministry-content";
-import { MINISTRY_IMAGES } from "@/data/social-media";
+import { MINISTRY_IMAGES, SOCIAL_LINKS } from "@/data/social-media";
 import type { Locale } from "@/lib/utils";
 import { MinistryImage } from "@/components/ui/MinistryImage";
 
@@ -34,13 +34,13 @@ export function OverviewSection({ locale }: { locale: Locale }) {
           <p className="max-w-xl text-sm leading-relaxed text-ink-300 sm:text-base">
             {dict.about.partnerBannerBody}
           </p>
-          <Link
-            href={`/${locale}/give`}
+          <a
+            href={SOCIAL_LINKS.tithelyGivingUrl}
             className="mt-2 flex items-center gap-2 rounded-lg bg-gold-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gold-700"
           >
             <HandHeart className="h-4 w-4" aria-hidden="true" />
             {dict.about.partnerCta}
-          </Link>
+          </a>
         </div>
       </div>
 

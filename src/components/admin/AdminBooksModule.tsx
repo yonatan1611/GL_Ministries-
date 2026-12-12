@@ -32,8 +32,8 @@ type FormState = {
 const EMPTY_FORM: FormState = {
   titleEn: "",
   titleAm: "",
-  authorEn: "Apostle Daniel Makonnen",
-  authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+  authorEn: "Pastor Daniel Makonnen",
+  authorAm: "ፓስተር ዳንኤል መኮንን",
   coverImageUrl: "",
   priceUsdPrint: "",
   priceUsdPdf: "",

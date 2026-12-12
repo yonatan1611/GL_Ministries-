@@ -226,13 +226,13 @@ export const HERO_MONTAGE_CLIPS: HeroMontageClip[] = [
  * bennyhinn.org's large-photo-plus-numbers homepage storytelling.
  * Every figure here is traceable to the verified 2026 synod/branch
  * directory audit in `src/data/locations.ts` (see `SYNOD_SUMMARY` and
- * `computeSynodBranchCounts`) or to Apostle Daniel Makonnen's
+ * `computeSynodBranchCounts`) or to Pastor Daniel Makonnen's
  * documented ministry history — none are placeholder/guessed numbers.
  */
 export const IMPACT_STATS: ImpactStat[] = [
   {
     id: "impact-years-ministry",
-    value: "43+",
+    value: "50+",
     labelEn: "Years of Apostolic & Revival Ministry",
     labelAm: "ዓመታት የሐዋርያዊና የተሃድሶ አገልግሎት",
     detailEn: "Ignited during the historic 1970s Ethiopian Evangelical Awakening",

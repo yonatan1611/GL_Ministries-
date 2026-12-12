@@ -4,6 +4,7 @@ import { BookOpen, Gift } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import type { Locale } from "@/lib/utils";
 import type { Book } from "@/types/ministry";
+import { getBookTopicLabel } from "@/data/book-topics";
 import { useCart, useToast } from "@/components/providers/AppProviders";
 import { BookCoverImage } from "@/components/books/BookCoverImage";
 import { TiltedCard } from "@/components/react-bits/TiltedCard";
@@ -33,18 +34,6 @@ export function BookCard({ locale, book, onReadExcerpt }: BookCardProps) {
       titleAm,
       format: "Print",
       priceUsd: book.priceUsdPrint,
-      coverImageUrl: book.coverImageUrl,
-    });
-    showToast(dict.booksPage.addedToCartTemplate.replace("{title}", primaryTitle), "success");
-  }
-
-  function handleAddPdf() {
-    addItem({
-      bookId: book.id,
-      titleEn,
-      titleAm,
-      format: "PDF",
-      priceUsd: book.priceUsdPdf,
       coverImageUrl: book.coverImageUrl,
     });
     showToast(dict.booksPage.addedToCartTemplate.replace("{title}", primaryTitle), "success");
@@ -93,25 +82,19 @@ export function BookCard({ locale, book, onReadExcerpt }: BookCardProps) {
               key={topic}
               className="rounded-full bg-navy-50 px-2.5 py-0.5 text-xs font-medium text-navy-700"
             >
-              {topic}
+              {getBookTopicLabel(topic, locale)}
             </span>
           ))}
         </div>
 
         <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-600">{synopsis}</p>
 
-        <div className="mt-4 grid grid-cols-1 gap-2 rounded-xl bg-ivory-50 p-3 text-sm sm:grid-cols-2">
+        <div className="mt-4 rounded-xl bg-ivory-50 p-3 text-sm">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
               {dict.booksPage.printLabel}
             </p>
             <p className="mt-0.5">{priceLine(book.priceUsdPrint)}</p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
-              {dict.booksPage.pdfLabel}
-            </p>
-            <p className="mt-0.5">{priceLine(book.priceUsdPdf)}</p>
           </div>
         </div>
 
@@ -123,23 +106,14 @@ export function BookCard({ locale, book, onReadExcerpt }: BookCardProps) {
           >
             {dict.booksPage.readExcerpt}
           </button>
-          <div className="grid w-full grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={handleAddPrint}
-              disabled={book.inStock === false}
-              className="min-h-[44px] touch-manipulation rounded-lg bg-gold-600 px-3 py-2 text-xs font-semibold text-white transition-transform active:scale-[0.98] hover:bg-gold-700 disabled:cursor-not-allowed disabled:bg-ink-300"
-            >
-              {book.inStock === false ? "Out of Print Stock" : dict.booksPage.addPrint}
-            </button>
-            <button
-              type="button"
-              onClick={handleAddPdf}
-              className="min-h-[44px] touch-manipulation rounded-lg bg-gold-600 px-3 py-2 text-xs font-semibold text-white transition-transform active:scale-[0.98] hover:bg-gold-700"
-            >
-              {dict.booksPage.addDigitalPdf}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleAddPrint}
+            disabled={book.inStock === false}
+            className="min-h-[44px] touch-manipulation rounded-lg bg-gold-600 px-3 py-2 text-xs font-semibold text-white transition-transform active:scale-[0.98] hover:bg-gold-700 disabled:cursor-not-allowed disabled:bg-ink-300"
+          >
+            {book.inStock === false ? "ከክምችት ውጭ ነው" : dict.booksPage.addPrint}
+          </button>
         </div>
       </div>
     </div>

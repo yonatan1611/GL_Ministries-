@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BookOpen, Check, Gift } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
+import { SOCIAL_LINKS } from "@/data/social-media";
 import { listBooks } from "@/lib/db";
 import type { Locale } from "@/lib/utils";
 import { BookCoverImage } from "@/components/books/BookCoverImage";
@@ -64,7 +65,7 @@ export async function MonthlyResourceOffer({ locale }: { locale: Locale }) {
         </ul>
 
         <div className="mt-5 flex flex-wrap justify-center gap-3 sm:justify-start">
-          <Button as={Link} href={`/${locale}/give?offer=${offerBook.slug}#partnership`} size="md">
+          <Button as="a" href={SOCIAL_LINKS.tithelyGivingUrl} size="md">
             {dict.monthlyOffer.claimCta}
           </Button>
           <Button as={Link} href={`/${locale}/books`} variant="secondary" size="md">

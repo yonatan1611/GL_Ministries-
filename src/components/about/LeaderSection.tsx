@@ -14,9 +14,9 @@ interface ExtraInfoRow {
 
 /**
  * Full, dignified leader biography — used for both Apostle Daniel
- * Makonnen (with sermon/book links) and Pastor Aberham Bedasso (with the
+ * Makonnen (with sermon/book links) and Pastor Aberham Getachew (with the
  * Alexandria, VA sanctuary address).
- * Replaces the legacy site's empty stub page for Pastor Bedasso
+ * Replaces the legacy site's empty stub page for Pastor Aberham Getachew
  * (`page_id=28597`) and the spelling errors on the Apostle's bio
  * ("Apostel Daniel Makonen", "edifiying", "familly").
  */
@@ -25,6 +25,7 @@ export function LeaderSection({
   leader,
   extraInfo,
   showSermonsLink,
+  sermonsChannel,
   showBooksLink,
   secondaryImageUrl,
   secondaryImageAlt,
@@ -34,6 +35,7 @@ export function LeaderSection({
   leader: LeaderProfile;
   extraInfo?: ExtraInfoRow[];
   showSermonsLink?: boolean;
+  sermonsChannel?: "DC" | "ETHIOPIA";
   showBooksLink?: boolean;
   /** An additional real photo (e.g. a preaching still) shown alongside
    *  the portrait — omitted when not supplied, never fabricated. */
@@ -96,7 +98,11 @@ export function LeaderSection({
           <div className="mt-6 flex flex-wrap gap-3">
             {showSermonsLink && (
               <Link
-                href={`/${locale}/sermons`}
+                href={
+                  sermonsChannel
+                    ? `/${locale}/sermons?channel=${sermonsChannel}`
+                    : `/${locale}/sermons?speaker=${encodeURIComponent(leader.nameEn)}`
+                }
                 className="rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white hover:bg-gold-700"
               >
                 {dict.about.viewSermons}

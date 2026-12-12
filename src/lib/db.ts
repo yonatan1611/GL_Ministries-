@@ -741,6 +741,21 @@ export async function insertEvent(record: Omit<MinistryEvent, "id"> & { id?: str
   return event;
 }
 
+export async function updateEvent(id: string, patch: Omit<MinistryEvent, "id">): Promise<MinistryEvent | null> {
+  await ensureReady();
+  const existing = await query<{ data: MinistryEvent }>(`SELECT data FROM events WHERE id = $1`, [id]);
+  if (existing.length === 0) return null;
+  const updated: MinistryEvent = { ...existing[0]!.data, ...patch, id };
+  await query(`UPDATE events SET data = $2 WHERE id = $1`, [id, JSON.stringify(updated)]);
+  return updated;
+}
+
+export async function deleteEvent(id: string): Promise<boolean> {
+  await ensureReady();
+  const rows = await query(`DELETE FROM events WHERE id = $1 RETURNING id`, [id]);
+  return rows.length > 0;
+}
+
 // ---------------------------------------------------------------------------
 // Sermons (curated catalog + Admin Portal YouTube sync/add)
 // ---------------------------------------------------------------------------

@@ -93,6 +93,7 @@ export function AboutTabsClient({ locale }: { locale: Locale }) {
             locale={locale}
             leader={APOSTLE_DANIEL}
             showSermonsLink
+            sermonsChannel="ETHIOPIA"
             showBooksLink
             secondaryImageUrl={MINISTRY_IMAGES.apostleDanielPreachingHd}
             secondaryImageAlt={dict.about.navApostle}
@@ -103,6 +104,7 @@ export function AboutTabsClient({ locale }: { locale: Locale }) {
             locale={locale}
             leader={PASTOR_ABERHAM}
             showSermonsLink
+            sermonsChannel="DC"
             extraInfo={[
               {
                 icon: MapPin,

@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, MapPin, Menu, Phone, Search, ShoppingBag, X } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
+import { SOCIAL_LINKS } from "@/data/social-media";
 import { DC_PHONE } from "@/data/locations";
 import { resolveSiteSearchHref } from "@/lib/siteSearch";
 import { cn, swapLocaleInPathname, type Locale } from "@/lib/utils";
@@ -362,7 +364,7 @@ export function Navbar({ locale }: { locale: Locale }) {
             </Link>
           </div>
 
-          <Button as={Link} href={`/${locale}/give`} size="md" className="hidden sm:inline-flex">
+          <Button as="a" href={SOCIAL_LINKS.tithelyGivingUrl} size="md" className="hidden sm:inline-flex">
             {dict.nav.give}
           </Button>
 
@@ -382,7 +384,7 @@ export function Navbar({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {isMobileOpen && (
+      {isMobileOpen && createPortal((
         <nav
           id="mobile-navigation-menu"
           aria-label={dict.a11y.mobileNav}
@@ -493,8 +495,8 @@ export function Navbar({ locale }: { locale: Locale }) {
           </div>
 
           <Button
-            as={Link}
-            href={`/${locale}/give`}
+            as="a"
+            href={SOCIAL_LINKS.tithelyGivingUrl}
             size="lg"
             className="mt-4 w-full"
             onClick={() => setIsMobileOpen(false)}
@@ -531,7 +533,7 @@ export function Navbar({ locale }: { locale: Locale }) {
             </a>
           </div>
         </nav>
-      )}
+      ), document.body)}
     </header>
   );
 }

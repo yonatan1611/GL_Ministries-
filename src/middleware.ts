@@ -14,8 +14,8 @@ const LEGACY_PAGE_ID_REDIRECTS: Record<string, string> = {
   "28263": "/en/about#overview", // Legacy About Us
   "28322": "/en/about#vision", // Legacy Vision (100% duplicate of About Us)
   "28318": "/en/about#history", // Legacy History
-  "28320": "/en/about#apostle-daniel", // Legacy Apostle Daniel Makonnen bio
-  "28597": "/en/about#pastor-aberham", // Legacy Pastor Aberham Bedasso stub
+  "28320": "/en/about#apostle-daniel", // Legacy Pastor Daniel Makonnen bio
+  "28597": "/en/about#pastor-aberham", // Legacy Pastor Aberham Getachew stub
   "28288": "/en/sermons", // Legacy Sermon archive
   "28418": "/en/sermons#live", // Legacy GLM Live Stream (broken) page
   "28327": "/en/books", // Legacy Books page

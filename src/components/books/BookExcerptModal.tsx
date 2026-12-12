@@ -3,6 +3,7 @@
 import { getDictionary } from "@/data/i18n";
 import type { Locale } from "@/lib/utils";
 import type { Book } from "@/types/ministry";
+import { getBookTopicLabel } from "@/data/book-topics";
 import { Modal } from "@/components/ui/Modal";
 
 interface BookExcerptModalProps {
@@ -44,7 +45,7 @@ export function BookExcerptModal({ locale, book, onClose }: BookExcerptModalProp
             {book.topics.map((topic) => (
               <li key={topic} className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-600" aria-hidden="true" />
-                {topic}
+                {getBookTopicLabel(topic, locale)}
               </li>
             ))}
           </ul>

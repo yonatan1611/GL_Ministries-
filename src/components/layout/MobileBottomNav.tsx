@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HandHeart, Home, MapPin, PlayCircle, Wallet } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
+import { SOCIAL_LINKS } from "@/data/social-media";
 import { DC_PHONE } from "@/data/locations";
 import { cn, type Locale } from "@/lib/utils";
 import { usePrayerModal } from "@/components/providers/AppProviders";
@@ -78,13 +79,13 @@ export function MobileBottomNav({ locale }: { locale: Locale }) {
         {dict.mobileNav.visit}
       </Link>
 
-      <Link
-        href={`/${locale}/give`}
+      <a
+        href={SOCIAL_LINKS.tithelyGivingUrl}
         className="flex min-h-[48px] min-w-[44px] flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 bg-gold-500 py-1.5 text-xs font-semibold text-navy-950 transition-transform active:scale-[0.98]"
       >
         <Wallet className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
         {dict.mobileNav.give}
-      </Link>
+      </a>
     </nav>
   );
 }

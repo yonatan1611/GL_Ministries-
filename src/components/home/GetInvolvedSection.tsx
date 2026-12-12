@@ -91,12 +91,9 @@ export function GetInvolvedSection({ locale, monthlyOffer }: { locale: Locale; m
             {dict.actionCards.giveBandHeadline}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <Button as={Link} href={`/${locale}/give`} size="md">
+            <Button as="a" href={SOCIAL_LINKS.tithelyGivingUrl} size="md">
               <Heart className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               {dict.buttons.donateNow}
-            </Button>
-            <Button as="a" href={SOCIAL_LINKS.tithelyGivingUrl} target="_blank" rel="noopener noreferrer" variant="secondary" size="md">
-              {dict.footer.tithelyCta}
             </Button>
           </div>
         </div>

@@ -787,9 +787,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       eyebrow: "Welcome to Gospel Light Alexandria, VA",
       heading: "Plan Your Visit",
       historyParagraph:
-        "In 1989, while pastoring in Washington, D.C., Apostle Daniel Makonnen received the divine vision for Gospel Light Ministries International. Today our Alexandria, VA congregation at 85 S. Bragg St, Alexandria, VA 22312 serves the Washington DC, Maryland, and Virginia (DMV) communities.\n\nIn addition, there are 32 local congregations in Ethiopia fully engaged in reaching out to their communities through the Gospel.",
-      galleryPastorAlt: "Pastor Aberham Bedasso ministering in Alexandria, VA",
-      galleryApostleAlt: "Apostle Daniel Makonnen teaching the Word",
+        "In 1989, while pastoring in Washington, D.C., Pastor Daniel Makonnen received the divine vision for Gospel Light Ministries International. Today our Alexandria, VA congregation at 85 S. Bragg St, Alexandria, VA 22312 serves the Washington DC, Maryland, and Virginia (DMV) communities.\n\nIn addition, there are 32 local congregations in Ethiopia fully engaged in reaching out to their communities through the Gospel.",
+      galleryPastorAlt: "Pastor Aberham Getachew ministering in Alexandria, VA",
+      galleryApostleAlt: "Pastor Daniel Makonnen teaching the Word",
       galleryWorshipAlt: "Live sanctuary worship & choir",
       watchAria: "Watch the worship video",
       infoSanctuaryTitle: "Alexandria, VA Sanctuary",
@@ -806,7 +806,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       pillarPrayer: "Heartfelt Prayer",
       welcomeMessage:
         "Welcome home. Whether you're joining us in person at our Alexandria, VA sanctuary or online from anywhere in the world, you are family here. Come as you are — Christ will meet you.",
-      welcomeSignature: "Apostle Daniel Makonnen",
+      welcomeSignature: "Pastor Daniel Makonnen",
       joinSundayTitle: "Join Us This Sunday",
     },
     salvation: {
@@ -825,13 +825,13 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       scriptureJohnText:
         "\"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.\"",
       requestGuideIntro:
-        "Welcome to the family of God! Request Apostle Daniel Makonnen's free New Believer study guide, Christian Spiritual Growth — Volume 1, to help you take your next steps.",
+        "Welcome to the family of God! Request Pastor Daniel Makonnen's free New Believer study guide, Christian Spiritual Growth — Volume 1, to help you take your next steps.",
       requestGuideCta: "Send Me the Free Study Guide",
     },
     sermonsSpotlight: {
       sectionTitle: "Featured Sermons & Teachings",
       sectionSubtitle:
-        "Recent and classic messages from Apostle Daniel Makonnen and our pastoral team.",
+        "Recent and classic messages from Pastor Daniel Makonnen and our pastoral team.",
     },
     recentHighlights: {
       eyebrow: "News",
@@ -864,7 +864,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       partnerCta: "Partner with the Mission",
       altHistoryPhoto: "Gospel Light revival gathering in Ethiopia, 1970s",
       altCrusadePhoto: "A crusade revival gathering in Ethiopia",
-      altPreachingPhoto: "Apostle Daniel Makonnen preaching",
+      altPreachingPhoto: "Pastor Daniel Makonnen preaching",
       statYears: "Years of Apostolic Revival",
       statCongregations: "Ethiopian Congregations",
       statSouls: "Souls Reached",
@@ -888,7 +888,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     discoverProducts: {
       sectionTitle: "Discover Resources & Products",
       body:
-        "Discover resources and products to bless and enhance your spiritual journey through books, teachings, and media to equip you to partner with Apostle Daniel Makonnen in bringing souls into the Kingdom of God.",
+        "Discover resources and products to bless and enhance your spiritual journey through books, teachings, and media to equip you to partner with Pastor Daniel Makonnen in bringing souls into the Kingdom of God.",
       exploreCta: "Explore Now!",
     },
     scriptureDivider: {
@@ -904,7 +904,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       title: "Hearing the Voice of God — Free This Month for New Covenant Partners",
       titleMobile: "Hearing the Voice of God — Free This Month",
       body:
-        "Plant a Monthly Covenant Partnership seed of $35+/mo USD — or any special gift this month — and receive Apostle Daniel Makonnen's Hearing the Voice of God as our thank-you: instant digital PDF access, or a print copy mailed to you.",
+        "Plant a Monthly Covenant Partnership seed of $35+/mo USD — or any special gift this month — and receive Pastor Daniel Makonnen's Hearing the Voice of God as our thank-you: instant digital PDF access, or a print copy mailed to you.",
       claimCta: "Get the Offer",
       addToCartCta: "Add Book to Cart ($18 Print / $13 PDF)",
       pdfNote: "Already a Monthly Partner? The digital edition is already yours — contact either office for your access link.",
@@ -914,7 +914,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     dailyWord: {
       sectionTitle: "Daily Scripture Devotional",
-      sectionSubtitle: "A word from Apostle Daniel Makonnen to start your day rooted in Scripture.",
+      sectionSubtitle: "A word from Pastor Daniel Makonnen to start your day rooted in Scripture.",
       todayLabel: "Today",
       selectDayLabel: "This Week's Devotionals",
       reflectionLabel: "Reflection",
@@ -1000,8 +1000,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       followFacebook: "Follow & Watch Live on Facebook",
       watchYoutube: "Watch on YouTube",
       galleryLabel: "Photo & Media Gallery",
-      captionApostleDaniel: "Apostle Daniel Makonnen",
-      captionPastorAberham: "Pastor Aberham Bedasso",
+      captionApostleDaniel: "Pastor Daniel Makonnen",
+      captionPastorAberham: "Pastor Aberham Getachew",
       captionHistory: "1970s Revival Archive",
       captionEastShowa: "East Showa Synod",
       captionWorship: "Aware Sanctuary Worship",
@@ -1062,8 +1062,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "One unified home for our mission, history, statement of faith, and pastoral leadership.",
       navOverview: "Mission & Vision",
       navHistory: "Ministry History",
-      navApostle: "Apostle Daniel Makonnen",
-      navPastor: "Pastor Aberham Bedasso",
+      navApostle: "Pastor Daniel Makonnen",
+      navPastor: "Pastor Aberham Getachew",
       navBeliefs: "Statement of Faith",
       navWorship: "Intimate Worship",
       navTestimonies: "Miracle Moments & Testimonies",
@@ -1085,7 +1085,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     sermonsPage: {
       pageTitle: "Sermons & Live Stream",
       pageSubtitle:
-        "Watch or listen to messages from Apostle Daniel Makonnen and our pastoral team, or join the live broadcast from Addis Ababa and Alexandria, VA.",
+        "Watch or listen to messages from Pastor Daniel Makonnen and our pastoral team, or join the live broadcast from Addis Ababa and Alexandria, VA.",
       searchPlaceholder: "Search sermons, speakers, or scripture…",
       allTopicsLabel: "All Teachings",
       allSpeakersLabel: "All Speakers",
@@ -1163,7 +1163,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     booksPage: {
       pageTitle: "GLM Press Book Store",
       pageSubtitle:
-        "Apostle Daniel Makonnen's foundational Amharic and English discipleship manuals, used across Bible schools and local churches.",
+        "Pastor Daniel Makonnen's foundational Amharic and English discipleship manuals, used across Bible schools and local churches.",
       viewCartTemplate: "View My Gift ({count} items)",
       printLabel: "Print Paperback",
       pdfLabel: "Digital PDF eBook",
@@ -1254,7 +1254,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       partnershipBannerBody:
         "Join our Covenant Partners giving $35+/mo USD toward the work of the Gospel, or give a special gift this month — and receive this month's Special Partner Offer.",
       claimOfferCheckboxTemplate:
-        "Yes! Send me this month's Special Partner Offer: {title} by Apostle Daniel Makonnen.",
+        "Yes! Send me this month's Special Partner Offer: {title} by Pastor Daniel Makonnen.",
       claimOfferMonthlyOnlyNote: "Available for Monthly Covenant Partners and Annual Kingdom Gifts.",
       donorDetailsTitle: "Your Details",
       submitGift: "Donate Now",
@@ -1297,7 +1297,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
         "Sustains worship, discipleship, and pastoral care across the Addis Ababa, East Showa, and Eastern Ethiopia Synods, including 22 rural outreach stations.",
       impactPressTitle: "GLM Press & Bible Translation",
       impactPressBody:
-        "Publishes Apostle Daniel Makonnen's Amharic and English discipleship manuals used in Bible schools and local churches.",
+        "Publishes Pastor Daniel Makonnen's Amharic and English discipleship manuals used in Bible schools and local churches.",
       impactBroadcastTitle: "Global Satellite & Digital Broadcast",
       impactBroadcastBody:
         "Carries sermons and live services to the Ethiopian diaspora worldwide, from Addis Ababa to Alexandria, VA.",
@@ -1521,9 +1521,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       eyebrow: "እንኳን ወደ ወንጌል ብርሃን አሌክሳንድሪያ ቫርጂኒያ በደህና መጡ",
       heading: "ጉብኝትዎን ያቅዱ",
       historyParagraph:
-        "በ1989 ዓ.ም. ሐዋሪያው ዳንኤል መኮንን በዋሽንግተን ዲሲ እያገለገሉ ሳሉ ለወንጌል ብርሃን ዓለም አቀፍ አገልግሎት መንፈሳዊ ራዕይን ተቀበሉ። ዛሬ በ85 S. Bragg St, Alexandria, VA 22312 የሚገኘው የአሌክሳንድሪያ ቫርጂኒያ ጉባኤያችን የዋሽንግተን ዲሲ፣ የሜሪላንድና የቫርጂኒያ (DMV) ማህበረሰቦችን ያገለግላል።\n\nበተጨማሪም በኢትዮጵያ 32 የአካባቢ አጥቢያዎች ማህበረሰቦቻቸውን በወንጌል ለማድረስ ሙሉ በሙሉ ተሰማርተዋል።",
-      galleryPastorAlt: "ፓስተር አብርሃም በዳሶ በአሌክሳንድሪያ ቫርጂኒያ እያገለገሉ",
-      galleryApostleAlt: "ሐዋሪያው ዳንኤል መኮንን ቃሉን እያስተማሩ",
+        "በ1989 ዓ.ም. ፓስተር ዳንኤል መኮንን በዋሽንግተን ዲሲ እያገለገሉ ሳሉ ለወንጌል ብርሃን ዓለም አቀፍ አገልግሎት መንፈሳዊ ራዕይን ተቀበሉ። ዛሬ በ85 S. Bragg St, Alexandria, VA 22312 የሚገኘው የአሌክሳንድሪያ ቫርጂኒያ ጉባኤያችን የዋሽንግተን ዲሲ፣ የሜሪላንድና የቫርጂኒያ (DMV) ማህበረሰቦችን ያገለግላል።\n\nበተጨማሪም በኢትዮጵያ 32 የአካባቢ አጥቢያዎች ማህበረሰቦቻቸውን በወንጌል ለማድረስ ሙሉ በሙሉ ተሰማርተዋል።",
+      galleryPastorAlt: "ፓስተር አብርሃም ጌታቸው በአሌክሳንድሪያ ቫርጂኒያ እያገለገሉ",
+      galleryApostleAlt: "ፓስተር ዳንኤል መኮንን ቃሉን እያስተማሩ",
       galleryWorshipAlt: "ቀጥታ የቤተመቅደስ አምልኮና ዝማሬ",
       watchAria: "የአምልኮ ቪዲዮውን ይከታተሉ",
       infoSanctuaryTitle: "የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ",
@@ -1558,13 +1558,13 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       scriptureJohnText:
         "\"እግዚአብሔር አለምን እጅግ ስለወደደ አንድያ ልጁን ሰጠ፤ በእርሱ የሚያምን ሁሉ የዘላለም ሕይወት እንዲኖረው እንጂ እንዳይጠፋ።\"",
       requestGuideIntro:
-        "ወደ እግዚአብሔር ቤተሰብ እንኳን በደህና መጡ! የሐዋሪያው ዳንኤል መኮንን ነፃ የአዲስ አማኝ ጥናት መምሪያ፣ የክርስትና እድገት — ክፍል 1ን ይጠይቁ።",
+        "ወደ እግዚአብሔር ቤተሰብ እንኳን በደህና መጡ! የፓስተር ዳንኤል መኮንን ነፃ የአዲስ አማኝ ጥናት መምሪያ፣ የክርስትና እድገት — ክፍል 1ን ይጠይቁ።",
       requestGuideCta: "ነፃውን ጥናት መምሪያ ላኩልኝ",
     },
     sermonsSpotlight: {
       sectionTitle: "ተመርጡ ስብከቶችና ትምህርቶች",
       sectionSubtitle:
-        "ከሐዋሪያው ዳንኤል መኮንንና ከፓስተሮቻችን የተሰጡ የቅርብ ጊዜና ክላሲክ መልእክቶች።",
+        "ከፓስተር ዳንኤል መኮንንና ከፓስተሮቻችን የተሰጡ የቅርብ ጊዜና ክላሲክ መልእክቶች።",
     },
     recentHighlights: {
       eyebrow: "ዜና",
@@ -1621,7 +1621,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     discoverProducts: {
       sectionTitle: "ግብዓቶችንና ምርቶችን ያግኙ",
       body:
-        "የመንፈሳዊ ጉዞዎን ለመባረክና ለማሳደግ በመጻሕፍት፣ በትምህርቶችና በሚዲያ ግብዓቶችን ያግኙ፤ ነፍሳትን ወደ እግዚአብሔር መንግሥት በማምጣት ከሐዋሪያው ዳንኤል መኮንን ጋር ለመተባበር ያስታጥቅዎታል።",
+        "የመንፈሳዊ ጉዞዎን ለመባረክና ለማሳደግ በመጻሕፍት፣ በትምህርቶችና በሚዲያ ግብዓቶችን ያግኙ፤ ነፍሳትን ወደ እግዚአብሔር መንግሥት በማምጣት ከፓስተር ዳንኤል መኮንን ጋር ለመተባበር ያስታጥቅዎታል።",
       exploreCta: "አሁን ይመልክቱ!",
     },
     scriptureDivider: {
@@ -1637,7 +1637,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       title: "የእግዚአብሔር ድምጽ — ለአዲስ ወርሃዊ አጋሮች በዚህ ወር በነፃ",
       titleMobile: "የእግዚአብሔር ድምጽ — በዚህ ወር በነፃ",
       body:
-        "በወር $35+ USD የወርሃዊ ቃል ኪዳን አጋርነት ዘር ይትክሉ — ወይም በዚህ ወር ልዩ ስጦታ ይስጡ — እና የሐዋሪያው ዳንኤል መኮንን የእግዚአብሔር ድምጽ መጽሐፍን እንደ ምስጋና ይቀበሉ፦ ፈጣን ዲጂታል ፒዲኤፍ ወይም ለእርስዎ የሚላክ የታተመ ቅጂ።",
+        "በወር $35+ USD የወርሃዊ ቃል ኪዳን አጋርነት ዘር ይትክሉ — ወይም በዚህ ወር ልዩ ስጦታ ይስጡ — እና የፓስተር ዳንኤል መኮንን የእግዚአብሔር ድምጽ መጽሐፍን እንደ ምስጋና ይቀበሉ፦ ፈጣን ዲጂታል ፒዲኤፍ ወይም ለእርስዎ የሚላክ የታተመ ቅጂ።",
       claimCta: "ስጦታውን ይቀበሉ",
       addToCartCta: "መጽሐፉን ወደ ጋሪ ጨምር ($18 የታተመ / $13 ፒዲኤፍ)",
       pdfNote: "ነባር ወርሃዊ አጋር ነዎት? ዲጂታል ቅጂው የእርስዎ ነው — ለማግኛ አገናኝ ማንኛውንም ቢሮ ያግኙ።",
@@ -1647,7 +1647,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     dailyWord: {
       sectionTitle: "የዕለቱ ቃል",
-      sectionSubtitle: "ቀንዎን በቅዱስ ቃል ላይ ተመስርተው ለመጀመር ከሐዋሪያው ዳንኤል መኮንን የሚቀርብ ቃል።",
+      sectionSubtitle: "ቀንዎን በቅዱስ ቃል ላይ ተመስርተው ለመጀመር ከፓስተር ዳንኤል መኮንን የሚቀርብ ቃል።",
       todayLabel: "ዛሬ",
       selectDayLabel: "የዚህ ሳምንት ትምህርቶች",
       reflectionLabel: "አስተንትኖ",
@@ -1731,8 +1731,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       followFacebook: "በFacebook ይከተሉንና ቀጥታ ይከታተሉ",
       watchYoutube: "በYouTube ይከታተሉ",
       galleryLabel: "የፎቶና ሚዲያ ማዕከል",
-      captionApostleDaniel: "ሐዋሪያው ዳንኤል መኮንን",
-      captionPastorAberham: "ፓስተር አብርሃም በዳሶ",
+      captionApostleDaniel: "ፓስተር ዳንኤል መኮንን",
+      captionPastorAberham: "ፓስተር አብርሃም ጌታቸው",
       captionHistory: "የ1970ዎቹ ተሃድሶ ማህደር",
       captionEastShowa: "የምስራቅ ሸዋ ሲኖዶስ",
       captionWorship: "የአዋሬ አጥቢያ አምልኮ",
@@ -1792,8 +1792,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       pageSubtitle: "ተልዕኳችንን፣ ታሪካችንን፣ የእምነት አንቀጻችንንና የአስተዳደግ አመራራችንን የሚያስተባብር አንድ ገጽ።",
       navOverview: "ራዕይና ተልዕኮ",
       navHistory: "የአገልግሎት ታሪክ",
-      navApostle: "ሐዋሪያው ዳንኤል መኮንን",
-      navPastor: "ፓስተር አብርሃም በዳሶ",
+      navApostle: "ፓስተር ዳንኤል መኮንን",
+      navPastor: "ፓስተር አብርሃም ጌታቸው",
       navBeliefs: "የእምነት አንቀጽ",
       navWorship: "የአምልኮ ጊዜ",
       navTestimonies: "ድንቅ ስራዎችና ምስክርነቶች",
@@ -1815,7 +1815,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     sermonsPage: {
       pageTitle: "ስብከቶችና ቀጥታ ስርጭት",
       pageSubtitle:
-        "ከሐዋሪያው ዳንኤል መኮንንና ከፓስተሮቻችን የተሰጡ መልእክቶችን ይከታተሉ ወይም ያድምጡ፤ ወይም ከአዲስ አበባና ከአሌክሳንድሪያ ቫርጂኒያ የሚተላለፈውን ቀጥታ ስርጭት ይቀላቀሉ።",
+        "ከፓስተር ዳንኤል መኮንንና ከፓስተሮቻችን የተሰጡ መልእክቶችን ይከታተሉ ወይም ያድምጡ፤ ወይም ከአዲስ አበባና ከአሌክሳንድሪያ ቫርጂኒያ የሚተላለፈውን ቀጥታ ስርጭት ይቀላቀሉ።",
       searchPlaceholder: "ስብከቶችን፣ ሰባኪዎችን ወይም ጥቅሶችን ይፈልጉ…",
       allTopicsLabel: "ሁሉም ትምህርቶች",
       allSpeakersLabel: "ሁሉም ሰባኪዎች",
@@ -1891,7 +1891,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     booksPage: {
       pageTitle: "የGLM Press የመጻሕፍት መደብር",
-      pageSubtitle: "በሐዋሪያው ዳንኤል መኮንን የተዘጋጁ መሠረታዊ የአማርኛና የእንግሊዝኛ ደቀ መዝሙርነት መጻሕፍት፣ በመጽሐፍ ቅዱስ ትምህርት ቤቶችና አጥቢያዎች የሚያገለግሉ።",
+      pageSubtitle: "በፓስተር ዳንኤል መኮንን የተዘጋጁ መሠረታዊ የአማርኛና የእንግሊዝኛ ደቀ መዝሙርነት መጻሕፍት፣ በመጽሐፍ ቅዱስ ትምህርት ቤቶችና አጥቢያዎች የሚያገለግሉ።",
       viewCartTemplate: "ስጦታዬን ይዩ ({count} እቃዎች)",
       printLabel: "የታተመ መጽሐፍ",
       pdfLabel: "ዲጂታል ፒዲኤፍ መጽሐፍ",
@@ -1981,7 +1981,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       partnershipBannerTitle: "ወርሃዊ የቃል ኪዳን አጋር ይሁኑ",
       partnershipBannerBody:
         "ለወንጌል ስራ $35+/ወር USD የሚለግሱ የቃል ኪዳን አጋሮቻችንን ይቀላቀሉ፣ ወይም በዚህ ወር የተለየ ስጦታ ይስጡ — እና የዚህ ወር የተለየ የአጋር ስጦታ ይቀበሉ።",
-      claimOfferCheckboxTemplate: "አዎ! በዚህ ወር የተለየ የአጋር ስጦታ ይላኩልኝ፦ {title} በሐዋሪያው ዳንኤል መኮንን።",
+      claimOfferCheckboxTemplate: "አዎ! በዚህ ወር የተለየ የአጋር ስጦታ ይላኩልኝ፦ {title} በፓስተር ዳንኤል መኮንን።",
       claimOfferMonthlyOnlyNote: "ለወርሃዊ የቃል ኪዳን አጋሮችና ለዓመታዊ ስጦታ ለጋሾች ብቻ ይገኛል።",
       donorDetailsTitle: "የእርስዎ ዝርዝር",
       submitGift: "አሁን ይለግሱ",
@@ -2022,7 +2022,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       impactCongregationsBody:
         "በአዲስ አበባ፣ በምስራቅ ሸዋ እና በምስራቅ ኢትዮጵያ ሲኖዶሶች — 22 የገጠር ስርጭት ጣቢያዎችን ጨምሮ — አምልኮ፣ ደቀ መዝሙርነትና እረኝነት ይደግፋል።",
       impactPressTitle: "GLM Press እና የመጽሐፍ ቅዱስ ትርጉም",
-      impactPressBody: "በሐዋሪያው ዳንኤል መኮንን የተዘጋጁ የአማርኛና የእንግሊዝኛ ደቀ መዝሙርነት መጻሕፍትን ያሳትማል።",
+      impactPressBody: "በፓስተር ዳንኤል መኮንን የተዘጋጁ የአማርኛና የእንግሊዝኛ ደቀ መዝሙርነት መጻሕፍትን ያሳትማል።",
       impactBroadcastTitle: "ዓለም አቀፍ ሳተላይትና ዲጂታል ስርጭት",
       impactBroadcastBody: "ከአዲስ አበባ እስከ አሌክሳንድሪያ ቫርጂኒያ ለዓለም ዙሪያ ለሚገኝ ዲያስፖራ ስብከቶችንና ቀጥታ አገልግሎቶችን ያስተላልፋል።",
       taxBadgeTitle: "አስተማማኝና ከቀረጥ ነፃ",

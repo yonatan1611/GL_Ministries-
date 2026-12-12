@@ -35,8 +35,8 @@ const EMPTY_FORM: FormState = {
   reflectionAm: "",
   prayerDeclarationEn: "",
   prayerDeclarationAm: "",
-  authorEn: "Apostle Daniel Makonnen",
-  authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+  authorEn: "Pastor Daniel Makonnen",
+  authorAm: "ፓስተር ዳንኤል መኮንን",
   isFeaturedToday: false,
 };
 

@@ -205,18 +205,10 @@ export function Footer({ locale }: { locale: Locale }) {
               <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 md:hidden" aria-hidden="true" />
             </summary>
             <div className="mt-4 flex flex-col gap-2">
-              <Button as={Link} href={`/${locale}/give`} size="md" className="w-full">
+              <Button as="a" href={SOCIAL_LINKS.tithelyGivingUrl} size="md" className="w-full">
                 <Heart className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 {dict.buttons.donateNow}
               </Button>
-              <a
-                href={SOCIAL_LINKS.tithelyGivingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-white/15 px-4 py-2.5 text-center text-xs font-semibold text-navy-200 transition-colors hover:bg-white/5"
-              >
-                {dict.footer.tithelyCta}
-              </a>
             </div>
 
             <div className="mt-5 flex items-center gap-3">

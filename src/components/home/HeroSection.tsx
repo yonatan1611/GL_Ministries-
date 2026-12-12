@@ -13,17 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { HeroBottomInfoStrip } from "@/components/layout/HeroBottomInfoStrip";
 
-/** The "Watch Latest Washington, D.C. Service" modal leads with
- *  Gospel Light Church, DC's live service broadcasts, then the
- *  Ethiopia HQ worship video, via YouTube's `playlist` param — so the
- *  modal still surfaces both channels without a second button. */
-const WATCH_PLAYLIST_IDS = [
-  MINISTRY_VIDEO_IDS.dcHeIsWorthy,
-  MINISTRY_VIDEO_IDS.dcSeasonLordLookedUpon,
-  MINISTRY_VIDEO_IDS.dcGiveMeThisLivingWater,
-  MINISTRY_VIDEO_IDS.worshipChoir,
-];
-const WATCH_EMBED_URL = `${getYoutubeAutoplayEmbedUrl(MINISTRY_VIDEO_IDS.dcHeIsWorthy)}&playlist=${WATCH_PLAYLIST_IDS.join(",")}`;
+/** The "Watch Latest" modal uses the current newest upload from the Gospel Light Church, DC YouTube channel. */
 
 /** Full-bleed ambient YouTube loop — the automatic fallback only when
  *  the self-hosted `<video>` fails to load, never on first paint. */
@@ -100,6 +90,8 @@ export function HeroSection({ locale }: { locale: Locale }) {
   const [chapterIndex, setChapterIndex] = useState(0);
   const [openClipEmbedUrl, setOpenClipEmbedUrl] = useState<string | null>(null);
   const [isLive, setIsLive] = useState(false);
+  const [isLoadingLatest, setIsLoadingLatest] = useState(false);
+  const [latestDcVideoId, setLatestDcVideoId] = useState(MINISTRY_VIDEO_IDS.dcHeIsWorthy);
   const videoRef = useRef<HTMLVideoElement>(null);
   const activeClip = HERO_MONTAGE_CLIPS[chapterIndex];
 
@@ -119,6 +111,24 @@ export function HeroSection({ locale }: { locale: Locale }) {
       cancelled = true;
     };
   }, []);
+
+  async function handleWatchLatest() {
+    if (isLoadingLatest) return;
+    setIsLoadingLatest(true);
+    try {
+      const response = await fetch("/api/youtube/latest?channel=DC", { cache: "no-store" });
+      const result = await response.json();
+      const video = result?.success ? result.data?.video : null;
+      if (video?.channelSource === "DC" && video.videoId) {
+        setLatestDcVideoId(video.videoId);
+      }
+    } catch {
+      // Keep the known DC video as a fallback if YouTube is unavailable.
+    } finally {
+      setIsLoadingLatest(false);
+      setIsWatchOpen(true);
+    }
+  }
 
   // Advance the Ken Burns photo crossfade every 6s.
   useEffect(() => {
@@ -340,7 +350,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
         </p>
 
         <div className="flex flex-wrap gap-3">
-          <Button variant="primary" size="lg" onClick={() => setIsWatchOpen(true)}>
+          <Button variant="primary" size="lg" onClick={handleWatchLatest} disabled={isLoadingLatest}>
             <PlayCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             {isLive ? dict.hero.ctaWatchLiveShort : dict.hero.ctaWatchLatestShort}
           </Button>
@@ -358,7 +368,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
         onClose={() => setIsWatchOpen(false)}
         title={dict.hero.watchModalTitle}
         closeLabel={dict.hero.closeVideoAria}
-        embedUrl={WATCH_EMBED_URL}
+        embedUrl={getYoutubeAutoplayEmbedUrl(latestDcVideoId)}
       />
 
       <VideoModal

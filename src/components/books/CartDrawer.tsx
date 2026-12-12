@@ -34,7 +34,7 @@ const EMPTY_FORM: FormState = {
  */
 export function CartDrawer() {
   const pathname = usePathname() ?? "/en";
-  const locale = getLocaleFromPathname(pathname);
+  const locale = pathname.includes("/books") ? "am" : getLocaleFromPathname(pathname);
   const dict = getDictionary(locale);
   const { items, isCartOpen, setIsCartOpen, removeItem, updateQuantity, subtotalUsd, clearCart } = useCart();
   const { showToast } = useToast();

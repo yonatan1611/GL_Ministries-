@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
  * Consolidated About, Vision, History, Statement of Faith & Leadership
  * hub. Every legacy `page_id` redirect in `middleware.ts` for About Us
  * (28263), Vision (28322), History (28318), the Apostle's bio (28320),
- * and Pastor Bedasso's empty stub (28597) lands here on the matching
+ * and Pastor Aberham Getachew's empty stub (28597) lands here on the matching
  * `#hash` tab via `AboutTabsClient`.
  */
 export default async function AboutPage({ params }: LocalePageProps) {
