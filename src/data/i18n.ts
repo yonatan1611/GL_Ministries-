@@ -831,7 +831,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     sermonsSpotlight: {
       sectionTitle: "Featured Sermons & Teachings",
       sectionSubtitle:
-        "Recent and classic messages from Pastor Daniel Makonnen and our pastoral team.",
+        "Recent and classic messages from Pastor Daniel Getachew and our pastoral team.",
     },
     recentHighlights: {
       eyebrow: "News",
@@ -1564,7 +1564,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     sermonsSpotlight: {
       sectionTitle: "ተመርጡ ስብከቶችና ትምህርቶች",
       sectionSubtitle:
-        "ከፓስተር ዳንኤል መኮንንና ከፓስተሮቻችን የተሰጡ የቅርብ ጊዜና ክላሲክ መልእክቶች።",
+        "ከፓስተር ዳንኤል ጌታቸውና ከፓስተሮቻችን የተሰጡ የቅርብ ጊዜና ክላሲክ መልእክቶች።",
     },
     recentHighlights: {
       eyebrow: "ዜና",
