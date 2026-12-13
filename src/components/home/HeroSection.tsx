@@ -60,8 +60,7 @@ interface NetworkInformationLike {
 /**
  * Cinema-grade Media Hero: a local Ken Burns photo crossfade under a
  * self-hosted, muted 5-clip montage (`hero-montage.mp4` — see
- * `scripts/build-hero-montage.sh`, desktop/md+ only — see `allowVideo`
- * below), with an automatic ambient-YouTube fallback if the local clip
+ * `scripts/build-hero-montage.sh`), with an automatic ambient-YouTube fallback if the local clip
  * ever fails to load.
  *
  * Desktop (md+): one centered welcome — a quiet pill, a dignified
@@ -80,11 +79,11 @@ export function HeroSection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const [isWatchOpen, setIsWatchOpen] = useState(false);
   const [slideIndex, setSlideIndex] = useState(0);
-  const [mounted, setMounted] = useState(false);
   // Defaults closed (not open-then-closed) so the <video> below never
   // even mounts — and therefore never requests hero-montage.mp4 — on
   // a device the matchMedia check hasn't cleared yet.
   const [allowVideo, setAllowVideo] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [showYoutubeFallback, setShowYoutubeFallback] = useState(false);
   const [chapterIndex, setChapterIndex] = useState(0);
@@ -138,30 +137,21 @@ export function HeroSection({ locale }: { locale: Locale }) {
     return () => clearInterval(timer);
   }, []);
 
-  // The self-hosted montage (2.5MB) is a desktop-only background: the
-  // Ken Burns photo crossfade alone carries mobile, both to keep
-  // mobile's first load light and because autoplaying video rarely
-  // adds anything on a phone-sized hero anyway. Gated on viewport
-  // width (matches the `md` breakpoint used everywhere else for
-  // "desktop-only"), data-saver / slow connections, and
-  // `prefers-reduced-motion` (no autoplay at all under reduced motion
-  // — the static poster frame and Ken Burns crossfade, itself disabled
-  // under reduced motion in globals.css, are what's left).
+  // Keep the local video available at every viewport size. Respect
+  // data-saver / slow connections and prefers-reduced-motion so phones
+  // on constrained connections keep the instant photo background.
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
     const prefersLessData =
       connection?.saveData || connection?.effectiveType === "2g" || connection?.effectiveType === "slow-2g";
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isDesktopWidth = window.matchMedia("(min-width: 768px)").matches;
-    if (isDesktopWidth && !prefersLessData && !prefersReducedMotion) {
+    if (!prefersLessData && !prefersReducedMotion) {
       setAllowVideo(true);
     }
-    setMounted(true);
   }, []);
 
-  // Fade the local <video> in immediately once mounted (not gated behind
-  // a `canplaythrough` event, which may never fire for a cached/short
-  // clip) and force playback. React's hydration does not reliably sync
+  // Force playback. Keep the photo crossfade visible until the browser
+  // confirms the local video is actually playing. React's hydration does not reliably sync
   // the live `muted` DOM property from the server-rendered `muted`
   // attribute, so the browser's "autoplay requires muted" policy can
   // silently reject `.play()` even though `muted` is in the JSX —
@@ -205,7 +195,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
   // Once the self-hosted video is actually up and playing, it should
   // fully replace the Ken Burns photo crossfade underneath — not sit
   // blended on top of it.
-  const videoActive = allowVideo && !videoFailed && mounted;
+  const videoActive = allowVideo && !videoFailed && videoPlaying;
 
   const [headlineBefore, headlineAfter] = dict.hero.headline.split(dict.hero.headlineEmphasis);
 
@@ -267,15 +257,17 @@ export function HeroSection({ locale }: { locale: Locale }) {
             muted
             loop
             playsInline
-            preload="none"
+            preload="metadata"
             poster={HERO_VIDEO_POSTER}
+            onPlaying={() => setVideoPlaying(true)}
             onError={() => {
+              setVideoPlaying(false);
               setVideoFailed(true);
               setShowYoutubeFallback(true);
             }}
             className={cn(
               "absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-1000",
-              mounted ? "opacity-100" : "opacity-0"
+              videoPlaying ? "opacity-100" : "opacity-0"
             )}
           >
             <source src="/videos/hero-montage.mp4" type="video/mp4" />
