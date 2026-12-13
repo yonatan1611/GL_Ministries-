@@ -33,14 +33,14 @@ export function YoutubeChannelCards({ locale, className }: { locale: Locale; cla
           href={channel.subscribeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3 rounded-xl border border-navy-700 bg-navy-900 px-4 py-3 transition-colors hover:border-amber-500"
+          className="flex items-center gap-3 rounded-xl border border-navy-700 bg-navy-900 px-4 py-3 transition-colors hover:border-gold-500"
         >
           <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-navy-600">
             <MinistryImage src={channel.avatarUrl} alt="" fill sizes="40px" className="object-cover" />
           </span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-semibold text-white">{label}</span>
-            <span className="block truncate text-xs text-slate-400">{sublabel}</span>
+            <span className="block truncate text-xs text-ink-400">{sublabel}</span>
           </span>
         </a>
       ))}

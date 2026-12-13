@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Church, MapPin, PlayCircle, Users } from "lucide-react";
+import { Church, MapPin, PlayCircle } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
 import { MINISTRY_IMAGES, MINISTRY_VIDEO_IDS } from "@/data/social-media";
 import { getYoutubeAutoplayEmbedUrl } from "@/lib/youtube";
@@ -20,8 +20,8 @@ const WATCH_EMBED_URL = getYoutubeAutoplayEmbedUrl(MINISTRY_VIDEO_IDS.worshipCho
 
 /**
  * "Welcome to Gospel Light Alexandria, VA — Plan Your Visit" flagship
- * section: a Facebook/YouTube-sourced photo gallery on the left and the
- * Alexandria sanctuary's history + DMV community ministries on the
+ * section: a Facebook/YouTube-sourced photo gallery on the left and
+ * the Alexandria sanctuary's history + mission ministries on the
  * right, anchored at `#visit-dc` so the hero card's "Plan Your Visit"
  * link and the locations directory can both jump straight to it.
  */
@@ -72,7 +72,7 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
           </button>
         </div>
 
-        {/* Right: D.C. sanctuary details & DMV community ministries */}
+        {/* Right: Alexandria sanctuary details & mission ministries */}
         <div>
           <p className="font-nav text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
             {dict.dcSpotlight.eyebrow}
@@ -86,12 +86,11 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
                 dict.dcSpotlight.pillarWorship,
                 dict.dcSpotlight.pillarTeaching,
                 dict.dcSpotlight.pillarPrayer,
-                dict.dcSpotlight.pillarChurchPlanting,
               ]}
               rotationInterval={3200}
             />
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-600 sm:text-base">
             {dict.dcSpotlight.historyParagraph}
           </p>
 
@@ -100,11 +99,6 @@ export function WashingtonDcSpotlightSection({ locale }: { locale: Locale }) {
               <MapPin className="h-5 w-5 text-amber-600" aria-hidden="true" />
               <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoSanctuaryTitle}</p>
               <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoSanctuaryBody}</p>
-            </SpotlightCard>
-            <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
-              <Users className="h-5 w-5 text-amber-600" aria-hidden="true" />
-              <p className="mt-2 text-sm font-semibold text-navy-900">{dict.dcSpotlight.infoCellGroupsTitle}</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-500">{dict.dcSpotlight.infoCellGroupsBody}</p>
             </SpotlightCard>
             <SpotlightCard spotlightColor="rgba(37, 99, 235, 0.22)" className="rounded-xl border border-slate-200 p-4">
               <Church className="h-5 w-5 text-amber-600" aria-hidden="true" />

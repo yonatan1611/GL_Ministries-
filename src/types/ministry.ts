@@ -96,7 +96,6 @@ export interface Book {
   authorEn: string;
   authorAm: string;
   priceUsdPrint: number;
-  priceUsdPdf: number;
   pages: number;
   isbn: string;
   synopsisEn: string;

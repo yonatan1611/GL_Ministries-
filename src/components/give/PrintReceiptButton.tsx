@@ -10,7 +10,7 @@ export function PrintReceiptButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.print()}
-      className="flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 print:hidden"
+      className="flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 print:hidden"
     >
       <Printer className="h-4 w-4" aria-hidden="true" />
       {label}

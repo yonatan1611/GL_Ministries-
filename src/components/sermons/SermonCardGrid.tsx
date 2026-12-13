@@ -25,7 +25,7 @@ export function SermonCardGrid({ locale, sermons, activeSermonId, onSelectSermon
 
   if (sermons.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
+      <p className="rounded-2xl border border-dashed border-ink-300 p-10 text-center text-sm text-ink-500">
         {dict.sermonsPage.showingCountTemplate.replace("{count}", "0").replace("{total}", "0")}
       </p>
     );
@@ -45,7 +45,7 @@ export function SermonCardGrid({ locale, sermons, activeSermonId, onSelectSermon
             spotlightColor="rgba(37, 99, 235, 0.22)"
             className={cn(
               "flex flex-col overflow-hidden rounded-2xl border shadow-sm transition-colors",
-              isActive ? "border-amber-500 bg-amber-50/30" : "border-slate-200 bg-white"
+              isActive ? "border-gold-500 bg-gold-50/30" : "border-ink-200 bg-white"
             )}
           >
             <button
@@ -62,7 +62,7 @@ export function SermonCardGrid({ locale, sermons, activeSermonId, onSelectSermon
                 className="object-cover transition-transform group-hover:scale-105"
               />
               <span className="absolute inset-0 flex items-center justify-center bg-navy-950/20 transition-colors group-hover:bg-navy-950/35">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-600/90 text-white shadow-lg">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-600/90 text-white shadow-lg">
                   <Play className="h-5 w-5 translate-x-0.5" aria-hidden="true" fill="currentColor" />
                 </span>
               </span>
@@ -73,26 +73,26 @@ export function SermonCardGrid({ locale, sermons, activeSermonId, onSelectSermon
                 <span className="rounded-full bg-navy-100 px-3 py-1 text-xs font-semibold text-navy-800">
                   {dict.sermonsPage.topics[sermon.topic]}
                 </span>
-                <span className="text-xs font-medium text-slate-500">{sermon.yearLabel}</span>
+                <span className="text-xs font-medium text-ink-500">{sermon.yearLabel}</span>
               </div>
 
               <h3 className="mt-3 font-display text-base font-bold text-navy-900">{primaryTitle}</h3>
-              <p className="text-xs text-slate-500">{secondaryTitle}</p>
+              <p className="text-xs text-ink-500">{secondaryTitle}</p>
 
-              {scripture && <p className="mt-2 text-xs font-medium text-amber-700">{scripture}</p>}
+              {scripture && <p className="mt-2 text-xs font-medium text-gold-700">{scripture}</p>}
 
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-600">
                 {locale === "am" ? sermon.summaryAm : sermon.summaryEn}
               </p>
 
               {(sermon.duration || sermon.audioSizeMb) && (
-                <p className="mt-3 text-xs text-slate-500">
+                <p className="mt-3 text-xs text-ink-500">
                   {sermon.duration}
                   {sermon.duration && sermon.audioSizeMb ? " • " : ""}
                   {sermon.audioSizeMb ? `${sermon.audioSizeMb} MB MP3` : ""}
                 </p>
               )}
-              <p className="mt-1 text-xs font-medium text-slate-700">
+              <p className="mt-1 text-xs font-medium text-ink-700">
                 {locale === "am" ? sermon.speakerAm : sermon.speakerEn}
               </p>
 
@@ -104,8 +104,8 @@ export function SermonCardGrid({ locale, sermons, activeSermonId, onSelectSermon
                   className={cn(
                     "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold",
                     isActive
-                      ? "cursor-default bg-amber-100 text-amber-800"
-                      : "bg-amber-600 text-white hover:bg-amber-700"
+                      ? "cursor-default bg-gold-100 text-gold-800"
+                      : "bg-gold-600 text-white hover:bg-gold-700"
                   )}
                 >
                   <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -116,7 +116,7 @@ export function SermonCardGrid({ locale, sermons, activeSermonId, onSelectSermon
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={dict.sermonsPage.watchYoutube}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink-300 text-ink-600 hover:bg-ivory-50"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -125,7 +125,7 @@ export function SermonCardGrid({ locale, sermons, activeSermonId, onSelectSermon
                     href={sermon.audioMp3Url}
                     download
                     aria-label={dict.sermonsPage.downloadAudioTemplate.replace("{size}", String(sermon.audioSizeMb ?? 0))}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink-300 text-ink-600 hover:bg-ivory-50"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
                   </a>

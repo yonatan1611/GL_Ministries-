@@ -137,7 +137,7 @@ export interface BookPdfContext {
  *
  * This is an order confirmation / digital certificate, not the book's
  * full manuscript — we don't hold the actual publisher files for
- * Apostle Daniel Makonnen's titles, so generating invented "book
+ * Pastor Daniel Makonnen's titles, so generating invented "book
  * content" under his name would misrepresent authored work that isn't
  * ours to fabricate. The honest, useful artifact is a real, working,
  * properly authorized download: this certificate plus GLM Press's

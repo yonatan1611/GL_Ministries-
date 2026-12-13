@@ -140,7 +140,7 @@ export function AdminPortalClient({
 
         <form
           onSubmit={handleLogin}
-          className="relative w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 shadow-2xl sm:p-10"
+          className="relative w-full max-w-sm rounded-2xl border border-ink-200 bg-white p-8 shadow-2xl sm:p-10"
         >
           <div className="flex flex-col items-center text-center">
             <Image
@@ -148,25 +148,25 @@ export function AdminPortalClient({
               alt=""
               width={64}
               height={64}
-              className="h-16 w-16 rounded-full object-cover shadow-md ring-2 ring-slate-100"
+              className="h-16 w-16 rounded-full object-cover shadow-md ring-2 ring-ink-100"
             />
             <span className="mt-3 font-crest text-sm font-bold tracking-[0.15em] text-navy-900">
               GOSPEL LIGHT
             </span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-amber-700">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold-700">
               MINISTRIES INTERNATIONAL
             </span>
           </div>
 
-          <div className="my-6 h-px bg-slate-200" />
+          <div className="my-6 h-px bg-ink-200" />
 
           <div className="flex items-center justify-center gap-2 text-navy-900">
-            <LockKeyhole className="h-4 w-4 text-amber-600" aria-hidden="true" />
+            <LockKeyhole className="h-4 w-4 text-gold-600" aria-hidden="true" />
             <h1 className="font-display text-lg font-bold">{dict.admin.loginTitle}</h1>
           </div>
-          <p className="mt-2 text-center text-sm text-slate-600">{dict.admin.loginSubtitle}</p>
+          <p className="mt-2 text-center text-sm text-ink-600">{dict.admin.loginSubtitle}</p>
 
-          <label htmlFor="admin-passcode" className="mb-1 mt-6 block text-xs font-medium text-slate-600">
+          <label htmlFor="admin-passcode" className="mb-1 mt-6 block text-xs font-medium text-ink-600">
             {dict.admin.passcodeLabel}
           </label>
           <div className="relative">
@@ -177,13 +177,13 @@ export function AdminPortalClient({
               autoFocus
               value={passcode}
               onChange={(e) => setPasscode(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-10 text-sm transition focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/10"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2.5 pr-10 text-sm transition focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/10"
             />
             <button
               type="button"
               onClick={() => setShowPasscode((visible) => !visible)}
               aria-label={showPasscode ? dict.admin.hidePasscodeAria : dict.admin.showPasscodeAria}
-              className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 transition hover:text-slate-600"
+              className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-ink-400 transition hover:text-ink-600"
             >
               {showPasscode ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -205,7 +205,7 @@ export function AdminPortalClient({
 
           <a
             href={`mailto:${CONTACT_EMAILS.addis}`}
-            className="mt-6 flex items-center justify-center gap-1.5 text-xs text-slate-500 transition hover:text-slate-700"
+            className="mt-6 flex items-center justify-center gap-1.5 text-xs text-ink-500 transition hover:text-ink-700"
           >
             <Mail className="h-3.5 w-3.5" aria-hidden="true" />
             {dict.admin.loginHelpText}
@@ -217,8 +217,8 @@ export function AdminPortalClient({
 
   if (!snapshot) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-slate-50">
-        <p className="text-sm text-slate-500">{dict.admin.loadingLabel}</p>
+      <main className="flex min-h-screen items-center justify-center bg-ivory-50">
+        <p className="text-sm text-ink-500">{dict.admin.loadingLabel}</p>
       </main>
     );
   }

@@ -4,7 +4,6 @@ import { getDictionary } from "@/data/i18n";
 import { isSupportedLocale, type Locale } from "@/lib/utils";
 import type { LocalePageProps } from "@/types/ministry";
 import { BookStoreClient } from "@/components/books/BookStoreClient";
-import { BlurText } from "@/components/react-bits/BlurText";
 import { listBooks } from "@/lib/db";
 
 // Reads the live book catalog on every render — force dynamic
@@ -14,8 +13,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
   const { locale } = await params;
-  const loc: Locale = isSupportedLocale(locale) ? locale : "en";
-  const dict = getDictionary(loc);
+  if (!isSupportedLocale(locale)) notFound();
+  const dict = getDictionary("am");
   return {
     title: dict.booksPage.pageTitle,
     description: dict.booksPage.pageSubtitle,
@@ -32,14 +31,14 @@ export default async function BooksPage({ params }: LocalePageProps) {
   const { locale } = await params;
   if (!isSupportedLocale(locale)) notFound();
 
-  const dict = getDictionary(locale);
+  const dict = getDictionary("am");
   const books = await listBooks();
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main lang="am" className="min-h-screen bg-ivory-50 pt-[68px]">
       <div className="bg-navy-800 px-4 py-14 text-center sm:px-6 lg:px-8">
         <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
-          <BlurText text={dict.booksPage.pageTitle} animateBy="words" direction="top" delay={80} as="span" />
+          {dict.booksPage.pageTitle}
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-navy-100 sm:text-base">
           {dict.booksPage.pageSubtitle}
@@ -47,7 +46,7 @@ export default async function BooksPage({ params }: LocalePageProps) {
       </div>
 
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-        <BookStoreClient locale={locale} books={books} />
+        <BookStoreClient locale="am" books={books} />
       </div>
     </main>
   );

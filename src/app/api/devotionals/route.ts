@@ -52,8 +52,8 @@ export async function POST(request: Request) {
       verseTextAm: validated.data.verseTextAm ?? "",
       reflectionAm: validated.data.reflectionAm ?? "",
       prayerDeclarationAm: validated.data.prayerDeclarationAm ?? "",
-      authorEn: validated.data.authorEn || "Apostle Daniel Makonnen",
-      authorAm: validated.data.authorAm || "ሐዋሪያው ዳንኤል መኮንን",
+      authorEn: validated.data.authorEn || "Pastor Daniel Makonnen",
+      authorAm: validated.data.authorAm || "ፓስተር ዳንኤል መኮንን",
       isFeaturedToday: Boolean(validated.data.isFeaturedToday),
     });
     return NextResponse.json({ success: true, message: "Devotional published.", data: devotional }, { status: 200 });

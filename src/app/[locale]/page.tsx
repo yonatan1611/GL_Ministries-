@@ -4,32 +4,32 @@ import { listDevotionals, listNewsUpdates, listSermons } from "@/lib/db";
 import { HeroSection } from "@/components/home/HeroSection";
 import { SalvationBanner } from "@/components/home/SalvationBanner";
 import { WashingtonDcSpotlightSection } from "@/components/home/WashingtonDcSpotlightSection";
-import { RecentHighlightsAndTeachings } from "@/components/home/RecentHighlightsAndTeachings";
-import { MonthlyResourceOffer } from "@/components/home/MonthlyResourceOffer";
+import { WatchSection } from "@/components/home/WatchSection";
 import { HistoricVisitationSection } from "@/components/home/HistoricVisitationSection";
-import { GlobalPrayerArmyAndScripture } from "@/components/home/GlobalPrayerArmyAndScripture";
-import { StayConnectedSignupSection } from "@/components/home/StayConnectedSignupSection";
-import { DiscoverProductsBanner } from "@/components/home/DiscoverProductsBanner";
+import { GetInvolvedSection } from "@/components/home/GetInvolvedSection";
+import { MonthlyResourceOffer } from "@/components/home/MonthlyResourceOffer";
 import { UpcomingEventsSection } from "@/components/home/UpcomingEventsSection";
+import { NewsSection } from "@/components/home/NewsSection";
+import { DevotionalTeaser } from "@/components/home/DevotionalTeaser";
+import { PrayerCta } from "@/components/home/PrayerCta";
+import { StayConnectedSignupSection } from "@/components/home/StayConnectedSignupSection";
 import { ScriptureDividerBanner } from "@/components/home/ScriptureDividerBanner";
 import { AnimatedContent } from "@/components/react-bits/AnimatedContent";
 
-// MonthlyResourceOffer/DiscoverProductsBanner read the live book catalog
-// (src/lib/db.ts, backed by Neon Postgres) on every render — force
-// dynamic rendering so Next.js never tries to statically prerender this
-// page at build time, which would both bake in stale data and require
-// a real DATABASE_URL to be reachable during the build itself.
+// Several sections read the live catalog (src/lib/db.ts, backed by
+// Neon Postgres) on every render — force dynamic rendering so Next.js
+// never tries to statically prerender this page at build time, which
+// would both bake in stale data and require a real DATABASE_URL to be
+// reachable during the build itself.
 export const dynamic = "force-dynamic";
 
 /**
- * Homepage, sequenced to replicate bennyhinn.org's exact top-to-bottom
- * conversion flow: a cinematic media hero, the Salvation callout, the
- * Washington, D.C. flagship spotlight, a Recent Updates / Latest
- * Teachings split, the Monthly Resource Offer, the Historic Divine
- * Visitation storytelling banner, the Global Prayer Army & Today's Key
- * Scripture panel, the Stay Connected signup, the Discover Products
- * banner, Upcoming Events & ministry action cards, and the Acts 5:42
- * Scripture divider just above the footer.
+ * Homepage, sequenced as one calm top-to-bottom story: Hero, Salvation,
+ * Plan Your Visit, Watch, the Ethiopia Story, Get Involved + Give,
+ * Events, News, a Devotional teaser, a Prayer CTA, Newsletter, and a
+ * closing Scripture. The full devotional rotation and the book store
+ * still live on their own pages, reachable from the header, footer, or
+ * a teaser here.
  */
 export default async function LocaleHomePage({
   params,
@@ -49,7 +49,7 @@ export default async function LocaleHomePage({
   ]);
 
   return (
-    <main className="min-h-screen bg-slate-50 pb-[calc(56px+env(safe-area-inset-bottom))] lg:pb-0">
+    <main className="min-h-screen bg-ivory-50 pb-[calc(56px+env(safe-area-inset-bottom))] lg:pb-0">
       <HeroSection locale={locale} />
       <AnimatedContent>
         <SalvationBanner locale={locale} />
@@ -58,25 +58,28 @@ export default async function LocaleHomePage({
         <WashingtonDcSpotlightSection locale={locale} />
       </AnimatedContent>
       <AnimatedContent>
-        <RecentHighlightsAndTeachings locale={locale} initialUpdates={newsUpdates} initialSermons={sermons} />
-      </AnimatedContent>
-      <AnimatedContent>
-        <MonthlyResourceOffer locale={locale} />
+        <WatchSection locale={locale} initialSermons={sermons} />
       </AnimatedContent>
       <AnimatedContent>
         <HistoricVisitationSection locale={locale} />
       </AnimatedContent>
       <AnimatedContent>
-        <GlobalPrayerArmyAndScripture locale={locale} initialDevotionals={devotionals} />
-      </AnimatedContent>
-      <AnimatedContent>
-        <StayConnectedSignupSection locale={locale} />
-      </AnimatedContent>
-      <AnimatedContent>
-        <DiscoverProductsBanner locale={locale} />
+        <GetInvolvedSection locale={locale} monthlyOffer={<MonthlyResourceOffer locale={locale} />} />
       </AnimatedContent>
       <AnimatedContent>
         <UpcomingEventsSection locale={locale} />
+      </AnimatedContent>
+      <AnimatedContent>
+        <NewsSection locale={locale} initialUpdates={newsUpdates} />
+      </AnimatedContent>
+      <AnimatedContent>
+        <DevotionalTeaser locale={locale} devotionals={devotionals} />
+      </AnimatedContent>
+      <AnimatedContent>
+        <PrayerCta locale={locale} />
+      </AnimatedContent>
+      <AnimatedContent>
+        <StayConnectedSignupSection locale={locale} />
       </AnimatedContent>
       <AnimatedContent>
         <ScriptureDividerBanner locale={locale} />

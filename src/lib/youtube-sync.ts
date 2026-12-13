@@ -95,11 +95,17 @@ function parseAtomFeed(xml: string, channelSource: Sermon["channelSource"]): You
 
 /** Fetches one channel's public RSS feed — no API key needed, capped
  *  at the 15 most recent uploads (YouTube's own feed limit). */
-async function fetchChannelFeedEntries(channel: SyncChannelConfig): Promise<YoutubeFeedEntry[]> {
+async function fetchChannelFeedEntries(
+  channel: SyncChannelConfig,
+  forceFresh = false
+): Promise<YoutubeFeedEntry[]> {
   try {
     const response = await fetch(channel.rssFeedUrl, {
-      next: { revalidate: 1800 },
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; GLMinistriesSync/1.0)" },
+      ...(forceFresh ? { cache: "no-store" as const } : { next: { revalidate: 60 } }),
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; GLMinistriesSync/1.0)",
+        ...(forceFresh ? { "Cache-Control": "no-cache" } : {}),
+      },
     });
     if (!response.ok) return [];
     return parseAtomFeed(await response.text(), channel.channelSource);
@@ -138,7 +144,7 @@ async function fetchUploadsViaApi(apiKey: string, channel: SyncChannelConfig): P
     url.searchParams.set("key", apiKey);
     if (pageToken) url.searchParams.set("pageToken", pageToken);
 
-    const response = await fetch(url.toString(), { next: { revalidate: 1800 } });
+    const response = await fetch(url.toString(), { next: { revalidate: 300 } });
     if (!response.ok) break;
     const data = (await response.json()) as YoutubePlaylistItemsResponse;
 
@@ -158,6 +164,72 @@ async function fetchUploadsViaApi(apiKey: string, channel: SyncChannelConfig): P
   } while (pageToken);
 
   return entries;
+}
+
+async function fetchLatestUploadViaApi(
+  apiKey: string,
+  channel: SyncChannelConfig
+): Promise<YoutubeFeedEntry | null> {
+  try {
+    const url = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
+    url.searchParams.set("part", "snippet");
+    url.searchParams.set("playlistId", `UU${channel.id.slice(2)}`);
+    url.searchParams.set("maxResults", "1");
+    url.searchParams.set("key", apiKey);
+
+    const response = await fetch(url.toString(), { cache: "no-store" });
+    if (!response.ok) return null;
+    const data = (await response.json()) as YoutubePlaylistItemsResponse;
+    const snippet = data.items?.[0]?.snippet;
+    const videoId = snippet?.resourceId?.videoId;
+    if (!videoId || !snippet?.title) return null;
+
+    return {
+      videoId,
+      title: snippet.title,
+      publishedAt: snippet.publishedAt ?? new Date().toISOString(),
+      thumbnailUrl:
+        snippet.thumbnails?.high?.url ??
+        snippet.thumbnails?.default?.url ??
+        getYoutubeThumbnailUrl(videoId),
+      description: snippet.description,
+      channelSource: channel.channelSource,
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchRecentUploadsViaApi(
+  apiKey: string,
+  channel: SyncChannelConfig,
+  limit: number
+): Promise<YoutubeFeedEntry[]> {
+  try {
+    const url = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
+    url.searchParams.set("part", "snippet");
+    url.searchParams.set("playlistId", `UU${channel.id.slice(2)}`);
+    url.searchParams.set("maxResults", String(Math.max(1, Math.min(limit, 15))));
+    url.searchParams.set("key", apiKey);
+    const response = await fetch(url.toString(), { next: { revalidate: 300 } });
+    if (!response.ok) return [];
+    const data = (await response.json()) as YoutubePlaylistItemsResponse;
+    return (data.items ?? []).flatMap((item) => {
+      const snippet = item.snippet;
+      const videoId = snippet?.resourceId?.videoId;
+      if (!videoId || !snippet?.title) return [];
+      return [{
+        videoId,
+        title: snippet.title,
+        publishedAt: snippet.publishedAt ?? new Date().toISOString(),
+        thumbnailUrl: snippet.thumbnails?.high?.url ?? getYoutubeThumbnailUrl(videoId),
+        description: snippet.description,
+        channelSource: channel.channelSource,
+      }];
+    });
+  } catch {
+    return [];
+  }
 }
 
 export interface SyncedYoutubeFeed {
@@ -197,6 +269,39 @@ export async function getSyncedYoutubeFeed(): Promise<SyncedYoutubeFeed> {
     source: apiKey ? "api" : "rss",
     fetchedAt: new Date().toISOString(),
   };
+}
+
+/** Reads the current latest upload for one official channel directly
+ *  from YouTube's lightweight public RSS feed. */
+export async function getLatestYoutubeUpload(
+  channelSource: Sermon["channelSource"]
+): Promise<YoutubeFeedEntry | null> {
+  const channel = SYNC_CHANNELS.find((candidate) => candidate.channelSource === channelSource);
+  if (!channel) return null;
+  if (env.YOUTUBE_API_KEY) {
+    const latestFromApi = await fetchLatestUploadViaApi(env.YOUTUBE_API_KEY, channel);
+    if (latestFromApi) return latestFromApi;
+  }
+  const entries = await fetchChannelFeedEntries(channel, true);
+  return (
+    entries.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0] ?? null
+  );
+}
+
+/** Reads several recent uploads from one official channel. Uses the
+ *  YouTube Data API when configured and its public RSS feed otherwise. */
+export async function getLatestYoutubeUploads(
+  channelSource: Sermon["channelSource"],
+  limit = 8
+): Promise<YoutubeFeedEntry[]> {
+  const channel = SYNC_CHANNELS.find((candidate) => candidate.channelSource === channelSource);
+  if (!channel) return [];
+  const uploads = env.YOUTUBE_API_KEY
+    ? await fetchRecentUploadsViaApi(env.YOUTUBE_API_KEY, channel, limit)
+    : await fetchChannelFeedEntries(channel, true);
+  return uploads
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+    .slice(0, Math.max(1, Math.min(limit, 15)));
 }
 
 // ---------------------------------------------------------------------------

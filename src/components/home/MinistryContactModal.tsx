@@ -139,11 +139,11 @@ export function MinistryContactModal({
           <h3 className="font-display text-lg font-bold text-navy-900">
             {dict.contactModal.confirmTitle}
           </h3>
-          <p className="text-sm text-slate-600">{dict.contactModal.confirmBody}</p>
+          <p className="text-sm text-ink-600">{dict.contactModal.confirmBody}</p>
           <button
             type="button"
             onClick={handleClose}
-            className="mt-3 w-full rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+            className="mt-3 w-full rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700"
           >
             {dict.buttons.close}
           </button>
@@ -151,7 +151,7 @@ export function MinistryContactModal({
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <div>
-            <label htmlFor="contact-name" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="contact-name" className="mb-1 block text-xs font-medium text-ink-600">
               {dict.forms.fullName}
             </label>
             <input
@@ -162,14 +162,14 @@ export function MinistryContactModal({
               onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
               className={cn(
                 "w-full rounded-lg border px-3 py-2 text-sm",
-                errors.fullName ? "border-red-500" : "border-slate-300"
+                errors.fullName ? "border-red-500" : "border-ink-300"
               )}
             />
             {errors.fullName && <p className="mt-1 text-xs text-red-600">{errors.fullName}</p>}
           </div>
 
           <div>
-            <label htmlFor="contact-email" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="contact-email" className="mb-1 block text-xs font-medium text-ink-600">
               {dict.forms.email}
             </label>
             <input
@@ -180,14 +180,14 @@ export function MinistryContactModal({
               onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
               className={cn(
                 "w-full rounded-lg border px-3 py-2 text-sm",
-                errors.email ? "border-red-500" : "border-slate-300"
+                errors.email ? "border-red-500" : "border-ink-300"
               )}
             />
             {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
           </div>
 
           <div>
-            <label htmlFor="contact-phone" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="contact-phone" className="mb-1 block text-xs font-medium text-ink-600">
               {dict.forms.phone}
             </label>
             <input
@@ -199,14 +199,14 @@ export function MinistryContactModal({
               onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
               className={cn(
                 "w-full rounded-lg border px-3 py-2 text-sm",
-                errors.phone ? "border-red-500" : "border-slate-300"
+                errors.phone ? "border-red-500" : "border-ink-300"
               )}
             />
             {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
           </div>
 
           <div>
-            <span className="mb-1 block text-xs font-medium text-slate-600">
+            <span className="mb-1 block text-xs font-medium text-ink-600">
               {dict.contactModal.officeLabel}
             </span>
             <div className="flex gap-2">
@@ -219,8 +219,8 @@ export function MinistryContactModal({
                   className={cn(
                     "flex-1 rounded-lg border px-3 py-2 text-xs font-medium",
                     form.targetOffice === office
-                      ? "border-amber-600 bg-amber-50 text-amber-800"
-                      : "border-slate-300 text-slate-600 hover:bg-slate-50"
+                      ? "border-gold-600 bg-gold-50 text-gold-800"
+                      : "border-ink-300 text-ink-600 hover:bg-ivory-50"
                   )}
                 >
                   {office === "addis@glministries.org"
@@ -232,7 +232,7 @@ export function MinistryContactModal({
           </div>
 
           <div>
-            <label htmlFor="contact-message" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="contact-message" className="mb-1 block text-xs font-medium text-ink-600">
               {dict.forms.message}
             </label>
             <textarea
@@ -242,7 +242,7 @@ export function MinistryContactModal({
               onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
               className={cn(
                 "w-full rounded-lg border px-3 py-2 text-sm",
-                errors.message ? "border-red-500" : "border-slate-300"
+                errors.message ? "border-red-500" : "border-ink-300"
               )}
             />
             {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
@@ -251,7 +251,7 @@ export function MinistryContactModal({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+            className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {dict.buttons.submit}

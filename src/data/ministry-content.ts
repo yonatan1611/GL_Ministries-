@@ -9,7 +9,7 @@ import { CONTACT_EMAILS, CONTACT_PHONES } from "@/lib/env";
  * Replaces several legacy WordPress defects: broken sermon embeds and an
  * unconfigured search plugin (`page_id=28288`), four untitled "Buy"
  * buttons with no descriptions (`page_id=28327`), an empty stub page for
- * Senior Pastor Aberham Bedasso (`page_id=28597`), misspellings
+ * Senior Pastor Aberham Getachew (`page_id=28597`), misspellings
  * ("Apostel", "Makonen", "comunisim", "edifiying", "familly"), and the
  * homepage's frozen August 21–23, 2020 ("የተሃድሶ በረከቶች") conference banner.
  */
@@ -18,12 +18,12 @@ import { CONTACT_EMAILS, CONTACT_PHONES } from "@/lib/env";
 // A. Sermons
 // ---------------------------------------------------------------------------
 
-const APOSTLE_DANIEL_EN = "Apostle Daniel Makonnen";
-const APOSTLE_DANIEL_AM = "ሐዋሪያው ዳንኤል መኮንን";
+const APOSTLE_DANIEL_EN = "Pastor Daniel Makonnen";
+const APOSTLE_DANIEL_AM = "ፓስተር ዳንኤል መኮንን";
 const PASTOR_ERMIAS_EN = "Pastor Ermias Girma";
 const PASTOR_ERMIAS_AM = "ፓ/ር ኤርሚያስ ግርማ";
-const DC_PASTORAL_TEAM_EN = "Apostle Daniel Makonnen & DC Pastoral Team";
-const DC_PASTORAL_TEAM_AM = "ሐዋሪያው ዳንኤል መኮንን እና የዲሲ አገልጋዮች ቡድን";
+const DC_PASTORAL_TEAM_EN = "Pastor Daniel Makonnen & DC Pastoral Team";
+const DC_PASTORAL_TEAM_AM = "ፓስተር ዳንኤል መኮንን እና የዲሲ አገልጋዮች ቡድን";
 
 /**
  * Real sermon/teaching catalog from Gospel Light Ministries
@@ -58,7 +58,7 @@ export const SERMONS: Sermon[] = [
     slug: "pastoral-time-part-4-born-of-the-spirit",
     titleAm:
       "አማኞች በአዲስ ቋንቋ መናገራቸው በመንፈስ ቅዱስ የመጠመቃቸው ምልክት ነው | የእረኝነት ጊዜ ከፓ/ር ዳንኤል መኮንን ጋር | ክፍል 4",
-    titleEn: "Pastoral Time with Apostle Daniel Makonnen — Part 4: Speaking in Tongues as a Sign of Spirit Baptism",
+    titleEn: "Pastoral Time with Pastor Daniel Makonnen — Part 4: Speaking in Tongues as a Sign of Spirit Baptism",
     speakerEn: APOSTLE_DANIEL_EN,
     speakerAm: APOSTLE_DANIEL_AM,
     topic: "Discipleship",
@@ -66,9 +66,9 @@ export const SERMONS: Sermon[] = [
     youtubeId: "-ilsw36Mh8E",
     channelSource: "ETHIOPIA",
     summaryEn:
-      "Part four of Apostle Daniel Makonnen's ongoing Pastoral Time teaching series, addressing believers speaking in tongues as a sign of being baptized in the Holy Spirit.",
+      "Part four of Pastor Daniel Makonnen's ongoing Pastoral Time teaching series, addressing believers speaking in tongues as a sign of being baptized in the Holy Spirit.",
     summaryAm:
-      "ከሐዋሪያው ዳንኤል መኮንን ጋር ከሚቀርበው የእረኝነት ጊዜ ተከታታይ ትምህርት አራተኛ ክፍል፤ አማኞች በአዲስ ቋንቋ መናገራቸው በመንፈስ ቅዱስ ስለመጠመቃቸው ምልክት ይናገራል።",
+      "ከፓስተር ዳንኤል መኮንን ጋር ከሚቀርበው የእረኝነት ጊዜ ተከታታይ ትምህርት አራተኛ ክፍል፤ አማኞች በአዲስ ቋንቋ መናገራቸው በመንፈስ ቅዱስ ስለመጠመቃቸው ምልክት ይናገራል።",
     featured: true,
   },
   {
@@ -82,7 +82,7 @@ export const SERMONS: Sermon[] = [
     yearLabel: "Pastoral Time Series",
     youtubeId: "oLx8cvN83w4",
     channelSource: "ETHIOPIA",
-    summaryEn: "How the Word of God forms and sustains the believer's daily life, from Apostle Daniel Makonnen's Pastoral Time series.",
+    summaryEn: "How the Word of God forms and sustains the believer's daily life, from Pastor Daniel Makonnen's Pastoral Time series.",
     summaryAm: "የእግዚአብሔር ቃል በአማኝ የዕለት ተዕለት ሕይወት ውስጥ ያለውን ቦታ የሚዳስስ፣ ከፓ/ር ዳንኤል መኮንን የእረኝነት ጊዜ ተከታታይ ትምህርት።",
   },
   {
@@ -96,21 +96,21 @@ export const SERMONS: Sermon[] = [
     yearLabel: "Pastoral Time Series",
     youtubeId: "IspYtE3w0tk",
     channelSource: "ETHIOPIA",
-    summaryEn: "Apostle Daniel Makonnen unpacks what it truly means, biblically, to be born of the Holy Spirit.",
+    summaryEn: "Pastor Daniel Makonnen unpacks what it truly means, biblically, to be born of the Holy Spirit.",
     summaryAm: "ከመንፈስ ቅዱስ መወለድ በመጽሐፍ ቅዱስ መሠረት በእርግጥ ምን ማለት እንደሆነ ፓ/ር ዳንኤል መኮንን ያብራራል።",
   },
   {
     id: "s4",
     slug: "pastoral-time-spiritual-counsel",
     titleAm: "የእረኝነት ጊዜ ከፓ/ር ዳንኤል መኮንን ጋር — መንፈሳዊ ምክር",
-    titleEn: "Pastoral Time & Spiritual Counsel with Apostle Daniel Makonnen",
+    titleEn: "Pastoral Time & Spiritual Counsel with Pastor Daniel Makonnen",
     speakerEn: APOSTLE_DANIEL_EN,
     speakerAm: APOSTLE_DANIEL_AM,
     topic: "Discipleship",
     yearLabel: "Pastoral Time Series",
     youtubeId: "R4naM2zWOOU",
     channelSource: "ETHIOPIA",
-    summaryEn: "Pastoral counsel and discipleship guidance from Apostle Daniel Makonnen's Pastoral Time series.",
+    summaryEn: "Pastoral counsel and discipleship guidance from Pastor Daniel Makonnen's Pastoral Time series.",
     summaryAm: "ከፓ/ር ዳንኤል መኮንን የእረኝነት ጊዜ ተከታታይ ትምህርት የሚቀርብ መንፈሳዊ ምክር።",
   },
   {
@@ -124,7 +124,7 @@ export const SERMONS: Sermon[] = [
     yearLabel: "October 2026",
     youtubeId: "ouZLcHq0v1I",
     channelSource: "ETHIOPIA",
-    summaryEn: "As the world and times change, Apostle Daniel Makonnen points believers to the unchanging character of God.",
+    summaryEn: "As the world and times change, Pastor Daniel Makonnen points believers to the unchanging character of God.",
     summaryAm: "ዓለምና ዘመን ቢለወጡም የማይለወጠውን የእግዚአብሔርን ባህሪ ፓ/ር ዳንኤል መኮንን ያስተምራል።",
     featured: true,
   },
@@ -167,7 +167,7 @@ export const SERMONS: Sermon[] = [
     yearLabel: "New Year Message",
     youtubeId: "fwWmoNDX_lA",
     channelSource: "ETHIOPIA",
-    summaryEn: "A New Year prophetic message from Apostle Daniel Makonnen on God's prepared banquet for His people.",
+    summaryEn: "A New Year prophetic message from Pastor Daniel Makonnen on God's prepared banquet for His people.",
     summaryAm: "እግዚአብሔር ለሕዝቡ ያዘጋጀውን ታላቅ ግብዣ የሚመለከት፣ ከፓ/ር ዳንኤል መኮንን የቀረበ የአዲስ ዓመት መልዕክት።",
   },
   {
@@ -181,7 +181,7 @@ export const SERMONS: Sermon[] = [
     yearLabel: "Classic Archive",
     youtubeId: "IcNuM0dC4nk",
     channelSource: "ETHIOPIA",
-    summaryEn: "A classic archive teaching from Apostle Daniel Makonnen on Christian growth as continual forward motion, not a stagnant life.",
+    summaryEn: "A classic archive teaching from Pastor Daniel Makonnen on Christian growth as continual forward motion, not a stagnant life.",
     summaryAm: "ክርስትና በአንድ ቦታ የመቆም ሳይሆን ተከታታይ የእድገት ሕይወት እንደሆነ የሚያስተምር የቀድሞ ትምህርት ማህደር።",
   },
   {
@@ -195,7 +195,7 @@ export const SERMONS: Sermon[] = [
     yearLabel: "Resurrection Vigil",
     youtubeId: "K9A36kwdog4",
     channelSource: "ETHIOPIA",
-    summaryEn: "A Resurrection Vigil message from Apostle Daniel Makonnen on the sacrifice God accepts.",
+    summaryEn: "A Resurrection Vigil message from Pastor Daniel Makonnen on the sacrifice God accepts.",
     summaryAm: "እግዚአብሔር ስለሚቀበለው መስዋዕት የሚያስተምር የትንሣኤ አዳር መልእክት ከፓ/ር ዳንኤል መኮንን።",
   },
   {
@@ -209,7 +209,7 @@ export const SERMONS: Sermon[] = [
     yearLabel: "1990 Classic Archive",
     youtubeId: "l8T0UXCy_Dg",
     channelSource: "ETHIOPIA",
-    summaryEn: "A foundational 1990 (1982 E.C.) archive teaching from Apostle Daniel Makonnen on God as a speaking God.",
+    summaryEn: "A foundational 1990 (1982 E.C.) archive teaching from Pastor Daniel Makonnen on God as a speaking God.",
     summaryAm: "እግዚአብሔር የሚናገር አምላክ መሆኑን የሚያስተምር ከ1982 ዓ.ም (1990 እ.አ.አ) የቀረበ የቀድሞ መሠረታዊ ትምህርት።",
   },
   {
@@ -223,7 +223,7 @@ export const SERMONS: Sermon[] = [
     yearLabel: "Revival Archive",
     youtubeId: "qSpzYYS4J4U",
     channelSource: "ETHIOPIA",
-    summaryEn: "Apostle Daniel Makonnen teaches that seeking God is a continual pursuit, not a one-time experience.",
+    summaryEn: "Pastor Daniel Makonnen teaches that seeking God is a continual pursuit, not a one-time experience.",
     summaryAm: "እግዚአብሔርን መፈለግ ቀጣይነት ያለው እንጂ የአንድ ጊዜ ልምምድ እንዳልሆነ ፓ/ር ዳንኤል መኮንን ያስተምራል።",
   },
   {
@@ -237,7 +237,7 @@ export const SERMONS: Sermon[] = [
     yearLabel: "1991 Classic Archive",
     youtubeId: "2rS_Mntcc2M",
     channelSource: "ETHIOPIA",
-    summaryEn: "A foundational 1991 (1983 E.C.) archive teaching from Apostle Daniel Makonnen on the gifts of the Holy Spirit.",
+    summaryEn: "A foundational 1991 (1983 E.C.) archive teaching from Pastor Daniel Makonnen on the gifts of the Holy Spirit.",
     summaryAm: "ስለ መንፈስ ቅዱስ ስጦታዎች የሚያስተምር ከ1983 ዓ.ም (1991 እ.አ.አ) የቀረበ መሠረታዊ ትምህርት።",
   },
   {
@@ -267,7 +267,7 @@ export const SERMONS: Sermon[] = [
     yearLabel: "YouTube Short",
     youtubeId: "K23fOLXYig8",
     channelSource: "ETHIOPIA",
-    summaryEn: "A short highlight from Apostle Daniel Makonnen on discernment in prophetic ministry.",
+    summaryEn: "A short highlight from Pastor Daniel Makonnen on discernment in prophetic ministry.",
     summaryAm: "ስለ ትንቢታዊ አገልግሎት መለየት የሚያስተምር አጭር ድንቅ ቅንጭብ ከፓ/ር ዳንኤል መኮንን።",
   },
   {
@@ -646,8 +646,8 @@ export const DAILY_DEVOTIONALS: DailyDevotional[] = [
       "Lord, tune my heart to Your voice above every other voice. Let me know You so intimately that I follow without hesitation, today and every day.",
     prayerDeclarationAm:
       "ጌታ ሆይ፣ ልቤን ከሌላ ድምጽ ሁሉ በላይ ለድምጽህ አስተካክል። ዛሬም ሆነ ዘወትር ያለ ማመንታት እንድከተልህ በቅርበት አውቅህ።",
-    authorEn: "Apostle Daniel Makonnen",
-    authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+    authorEn: "Pastor Daniel Makonnen",
+    authorAm: "ፓስተር ዳንኤል መኮንን",
   },
   {
     id: "devo-2-watchmen-wall",
@@ -670,8 +670,8 @@ export const DAILY_DEVOTIONALS: DailyDevotional[] = [
       "Lord, make me a faithful watchman over my family, my church, and my nation. I will not grow weary in prayer until Your purposes are established.",
     prayerDeclarationAm:
       "ጌታ ሆይ፣ ለቤተሰቤ፣ ለቤተክርስቲያኔና ለሀገሬ የታመነ ጉበኛ አድርገኝ። ፍቃድህ እስኪጸና ድረስ በጸሎት አልደክምም።",
-    authorEn: "Apostle Daniel Makonnen",
-    authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+    authorEn: "Pastor Daniel Makonnen",
+    authorAm: "ፓስተር ዳንኤል መኮንን",
   },
   {
     id: "devo-3-unchanging-covenant",
@@ -685,15 +685,15 @@ export const DAILY_DEVOTIONALS: DailyDevotional[] = [
     verseTextEn: "\"Jesus Christ is the same yesterday and today and forever.\"",
     verseTextAm: "\"ኢየሱስ ክርስቶስ ትናንትም ዛሬም እንዲሁም ለዘላለም አንድ ነው።\"",
     reflectionEn:
-      "Governments rise and fall, economies shift, and even the ministry's own surrounding culture has changed dramatically across four decades of revival work — yet the God who called Apostle Daniel Makonnen out of persecution in the 1970s is the same God who sustains this ministry today. Our confidence does not rest in circumstances but in the unchanging character of the One who keeps every covenant He has ever made.",
+      "Governments rise and fall, economies shift, and even the ministry's own surrounding culture has changed dramatically across four decades of revival work — yet the God who called Pastor Daniel Makonnen out of persecution in the 1970s is the same God who sustains this ministry today. Our confidence does not rest in circumstances but in the unchanging character of the One who keeps every covenant He has ever made.",
     reflectionAm:
-      "መንግሥታት ይነሳሉ ይወድቃሉ፣ ኢኮኖሚዎች ይለወጣሉ፣ በዚህ የአርባ ዓመታት የተሃድሶ አገልግሎት ዘመንም ባህላችን እጅጉን ተለውጧል — ነገር ግን ሐዋሪያው ዳንኤል መኮንንን ከ1970ዎቹ ስደት የጠራው አምላክ፣ ይህን አገልግሎት እስከ ዛሬ የሚያስጠብቀው አምላክ ያው ራሱ ነው። መተማመናችን በሁኔታዎች ላይ ሳይሆን ያደረገውን ቃል ኪዳን ሁሉ በሚጠብቀው የማይለወጠው የእርሱ ባህርይ ላይ ነው።",
+      "መንግሥታት ይነሳሉ ይወድቃሉ፣ ኢኮኖሚዎች ይለወጣሉ፣ በዚህ የአርባ ዓመታት የተሃድሶ አገልግሎት ዘመንም ባህላችን እጅጉን ተለውጧል — ነገር ግን ፓስተር ዳንኤል መኮንንን ከ1970ዎቹ ስደት የጠራው አምላክ፣ ይህን አገልግሎት እስከ ዛሬ የሚያስጠብቀው አምላክ ያው ራሱ ነው። መተማመናችን በሁኔታዎች ላይ ሳይሆን ያደረገውን ቃል ኪዳን ሁሉ በሚጠብቀው የማይለወጠው የእርሱ ባህርይ ላይ ነው።",
     prayerDeclarationEn:
       "Father, in every season of change, I anchor my hope in Your unchanging nature. You were faithful to our fathers, and You are faithful to me today.",
     prayerDeclarationAm:
       "አባት ሆይ፣ በለውጥ ዘመን ሁሉ ተስፋዬን በማይለወጠው ባህርይህ ላይ አደርጋለሁ። ለአባቶቻችን ታማኝ ነበርህ፤ ዛሬም ለእኔ ታማኝ ነህ።",
-    authorEn: "Apostle Daniel Makonnen",
-    authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+    authorEn: "Pastor Daniel Makonnen",
+    authorAm: "ፓስተር ዳንኤል መኮንን",
   },
   {
     id: "devo-4-continual-prayer",
@@ -709,15 +709,15 @@ export const DAILY_DEVOTIONALS: DailyDevotional[] = [
     verseTextAm:
       "\"በስሜ የተጠሩ ሕዝቤ ራሳቸውን አዋርደው፥ ቢጸልዩ፥ ፊቴንም ቢፈልጉ፥ ከክፉ መንገዳቸውም ቢመለሱ፥ እኔ ከሰማይ እሰማለሁ፥ ኃጢአታቸውንም እደመስሳለሁ፥ ምድራቸውንም እፈውሳለሁ።\"",
     reflectionEn:
-      "Seeking God's face is not a one-time experience — it is a continual posture, as Apostle Daniel Makonnen has taught across decades of ministry. Revival has never come through a single prayer meeting, but through a people who return again and again, humbling themselves before the Lord. This promise given to Israel still frames our expectation today: humility and prayer precede healing.",
+      "Seeking God's face is not a one-time experience — it is a continual posture, as Pastor Daniel Makonnen has taught across decades of ministry. Revival has never come through a single prayer meeting, but through a people who return again and again, humbling themselves before the Lord. This promise given to Israel still frames our expectation today: humility and prayer precede healing.",
     reflectionAm:
-      "የእግዚአብሔርን ፊት መፈለግ የአንድ ጊዜ ልምምድ አይደለም — ሐዋሪያው ዳንኤል መኮንን ባስተማሩት መሠረት፣ ቀጣይነት ያለው አቋም ነው። ተሃድሶ በአንድ የጸሎት ስብሰባ ፈጽሞ አልመጣም፤ ነገር ግን ደጋግመው ወደ ጌታ ራሳቸውን በሚያዋርዱ ሕዝብ ነው የመጣው። ለእስራኤል የተሰጠው ይህ ተስፋ አሁንም ዛሬ የምንጠበቀውን ያሳየናል፦ ትህትናና ጸሎት ከፈውስ ይቀድማል።",
+      "የእግዚአብሔርን ፊት መፈለግ የአንድ ጊዜ ልምምድ አይደለም — ፓስተር ዳንኤል መኮንን ባስተማሩት መሠረት፣ ቀጣይነት ያለው አቋም ነው። ተሃድሶ በአንድ የጸሎት ስብሰባ ፈጽሞ አልመጣም፤ ነገር ግን ደጋግመው ወደ ጌታ ራሳቸውን በሚያዋርዱ ሕዝብ ነው የመጣው። ለእስራኤል የተሰጠው ይህ ተስፋ አሁንም ዛሬ የምንጠበቀውን ያሳየናል፦ ትህትናና ጸሎት ከፈውስ ይቀድማል።",
     prayerDeclarationEn:
       "Lord, I humble myself before You today. I will not relent in seeking Your face until I see Your healing over my family, my city, and my nation.",
     prayerDeclarationAm:
       "ጌታ ሆይ፣ ዛሬ ራሴን በፊትህ አዋርዳለሁ። በቤተሰቤ፣ በከተማዬና በሀገሬ ላይ ፈውስህን እስካይ ድረስ ፊትህን ከመፈለግ አልቦዝንም።",
-    authorEn: "Apostle Daniel Makonnen",
-    authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+    authorEn: "Pastor Daniel Makonnen",
+    authorAm: "ፓስተር ዳንኤል መኮንን",
   },
   {
     id: "devo-5-rooted-bearing-fruit",
@@ -740,8 +740,8 @@ export const DAILY_DEVOTIONALS: DailyDevotional[] = [
       "Lord, let my roots go deep into You, not into my circumstances. Whatever drought comes, I will remain green and continue to bear fruit for Your Kingdom.",
     prayerDeclarationAm:
       "ጌታ ሆይ፣ ሥሬ በሁኔታዎች ላይ ሳይሆን በአንተ ውስጥ ጥልቅ ይሁን። ምንም ዓይነት ድርቅ ቢመጣ፣ ለምልሜ ለመንግሥትህ ፍሬ ማፍራቴን እቀጥላለሁ።",
-    authorEn: "Apostle Daniel Makonnen",
-    authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+    authorEn: "Pastor Daniel Makonnen",
+    authorAm: "ፓስተር ዳንኤል መኮንን",
   },
   {
     id: "devo-6-pressing-on-maturity",
@@ -757,15 +757,15 @@ export const DAILY_DEVOTIONALS: DailyDevotional[] = [
     verseTextAm:
       "\"ስለዚህ የክርስቶስን ትምህርት መጀመሪያ ትተን ወደ ፍጽምና እንገስግስ፥ ሞትን ወደሚያመጡ ሥራዎች ንስሐ መግባትንና በእግዚአብሔር ማመንን እንደ መሠረት ደግመን አንጣልም።\"",
     reflectionEn:
-      "Christianity is not a stagnant life, as Apostle Daniel Makonnen has taught for over two decades — it is forward motion, from milk to meat, from elementary teaching to maturity. 'Christian Spiritual Growth,' now in two volumes, exists for exactly this reason: new birth is the beginning of the journey, never its destination. Maturity is both a gift of grace and a discipline we actively pursue.",
+      "Christianity is not a stagnant life, as Pastor Daniel Makonnen has taught for over two decades — it is forward motion, from milk to meat, from elementary teaching to maturity. 'Christian Spiritual Growth,' now in two volumes, exists for exactly this reason: new birth is the beginning of the journey, never its destination. Maturity is both a gift of grace and a discipline we actively pursue.",
     reflectionAm:
-      "ክርስትና ሐዋሪያው ዳንኤል መኮንን ከሁለት አስር ዓመታት በላይ እንዳስተማሩት፣ በአንድ ቦታ የመቆም ሕይወት አይደለም — ከወተት ወደ ጠጣር ምግብ፣ ከመጀመሪያ ትምህርት ወደ ብስለት የሚደረግ ተራማጅ እንቅስቃሴ ነው። አሁን በሁለት ክፍሎች የቀረበው 'የክርስትና እድገት' መጽሐፍ ለዚህ ትክክለኛ ምክንያት የተዘጋጀ ነው፦ ዳግም መወለድ የጉዞው መጀመሪያ ነው፤ ፈጽሞ መድረሻው አይደለም። ብስለት የጸጋ ስጦታም፣ በንቁ ልምምድ የምናገኘው ተግሣጽም ነው።",
+      "ክርስትና ፓስተር ዳንኤል መኮንን ከሁለት አስር ዓመታት በላይ እንዳስተማሩት፣ በአንድ ቦታ የመቆም ሕይወት አይደለም — ከወተት ወደ ጠጣር ምግብ፣ ከመጀመሪያ ትምህርት ወደ ብስለት የሚደረግ ተራማጅ እንቅስቃሴ ነው። አሁን በሁለት ክፍሎች የቀረበው 'የክርስትና እድገት' መጽሐፍ ለዚህ ትክክለኛ ምክንያት የተዘጋጀ ነው፦ ዳግም መወለድ የጉዞው መጀመሪያ ነው፤ ፈጽሞ መድረሻው አይደለም። ብስለት የጸጋ ስጦታም፣ በንቁ ልምምድ የምናገኘው ተግሣጽም ነው።",
     prayerDeclarationEn:
       "Lord, I refuse to remain an infant in faith. Carry me forward into maturity, that I may bear the weight of the calling You have placed on my life.",
     prayerDeclarationAm:
       "ጌታ ሆይ፣ በእምነት ሕፃን ሆኜ መቅረትን እቃወማለሁ። በሕይወቴ ላይ ያስቀመጥከውን ጥሪ ክብደት እንድችል ወደ ብስለት አራምደኝ።",
-    authorEn: "Apostle Daniel Makonnen",
-    authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+    authorEn: "Pastor Daniel Makonnen",
+    authorAm: "ፓስተር ዳንኤል መኮንን",
   },
   {
     id: "devo-7-global-witness",
@@ -788,8 +788,8 @@ export const DAILY_DEVOTIONALS: DailyDevotional[] = [
       "Holy Spirit, empower me as Your witness — in my home, my city, and to the nations. Use this ministry to carry the Gospel to the ends of the earth.",
     prayerDeclarationAm:
       "መንፈስ ቅዱስ ሆይ፣ በቤቴ፣ በከተማዬና ለአህዛብ ሁሉ ምስክርህ እንድሆን አብቃኝ። ይህን አገልግሎት ወንጌልን እስከ ዓለም ዳርቻ ለማድረስ ተጠቀምበት።",
-    authorEn: "Apostle Daniel Makonnen",
-    authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+    authorEn: "Pastor Daniel Makonnen",
+    authorAm: "ፓስተር ዳንኤል መኮንን",
   },
 ];
 
@@ -810,10 +810,9 @@ export const BOOKS: Book[] = [
     slug: "christian-spiritual-growth-volume-1",
     titleAm: "የክርስትና እድገት – ክፍል 1",
     titleEn: "Christian Spiritual Growth — Volume 1",
-    authorEn: "Apostle Daniel Makonnen",
-    authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+    authorEn: "Pastor Daniel Makonnen",
+    authorAm: "ፓስተር ዳንኤል መኮንን",
     priceUsdPrint: 15,
-    priceUsdPdf: 10,
     pages: 196,
     isbn: "978-1-950821-01-3",
     synopsisEn:
@@ -827,10 +826,9 @@ export const BOOKS: Book[] = [
     slug: "hearing-the-voice-of-god",
     titleAm: "የእግዚአብሔር ድምጽ",
     titleEn: "Hearing the Voice of God",
-    authorEn: "Apostle Daniel Makonnen",
-    authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+    authorEn: "Pastor Daniel Makonnen",
+    authorAm: "ፓስተር ዳንኤል መኮንን",
     priceUsdPrint: 18,
-    priceUsdPdf: 13,
     pages: 224,
     isbn: "978-1-950821-02-0",
     synopsisEn:
@@ -846,10 +844,9 @@ export const BOOKS: Book[] = [
     slug: "christian-spiritual-growth-volume-2",
     titleAm: "የክርስትና እድገት – ክፍል 2",
     titleEn: "Christian Spiritual Growth — Volume 2",
-    authorEn: "Apostle Daniel Makonnen",
-    authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+    authorEn: "Pastor Daniel Makonnen",
+    authorAm: "ፓስተር ዳንኤል መኮንን",
     priceUsdPrint: 16,
-    priceUsdPdf: 11,
     pages: 210,
     isbn: "978-1-950821-03-7",
     synopsisEn:
@@ -863,10 +860,9 @@ export const BOOKS: Book[] = [
     slug: "life-and-ministry-in-the-holy-spirit",
     titleAm: "የመንፈስ ቅዱስ ሕይወትና አገልግሎት",
     titleEn: "Life & Ministry in the Holy Spirit",
-    authorEn: "Apostle Daniel Makonnen",
-    authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+    authorEn: "Pastor Daniel Makonnen",
+    authorAm: "ፓስተር ዳንኤል መኮንን",
     priceUsdPrint: 18,
-    priceUsdPdf: 13,
     pages: 240,
     isbn: "978-1-950821-04-4",
     synopsisEn:
@@ -885,21 +881,21 @@ export const LEADERS: LeaderProfile[] = [
   {
     id: "leader-daniel-makonnen",
     slug: "apostle-daniel-makonnen",
-    nameEn: "Apostle Daniel Makonnen",
-    nameAm: "ሐዋሪያው ዳንኤል መኮንን",
+    nameEn: "Pastor Daniel Makonnen",
+    nameAm: "ፓስተር ዳንኤል መኮንን",
     roleEn: "Founder & President, Gospel Light Ministries International",
     roleAm: "መስራችና ፕሬዚዳንት፣ የወንጌል ብርሃን አለማቀፍ አገልግሎት",
     locationBadge: "Aware HQ, Addis Ababa, Ethiopia",
     email: CONTACT_EMAILS.addis,
     phone: CONTACT_PHONES.addis,
     bioParagraphsEn: [
-      "Apostle Daniel Makonnen was born again during the historic 1970s Ethiopian Evangelical Awakening, coming to faith amid severe persecution under the Marxist-Leninist Derg regime — a season that forged an unshakeable conviction in the authority of Scripture and the power of prayer.",
+      "Pastor Daniel Makonnen was born again during the historic 1970s Ethiopian Evangelical Awakening, coming to faith amid severe persecution under the Marxist-Leninist Derg regime — a season that forged an unshakeable conviction in the authority of Scripture and the power of prayer.",
       "For more than 43 years, he has carried a full-time apostolic and teaching ministry across Ethiopia, North America, Europe, and Africa, proclaiming the gospel of Jesus Christ with clarity and conviction.",
       "He founded Gospel Light Church in Addis Ababa at Aware — now the ministry's international headquarters — and has overseen the planting of 32 branch churches and outreach stations spanning the Addis Ababa, East Showa, and Eastern Ethiopia Synods, together with the North American branch in Alexandria, VA.",
       "He is the author of foundational Amharic discipleship works, including Christian Spiritual Growth (የክርስትና እድገት) and Hearing the Voice of God (የእግዚአብሔር ድምጽ), and continues to host international broadcast teachings reaching the Ethiopian diaspora worldwide.",
     ],
     bioParagraphsAm: [
-      "ሐዋሪያው ዳንኤል መኮንን በ1970ዎቹ በነበረው ታሪካዊ የኢትዮጵያ ወንጌላዊ ንቅናቄ ወቅት፣ በወታደራዊው ደርግ ማርክሲስት-ሌኒኒስት አገዛዝ ከፍተኛ ስደት በነበረበት ጊዜ ዳግም ተወልዷል፤ ይህም በቅዱስ ቃሉ ስልጣንና በጸሎት ኃይል ላይ የማይናወጥ እምነት እንዲያዳብር አድርጎታል።",
+      "ፓስተር ዳንኤል መኮንን በ1970ዎቹ በነበረው ታሪካዊ የኢትዮጵያ ወንጌላዊ ንቅናቄ ወቅት፣ በወታደራዊው ደርግ ማርክሲስት-ሌኒኒስት አገዛዝ ከፍተኛ ስደት በነበረበት ጊዜ ዳግም ተወልዷል፤ ይህም በቅዱስ ቃሉ ስልጣንና በጸሎት ኃይል ላይ የማይናወጥ እምነት እንዲያዳብር አድርጎታል።",
       "ከ43 ዓመታት በላይ፣ በኢትዮጵያ፣ በሰሜን አሜሪካ፣ በአውሮፓ እና በአፍሪካ ሙሉ ጊዜውን ለሐዋርያዊና ለማስተማር አገልግሎት ሰጥቷል፤ የኢየሱስ ክርስቶስን ወንጌል በግልጽና በጽኑ እምነት እየሰበከ።",
       "በአዋሬ፣ አዲስ አበባ የወንጌል ብርሃን ቤተክርስቲያንን መስርቷል — አሁን የአገልግሎቱ ዓለም አቀፍ ዋና ቢሮ የሆነውን — እንዲሁም በአዲስ አበባ፣ በምስራቅ ሸዋ እና በምስራቅ ኢትዮጵያ ሲኖዶሶች ውስጥ 32 አጥቢያዎችንና ስርጭት ጣቢያዎችን እንዲተከሉ፣ እንዲሁም በዋሽንግተን ዲሲ የሰሜን አሜሪካ አጥቢያ እንዲመሰረት መርቷል።",
       "የክርስትና እድገት እና የእግዚአብሔር ድምጽ የተሰኙ መሠረታዊ የአማርኛ ደቀ መዝሙርነት መጻሕፍትን ደርሷል፤ እንዲሁም በዓለም ዙሪያ ለሚገኙ ኢትዮጵያዊ ዲያስፖራ አለማቀፍ የስርጭት ትምህርቶችን ይሰጣል።",
@@ -921,21 +917,21 @@ export const LEADERS: LeaderProfile[] = [
   {
     id: "leader-aberham-bedasso",
     slug: "pastor-aberham-bedasso",
-    nameEn: "Pastor Aberham Bedasso",
-    nameAm: "ፓስተር አብርሃም በዳሶ",
+    nameEn: "Pastor Aberham Getachew",
+    nameAm: "ፓስተር አብርሃም ጌታቸው",
     roleEn: "Senior Pastor, Alexandria, VA Branch",
     roleAm: "ከፍተኛ ፓስተር፣ የአሌክሳንድሪያ ቫርጂኒያ አጥቢያ",
     locationBadge: "85 South Bragg St, Suite 600, Alexandria, VA 22312",
     email: CONTACT_EMAILS.dc,
     phone: CONTACT_PHONES.dc,
     bioParagraphsEn: [
-      "Pastor Aberham Bedasso serves as Senior Pastor of the Gospel Light Ministries International congregation in Alexandria, Virginia, shepherding a vibrant community of Ethiopian diaspora families, young adults, and intercessors across the Washington, D.C., Maryland, and Virginia (DMV) area.",
-      "Under his leadership, the Alexandria, VA Sanctuary — meeting at 85 South Bragg St — has grown into the ministry's North American headquarters, equipping believers for discipleship, worship, and compassionate outreach in the diaspora context.",
+      "Pastor Aberham Getachew is lead pastor of Gospel Light Church Alexandria, VA.",
+      "Under his pastoral leadership, the church becomes a thriving community of believers, reaching out to diaspora communities in DMV area and beyond.",
       "Pastor Aberham coordinates cross-continental mission support between the North American congregation and the rural outreach stations of the Eastern Ethiopia Synod, mobilizing diaspora giving and prayer toward church planting, humanitarian relief, and leadership development back home.",
       "He continues to build intercessory prayer teams and leadership pipelines that carry Gospel Light Ministries' vision of uncompromising biblical truth and generational discipleship into the next generation of the Ethiopian diaspora.",
     ],
     bioParagraphsAm: [
-      "ፓስተር አብርሃም በዳሶ በአሌክሳንድሪያ ቫርጂኒያ የሚገኘውን የወንጌል ብርሃን አለማቀፍ አገልግሎት አጥቢያ በከፍተኛ ፓስተርነት ያገለግላል፤ በዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢ የሚገኙ የኢትዮጵያ ዲያስፖራ ቤተሰቦችን፣ ወጣቶችንና አማላጆችን ይመራል።",
+      "ፓስተር አብርሃም ጌታቸው በአሌክሳንድሪያ ቫርጂኒያ የሚገኘውን የወንጌል ብርሃን አለማቀፍ አገልግሎት አጥቢያ በከፍተኛ ፓስተርነት ያገለግላል፤ በዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢ የሚገኙ የኢትዮጵያ ዲያስፖራ ቤተሰቦችን፣ ወጣቶችንና አማላጆችን ይመራል።",
       "በእርሱ መሪነት፣ በ85 South Bragg St የሚገኘው የአሌክሳንድሪያ ቫርጂኒያ አጥቢያ የአገልግሎቱ የሰሜን አሜሪካ ዋና ቢሮ ሆኖ አድጓል፤ አማኞችን ለደቀ መዝሙርነት፣ ለአምልኮና ለርህራሄ ስርጭት አገልግሎት በዲያስፖራ ህይወት ውስጥ ያዘጋጃል።",
       "ፓስተር አብርሃም በሰሜን አሜሪካ አጥቢያና በምስራቅ ኢትዮጵያ ሲኖዶስ የገጠር ስርጭት ጣቢያዎች መካከል ያለውን የአህጉራት ድንበር ተሻጋሪ ተልዕኮ ድጋፍ ያስተባብራል፤ ለቤተክርስቲያን ተከላ፣ ለርህራሄ እርዳታና ለመሪነት ስልጠና የዲያስፖራ ልገሳና ጸሎት ያነቃቃል።",
       "የወንጌል ብርሃን አገልግሎት ራዕይ የሆነውን ያልተደለዘ የመጽሐፍ ቅዱስ እውነትና የትውልድ ደቀ መዝሙርነት ለኢትዮጵያዊ ዲያስፖራ ቀጣይ ትውልድ ለማስተላለፍ የምልጃ ጸሎት ቡድኖችንና የመሪነት መስመሮችን መገንባቱን ይቀጥላል።",
@@ -1043,18 +1039,18 @@ export const HISTORY_TIMELINE: HistoryMilestone[] = [
     titleEn: "Early Calling & the Ethiopian Evangelical Awakening",
     titleAm: "የመጀመሪያው ጥሪና የኢትዮጵያ ወንጌላዊ ንቅናቄ",
     descriptionEn:
-      "Amid severe persecution under the Marxist-Leninist Derg regime, a historic evangelical awakening swept through Ethiopia. Apostle Daniel Makonnen came to faith and received his earliest calling to ministry during this underground prayer movement, which forged the spiritual foundation for everything that followed.",
+      "Amid severe persecution under the Marxist-Leninist Derg regime, a historic evangelical awakening swept through Ethiopia. Pastor Daniel Makonnen came to faith and received his earliest calling to ministry during this underground prayer movement, which forged the spiritual foundation for everything that followed.",
     descriptionAm:
-      "በወታደራዊው ደርግ ማርክሲስት-ሌኒኒስት አገዛዝ ከፍተኛ ስደት በነበረበት ወቅት፣ ታሪካዊ የወንጌላዊ ንቅናቄ በኢትዮጵያ ተነሳ። ሐዋሪያው ዳንኤል መኮንን በዚህ የከርሰ ምድር ጸሎት ንቅናቄ ወቅት ወደ እምነት መጣ እንዲሁም ለአገልግሎት የመጀመሪያውን ጥሪ ተቀበለ፤ ይህም ለሚከተለው ሁሉ መንፈሳዊ መሠረት ጣለ።",
+      "በወታደራዊው ደርግ ማርክሲስት-ሌኒኒስት አገዛዝ ከፍተኛ ስደት በነበረበት ወቅት፣ ታሪካዊ የወንጌላዊ ንቅናቄ በኢትዮጵያ ተነሳ። ፓስተር ዳንኤል መኮንን በዚህ የከርሰ ምድር ጸሎት ንቅናቄ ወቅት ወደ እምነት መጣ እንዲሁም ለአገልግሎት የመጀመሪያውን ጥሪ ተቀበለ፤ ይህም ለሚከተለው ሁሉ መንፈሳዊ መሠረት ጣለ።",
   },
   {
     era: "1989–1992",
     titleEn: "A 1989 Vision in Washington, D.C. & the 1992 Founding of GLM",
     titleAm: "በ1989 በዋሽንግተን ዲሲ የተገለጠ ራዕይና በ1992 የወ.ብ.አ.አ. መመስረት",
     descriptionEn:
-      "While ministering among the Ethiopian diaspora in Washington, D.C. in 1989, Apostle Daniel Makonnen received a clear prophetic vision of a church planting movement stretching from the diaspora back to Ethiopia and across Eastern Africa. That vision bore fruit in 1992 with the formal founding of Gospel Light Ministries International.",
+      "While ministering among the Ethiopian diaspora in Washington, D.C. in 1989, Pastor Daniel Makonnen received a clear prophetic vision of a church planting movement stretching from the diaspora back to Ethiopia and across Eastern Africa. That vision bore fruit in 1992 with the formal founding of Gospel Light Ministries International.",
     descriptionAm:
-      "ሐዋሪያው ዳንኤል መኮንን በ1989 በዋሽንግተን ዲሲ ዲያስፖራ መካከል እያገለገሉ ሳሉ፣ ከዲያስፖራ ወደ ኢትዮጵያና ወደ ምስራቅ አፍሪካ የሚዘልቅ የቤተክርስቲያን ተከላ ንቅናቄ ግልጽ ትንቢታዊ ራዕይ ተቀበሉ። ይህ ራዕይ በ1992 የወንጌል ብርሃን አለማቀፍ አገልግሎት ይፋዊ በመመስረት ፍሬ አፈራ።",
+      "ፓስተር ዳንኤል መኮንን በ1989 በዋሽንግተን ዲሲ ዲያስፖራ መካከል እያገለገሉ ሳሉ፣ ከዲያስፖራ ወደ ኢትዮጵያና ወደ ምስራቅ አፍሪካ የሚዘልቅ የቤተክርስቲያን ተከላ ንቅናቄ ግልጽ ትንቢታዊ ራዕይ ተቀበሉ። ይህ ራዕይ በ1992 የወንጌል ብርሃን አለማቀፍ አገልግሎት ይፋዊ በመመስረት ፍሬ አፈራ።",
   },
   {
     era: "September 2000",
@@ -1079,18 +1075,18 @@ export const HISTORY_TIMELINE: HistoryMilestone[] = [
     titleEn: "Alexandria, VA Sanctuary & North American Hub",
     titleAm: "የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስና ሰሜን አሜሪካ ማዕከል",
     descriptionEn:
-      "The 1989 vision came full circle with a permanent worship sanctuary and administrative office in Alexandria, Virginia, forming the ministry's North American hub — serving the Ethiopian diaspora across the Washington, D.C., Maryland, and Virginia (DMV) area and coordinating mission support back to Ethiopia under Pastor Aberham Bedasso.",
+      "The 1989 vision came full circle with a permanent worship sanctuary and administrative office in Alexandria, Virginia, forming the ministry's North American hub — serving the Ethiopian diaspora across the Washington, D.C., Maryland, and Virginia (DMV) area and coordinating mission support back to Ethiopia under Pastor Aberham Getachew.",
     descriptionAm:
-      "የ1989 ራዕይ በአሌክሳንድሪያ ቫርጂኒያ በቋሚ አምልኮ ቤተመቅደስና የአስተዳደር ቢሮ ተጠናቀቀ፤ ይህም በፓስተር አብርሃም በዳሶ አስተዳዳሪነት የዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢ ያለውን የኢትዮጵያ ዲያስፖራን የሚያገለግልና ወደ ኢትዮጵያ የሚደረግ ተልዕኮ ድጋፍ የሚያስተባብር የሰሜን አሜሪካ ማዕከል ሆነ።",
+      "የ1989 ራዕይ በአሌክሳንድሪያ ቫርጂኒያ በቋሚ አምልኮ ቤተመቅደስና የአስተዳደር ቢሮ ተጠናቀቀ፤ ይህም በፓስተር አብርሃም ጌታቸው አስተዳዳሪነት የዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢ ያለውን የኢትዮጵያ ዲያስፖራን የሚያገለግልና ወደ ኢትዮጵያ የሚደረግ ተልዕኮ ድጋፍ የሚያስተባብር የሰሜን አሜሪካ ማዕከል ሆነ።",
   },
   {
     era: "2026",
     titleEn: "Global Digital Broadcast, VOD & Literary Discipleship Network",
     titleAm: "ዓለም አቀፍ ዲጂታል ስርጭት፣ VOD እና የጽሑፍ ደቀ መዝሙርነት መረብ",
     descriptionEn:
-      "In 2026, Gospel Light Ministries launched its unified Video-on-Demand sermon hub, multi-platform live broadcast network, and a literary discipleship catalog of Apostle Daniel Makonnen's books — uniting Addis Ababa, Washington, D.C., and the global Ethiopian diaspora on one digital platform.",
+      "In 2026, Gospel Light Ministries launched its unified Video-on-Demand sermon hub, multi-platform live broadcast network, and a literary discipleship catalog of Pastor Daniel Makonnen's books — uniting Addis Ababa, Washington, D.C., and the global Ethiopian diaspora on one digital platform.",
     descriptionAm:
-      "በ2026 የወንጌል ብርሃን አገልግሎት የተዋሃደ የቪድዮ-ኦን-ዲማንድ ስብከት ማዕከል፣ የብዙ መድረክ ቀጥታ ስርጭት መረብና የሐዋሪያው ዳንኤል መኮንን መጻሕፍት የጽሑፍ ደቀ መዝሙርነት ክምችት ጀመረ — አዲስ አበባን፣ ዋሽንግተን ዲሲንና ዓለም አቀፍ የኢትዮጵያ ዲያስፖራን በአንድ ዲጂታል መድረክ ላይ አንድ አደረገ።",
+      "በ2026 የወንጌል ብርሃን አገልግሎት የተዋሃደ የቪድዮ-ኦን-ዲማንድ ስብከት ማዕከል፣ የብዙ መድረክ ቀጥታ ስርጭት መረብና የፓስተር ዳንኤል መኮንን መጻሕፍት የጽሑፍ ደቀ መዝሙርነት ክምችት ጀመረ — አዲስ አበባን፣ ዋሽንግተን ዲሲንና ዓለም አቀፍ የኢትዮጵያ ዲያስፖራን በአንድ ዲጂታል መድረክ ላይ አንድ አደረገ።",
   },
 ];
 
@@ -1231,9 +1227,9 @@ export const UPCOMING_EVENTS_2026: MinistryEvent[] = [
     locationAm: "የአሌክሳንድሪያ ቫርጂኒያ አጥቢያ፣ 85 South Bragg St",
     category: "Youth & Worship",
     descriptionEn:
-      "An evening of worship, family fellowship, and prayer for the Ethiopian diaspora community in the Washington Metropolitan Area, hosted by Pastor Aberham Bedasso and live streamed for congregations nationwide.",
+      "An evening of worship, family fellowship, and prayer for the Ethiopian diaspora community in the Washington Metropolitan Area, hosted by Pastor Aberham Getachew and live streamed for congregations nationwide.",
     descriptionAm:
-      "በዋሽንግተን ሜትሮፖሊታን አካባቢ ለሚገኙ የኢትዮጵያ ዲያስፖራ ማህበረሰብ በፓስተር አብርሃም በዳሶ አስተናጋጅነት የሚካሄድ የአምልኮ፣ የቤተሰብ ህብረትና የጸሎት ምሽት፤ በመላ ሀገሪቱ ላሉ አጥቢያዎች በቀጥታ ይተላለፋል።",
+      "በዋሽንግተን ሜትሮፖሊታን አካባቢ ለሚገኙ የኢትዮጵያ ዲያስፖራ ማህበረሰብ በፓስተር አብርሃም ጌታቸው አስተናጋጅነት የሚካሄድ የአምልኮ፣ የቤተሰብ ህብረትና የጸሎት ምሽት፤ በመላ ሀገሪቱ ላሉ አጥቢያዎች በቀጥታ ይተላለፋል።",
     isLiveStreamed: true,
   },
   {
@@ -1278,9 +1274,9 @@ export const NEWS_HIGHLIGHTS: NewsHighlight[] = [
     summaryAm:
       "በዚህ ወር በአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ እና በ32 የኢትዮጵያ አጥቢያ ቤተክርስቲያኖች የሳምንት ስብከቶች ቦታ እስኪያጥር ድረስ ተገኝነት ነበራቸው፤ የተራዘሙ የመሠዊያ ጥሪዎች፣ የፈውስ፣ የማደስና ለክርስቶስ አዲስ ቁርጠኝነት ዘገባዎች ታዝበዋል።",
     contentEn:
-      "Across both continents this month, congregations at Gospel Light International Church in Alexandria, VA and all 32 branch churches and outreach stations in Ethiopia reported overflow attendance at weekend worship and renewal services. At the Alexandria, VA Sanctuary, Sunday and Wednesday gatherings extended well past their usual close as the altar call drew dozens forward for prayer, with pastoral staff reporting testimonies of physical healing, marriages restored, and a wave of first-time commitments to Christ among younger attendees.\n\nThe same spirit of renewal was echoed from Aware International HQ in Addis Ababa to the rural outreach stations of the Eastern Ethiopia Synod, where local pastors described some of the fullest sanctuaries in recent memory. Apostle Daniel Makonnen, reflecting on the reports from both sides of the Atlantic, called it \"a fresh wind of the same Spirit that birthed this ministry in the 1970s — still moving, still gathering, still saving.\"\n\nThe ministry is inviting Partners worldwide to continue standing in prayer as both continents press into this season of visitation, and has added extra Wednesday evening prayer gatherings at the Alexandria, VA Sanctuary through the end of the month to sustain the momentum.",
+      "Across both continents this month, congregations at Gospel Light International Church in Alexandria, VA and all 32 branch churches and outreach stations in Ethiopia reported overflow attendance at weekend worship and renewal services. At the Alexandria, VA Sanctuary, Sunday and Wednesday gatherings extended well past their usual close as the altar call drew dozens forward for prayer, with pastoral staff reporting testimonies of physical healing, marriages restored, and a wave of first-time commitments to Christ among younger attendees.\n\nThe same spirit of renewal was echoed from Aware International HQ in Addis Ababa to the rural outreach stations of the Eastern Ethiopia Synod, where local pastors described some of the fullest sanctuaries in recent memory. Pastor Daniel Makonnen, reflecting on the reports from both sides of the Atlantic, called it \"a fresh wind of the same Spirit that birthed this ministry in the 1970s — still moving, still gathering, still saving.\"\n\nThe ministry is inviting Partners worldwide to continue standing in prayer as both continents press into this season of visitation, and has added extra Wednesday evening prayer gatherings at the Alexandria, VA Sanctuary through the end of the month to sustain the momentum.",
     contentAm:
-      "በዚህ ወር በሁለቱም አህጉራት፣ በአሌክሳንድሪያ ቫርጂኒያ የወንጌል ብርሃን ዓለም አቀፍ ቤተክርስቲያንና በኢትዮጵያ ውስጥ ባሉት 32 አጥቢያ ቤተክርስቲያኖችና ስርጭት ጣቢያዎች ለሳምንት መጨረሻ አምልኮና ተሐድሶ አገልግሎቶች ከፍተኛ ተገኝነት ተመዝግቧል። በአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ፣ የሰንበትና የረቡዕ ስብሰባዎች ከተለመደው ጊዜ ባለፈ ረዘም ያሉ ነበሩ፤ የመሠዊያ ጥሪው ለጸሎት ብዙዎችን ወደ ፊት ስቦ አምጥቷል፤ የአገልግሎት ሰራተኞችም ስለ ሰውነት ፈውስ፣ ስለ ተመሠረቱ ትዳሮችና በወጣቶች መካከል ስለ ብዙ አዳዲስ ለክርስቶስ ቁርጠኝነት መመስከር ገልጸዋል።\n\nየዚሁ ተሐድሶ መንፈስ ከአዲስ አበባ ከአዋሬ ዓለም አቀፍ ዋና ቢሮ እስከ ምስራቅ ኢትዮጵያ ሲኖዶስ የገጠር ስርጭት ጣቢያዎች ድረስ ተስተጋብቶ ነበር፤ የአካባቢው ፓስተሮችም በቅርብ ጊዜ ከነበሩት እጅግ የተሞሉ ቤተመቅደሶች አንዱ እንደነበር ገልጸዋል። ሐዋሪያው ዳንኤል መኮንን ከሁለቱም የአትላንቲክ ጎኖች የተሰሙትን ዘገባዎች ሲያስተነትኑ \"በ1970ዎቹ ይህን አገልግሎት የወለደው የመንፈስ ትኩስ ነፍስ ነው — አሁንም የሚንቀሳቀስ፣ አሁንም የሚሰበስብ፣ አሁንም የሚያድን\" ብለዋል።\n\nአገልግሎቱ በዓለም ዙሪያ ያሉ አጋሮች ሁለቱም አህጉራት በዚህ የመጎብኘት ወቅት ውስጥ ሲገሰግሱ በጸሎት እንዲቆሙ ጥሪ እያቀረበ ሲሆን፣ ይህንን ግስጋሴ ለማስጠንከር እስከ ወሩ መጨረሻ ድረስ በአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ ተጨማሪ የረቡዕ ምሽት የጸሎት ስብሰባዎችን ጨምሯል።",
+      "በዚህ ወር በሁለቱም አህጉራት፣ በአሌክሳንድሪያ ቫርጂኒያ የወንጌል ብርሃን ዓለም አቀፍ ቤተክርስቲያንና በኢትዮጵያ ውስጥ ባሉት 32 አጥቢያ ቤተክርስቲያኖችና ስርጭት ጣቢያዎች ለሳምንት መጨረሻ አምልኮና ተሐድሶ አገልግሎቶች ከፍተኛ ተገኝነት ተመዝግቧል። በአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ፣ የሰንበትና የረቡዕ ስብሰባዎች ከተለመደው ጊዜ ባለፈ ረዘም ያሉ ነበሩ፤ የመሠዊያ ጥሪው ለጸሎት ብዙዎችን ወደ ፊት ስቦ አምጥቷል፤ የአገልግሎት ሰራተኞችም ስለ ሰውነት ፈውስ፣ ስለ ተመሠረቱ ትዳሮችና በወጣቶች መካከል ስለ ብዙ አዳዲስ ለክርስቶስ ቁርጠኝነት መመስከር ገልጸዋል።\n\nየዚሁ ተሐድሶ መንፈስ ከአዲስ አበባ ከአዋሬ ዓለም አቀፍ ዋና ቢሮ እስከ ምስራቅ ኢትዮጵያ ሲኖዶስ የገጠር ስርጭት ጣቢያዎች ድረስ ተስተጋብቶ ነበር፤ የአካባቢው ፓስተሮችም በቅርብ ጊዜ ከነበሩት እጅግ የተሞሉ ቤተመቅደሶች አንዱ እንደነበር ገልጸዋል። ፓስተር ዳንኤል መኮንን ከሁለቱም የአትላንቲክ ጎኖች የተሰሙትን ዘገባዎች ሲያስተነትኑ \"በ1970ዎቹ ይህን አገልግሎት የወለደው የመንፈስ ትኩስ ነፍስ ነው — አሁንም የሚንቀሳቀስ፣ አሁንም የሚሰበስብ፣ አሁንም የሚያድን\" ብለዋል።\n\nአገልግሎቱ በዓለም ዙሪያ ያሉ አጋሮች ሁለቱም አህጉራት በዚህ የመጎብኘት ወቅት ውስጥ ሲገሰግሱ በጸሎት እንዲቆሙ ጥሪ እያቀረበ ሲሆን፣ ይህንን ግስጋሴ ለማስጠንከር እስከ ወሩ መጨረሻ ድረስ በአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ ተጨማሪ የረቡዕ ምሽት የጸሎት ስብሰባዎችን ጨምሯል።",
     imageUrl: "/images/hero/hero-hd-3.jpg",
     videoUrl: "5wNOAS6kUQ8",
     locationLabel: "Alexandria, VA Sanctuary & 32 Ethiopian Branches",
@@ -1334,17 +1330,17 @@ export const NEWS_HIGHLIGHTS: NewsHighlight[] = [
     id: "update-hearing-voice-of-god-release",
     slug: "hearing-the-voice-of-god-worldwide-release",
     titleEn:
-      "New Discipleship Resource Release: Apostle Daniel Makonnen's \"Hearing the Voice of God\" (የእግዚአብሔር ድምጽ) Now Available Worldwide",
-    titleAm: "አዲስ የደቀ መዝሙርነት መጽሐፍ ዕትም፦ የሐዋሪያው ዳንኤል መኮንን \"የእግዚአብሔር ድምጽ\" አሁን በዓለም ዙሪያ ይገኛል",
+      "New Discipleship Resource Release: Pastor Daniel Makonnen's \"Hearing the Voice of God\" (የእግዚአብሔር ድምጽ) Now Available Worldwide",
+    titleAm: "አዲስ የደቀ መዝሙርነት መጽሐፍ ዕትም፦ የፓስተር ዳንኤል መኮንን \"የእግዚአብሔር ድምጽ\" አሁን በዓለም ዙሪያ ይገኛል",
     category: "Special Announcement",
     summaryEn:
-      "Apostle Daniel Makonnen's discipleship book \"Hearing the Voice of God\" (የእግዚአብሔር ድምጽ) is now available worldwide in both print and digital PDF through the ministry's Book Store, and is this month's Monthly Partner Resource Offer.",
+      "Pastor Daniel Makonnen's discipleship book \"Hearing the Voice of God\" (የእግዚአብሔር ድምጽ) is now available worldwide in both print and digital PDF through the ministry's Book Store, and is this month's Monthly Partner Resource Offer.",
     summaryAm:
-      "የሐዋሪያው ዳንኤል መኮንን የደቀ መዝሙርነት መጽሐፍ \"የእግዚአብሔር ድምጽ\" አሁን በአገልግሎቱ የመጻሕፍት መደብር በኩል በህትመትና በዲጂታል ፒዲኤፍ በዓለም ዙሪያ ይገኛል፤ የዚህ ወር የአጋር ሀብት ስጦታም ነው።",
+      "የፓስተር ዳንኤል መኮንን የደቀ መዝሙርነት መጽሐፍ \"የእግዚአብሔር ድምጽ\" አሁን በአገልግሎቱ የመጻሕፍት መደብር በኩል በህትመትና በዲጂታል ፒዲኤፍ በዓለም ዙሪያ ይገኛል፤ የዚህ ወር የአጋር ሀብት ስጦታም ነው።",
     contentEn:
-      "\"Hearing the Voice of God\" (የእግዚአብሔር ድምጽ), Apostle Daniel Makonnen's practical guide to recognizing how God speaks through His Word and the Holy Spirit, testing prophetic impressions, and walking in divine guidance, is now available worldwide through the ministry's Book Store — in both a print paperback edition and a digital PDF eBook for instant download.\n\nThe release follows years of the same teaching being delivered in person across Gospel Light's 32 Ethiopian branches and the Washington, D.C. sanctuary, now compiled into a single resource for believers who want to study it at their own pace or share it with a home fellowship group. Early readers have highlighted the book's practical framework for distinguishing God's voice from competing noise — a theme Apostle Makonnen has taught on for decades.\n\n\"Hearing the Voice of God\" is this month's Monthly Partner Resource Offer, available as a thank-you gift to Monthly and Annual Covenant Partners through the Giving portal, and can also be purchased individually — print or digital — through the Book Store for international shipping or instant worldwide digital access.",
+      "\"Hearing the Voice of God\" (የእግዚአብሔር ድምጽ), Pastor Daniel Makonnen's practical guide to recognizing how God speaks through His Word and the Holy Spirit, testing prophetic impressions, and walking in divine guidance, is now available worldwide through the ministry's Book Store — in both a print paperback edition and a digital PDF eBook for instant download.\n\nThe release follows years of the same teaching being delivered in person across Gospel Light's 32 Ethiopian branches and the Washington, D.C. sanctuary, now compiled into a single resource for believers who want to study it at their own pace or share it with a home fellowship group. Early readers have highlighted the book's practical framework for distinguishing God's voice from competing noise — a theme Pastor Makonnen has taught on for decades.\n\n\"Hearing the Voice of God\" is this month's Monthly Partner Resource Offer, available as a thank-you gift to Monthly and Annual Covenant Partners through the Giving portal, and can also be purchased individually — print or digital — through the Book Store for international shipping or instant worldwide digital access.",
     contentAm:
-      "\"የእግዚአብሔር ድምጽ\"፣ የሐዋሪያው ዳንኤል መኮንን እግዚአብሔር በቃሉና በመንፈስ ቅዱስ እንዴት እንደሚናገር መለየት፣ ትንቢታዊ ግንዛቤዎችን መሞከርና በመለኮታዊ መሪነት መመላለስ የሚያስተምር ተግባራዊ መጽሐፍ፣ አሁን በአገልግሎቱ የመጻሕፍት መደብር በኩል በዓለም ዙሪያ ይገኛል — በህትመት ርካሽ ዕትምም ሆነ ለቅጽበታዊ ማውረድ በዲጂታል ፒዲኤፍ መልክ።\n\nይህ ዕትም ለብዙ ዓመታት በ32 የኢትዮጵያ አጥቢያዎችና በዋሽንግተን ዲሲ ቤተመቅደስ በአካል ተሰጥቶ የቆየውን ትምህርት ተከትሎ የመጣ ሲሆን፣ አሁን አማኞች በራሳቸው ፍጥነት ለማጥናት ወይም ከቤት ኅብረት ቡድን ጋር ለማካፈል በአንድ ሀብት ውስጥ ተጠናቅሯል። የመጀመሪያ አንባቢዎች የእግዚአብሔርን ድምጽ ከሚፋለሱ ድምፆች መለየት የሚያስተምረውን የመጽሐፉን ተግባራዊ ማዕቀፍ አጉልተው ገልጸዋል — ሐዋሪያው መኮንን ለአስርት ዓመታት ያስተማሩበት ርዕስ።\n\n\"የእግዚአብሔር ድምጽ\" የዚህ ወር የአጋር ሀብት ስጦታ ነው፤ በመለገስ መግቢያ በኩል ለወራዊና ለዓመታዊ የቃል ኪዳን አጋሮች እንደ ምስጋና ስጦታ የሚሰጥ ሲሆን፣ ለዓለም አቀፍ መላኪያ ወይም ለቅጽበታዊ ዓለም አቀፍ ዲጂታል መዳረሻ በህትመትም ሆነ በዲጂታል በተናጠል በመጻሕፍት መደብር ሊገዛ ይችላል።",
+      "\"የእግዚአብሔር ድምጽ\"፣ የፓስተር ዳንኤል መኮንን እግዚአብሔር በቃሉና በመንፈስ ቅዱስ እንዴት እንደሚናገር መለየት፣ ትንቢታዊ ግንዛቤዎችን መሞከርና በመለኮታዊ መሪነት መመላለስ የሚያስተምር ተግባራዊ መጽሐፍ፣ አሁን በአገልግሎቱ የመጻሕፍት መደብር በኩል በዓለም ዙሪያ ይገኛል — በህትመት ርካሽ ዕትምም ሆነ ለቅጽበታዊ ማውረድ በዲጂታል ፒዲኤፍ መልክ።\n\nይህ ዕትም ለብዙ ዓመታት በ32 የኢትዮጵያ አጥቢያዎችና በዋሽንግተን ዲሲ ቤተመቅደስ በአካል ተሰጥቶ የቆየውን ትምህርት ተከትሎ የመጣ ሲሆን፣ አሁን አማኞች በራሳቸው ፍጥነት ለማጥናት ወይም ከቤት ኅብረት ቡድን ጋር ለማካፈል በአንድ ሀብት ውስጥ ተጠናቅሯል። የመጀመሪያ አንባቢዎች የእግዚአብሔርን ድምጽ ከሚፋለሱ ድምፆች መለየት የሚያስተምረውን የመጽሐፉን ተግባራዊ ማዕቀፍ አጉልተው ገልጸዋል — ፓስተር መኮንን ለአስርት ዓመታት ያስተማሩበት ርዕስ።\n\n\"የእግዚአብሔር ድምጽ\" የዚህ ወር የአጋር ሀብት ስጦታ ነው፤ በመለገስ መግቢያ በኩል ለወራዊና ለዓመታዊ የቃል ኪዳን አጋሮች እንደ ምስጋና ስጦታ የሚሰጥ ሲሆን፣ ለዓለም አቀፍ መላኪያ ወይም ለቅጽበታዊ ዓለም አቀፍ ዲጂታል መዳረሻ በህትመትም ሆነ በዲጂታል በተናጠል በመጻሕፍት መደብር ሊገዛ ይችላል።",
     imageUrl: "/images/hero/book-hearing-gods-voice-cover.png",
     locationLabel: "Aware HQ, Addis Ababa & Worldwide",
     publishedDateLabel: "November 2026",

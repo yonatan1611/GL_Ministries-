@@ -35,8 +35,8 @@ const EMPTY_FORM: FormState = {
   reflectionAm: "",
   prayerDeclarationEn: "",
   prayerDeclarationAm: "",
-  authorEn: "Apostle Daniel Makonnen",
-  authorAm: "ሐዋሪያው ዳንኤል መኮንን",
+  authorEn: "Pastor Daniel Makonnen",
+  authorAm: "ፓስተር ዳንኤል መኮንን",
   isFeaturedToday: false,
 };
 
@@ -269,7 +269,7 @@ export function AdminDevotionalsModule({
     const id = `admin-devo-${key}`;
     return (
       <div>
-        <label htmlFor={id} className="mb-1 block text-xs font-medium text-slate-600">
+        <label htmlFor={id} className="mb-1 block text-xs font-medium text-ink-600">
           {label}
         </label>
         {isTextarea ? (
@@ -278,7 +278,7 @@ export function AdminDevotionalsModule({
             rows={rows}
             value={value}
             onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
           />
         ) : (
           <input
@@ -286,7 +286,7 @@ export function AdminDevotionalsModule({
             type="text"
             value={value}
             onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
           />
         )}
       </div>
@@ -300,32 +300,32 @@ export function AdminDevotionalsModule({
       {/* Live preview of the homepage "Today's Key Scripture" panel */}
       {activeDevotional && (
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">
             Live Preview — How This Looks on the Homepage Right Now
           </p>
           <div className="max-w-xl rounded-2xl border border-navy-800 bg-navy-950 p-6 text-white">
-            <p className="text-xs font-semibold uppercase tracking-wide text-amber-400">{activeDevotional.dateLabel}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gold-400">{activeDevotional.dateLabel}</p>
             <h3 className="mt-1 font-display text-lg font-bold">{activeDevotional.titleEn}</h3>
             <p className="mt-1 text-sm font-semibold text-blue-300">{activeDevotional.scriptureRefEn}</p>
-            <p className="mt-3 border-l-2 border-blue-500/40 pl-3 text-sm italic text-slate-200">
+            <p className="mt-3 border-l-2 border-blue-500/40 pl-3 text-sm italic text-ink-200">
               {activeDevotional.verseTextEn}
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-slate-400">{activeDevotional.reflectionEn}</p>
-            <p className="mt-3 text-xs text-slate-500">— {activeDevotional.authorEn}</p>
+            <p className="mt-3 text-xs leading-relaxed text-ink-400">{activeDevotional.reflectionEn}</p>
+            <p className="mt-3 text-xs text-ink-500">— {activeDevotional.authorEn}</p>
           </div>
         </div>
       )}
 
       <div>
         <p className="text-sm font-semibold text-navy-900">All Devotionals</p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-ink-500">
           The devotional marked <span className="font-semibold text-emerald-700">★ ACTIVE TODAY&apos;S SCRIPTURE</span> is
           shown first on the homepage&apos;s &quot;Today&apos;s Key Scripture&quot; panel. Only the top 7 (one per day of
           the week) ever appear in the homepage switcher — adding an 8th automatically archives the oldest.
         </p>
 
         {sorted.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-500">Nothing here yet.</p>
+          <p className="mt-3 text-sm text-ink-500">Nothing here yet.</p>
         ) : (
           <div className="mt-3 flex flex-col gap-3">
             {sorted.map((devotional, index) => {
@@ -337,8 +337,8 @@ export function AdminDevotionalsModule({
                   devotional.isFeaturedToday
                     ? "flex flex-col gap-2 rounded-xl border border-emerald-400 bg-white p-4 shadow-sm ring-1 ring-emerald-200 sm:flex-row sm:items-center sm:justify-between"
                     : isInWeeklyRotation
-                    ? "flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
-                    : "flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between opacity-80"
+                    ? "flex flex-col gap-2 rounded-xl border border-ink-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                    : "flex flex-col gap-2 rounded-xl border border-ink-200 bg-ivory-50 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between opacity-80"
                 }
               >
                 <div className="min-w-0">
@@ -354,17 +354,17 @@ export function AdminDevotionalsModule({
                         Shown in Weekly 7-Day Rotation
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-slate-600">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-ink-200 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-ink-600">
                         <Archive className="h-3 w-3" aria-hidden="true" />
                         Archived — Not Shown on Homepage
                       </span>
                     )}
-                    <span className="text-xs font-medium text-slate-500">{devotional.dateLabel}</span>
+                    <span className="text-xs font-medium text-ink-500">{devotional.dateLabel}</span>
                   </div>
                   <p className="mt-1 truncate font-medium text-navy-900">
                     {devotional.titleEn || "(Untitled)"}
                   </p>
-                  <p className="text-xs text-slate-500">{devotional.scriptureRefEn}</p>
+                  <p className="text-xs text-ink-500">{devotional.scriptureRefEn}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {!devotional.isFeaturedToday && (
@@ -381,7 +381,7 @@ export function AdminDevotionalsModule({
                   <button
                     type="button"
                     onClick={() => startEdit(devotional)}
-                    className="flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex items-center gap-1 rounded-lg border border-ink-300 px-2.5 py-1.5 text-xs font-semibold text-ink-700 hover:bg-ivory-50"
                   >
                     <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                     Edit
@@ -405,16 +405,16 @@ export function AdminDevotionalsModule({
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-        <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="flex items-center justify-between rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-navy-900">
-            {editingId ? <Pencil className="h-4 w-4 text-amber-600" aria-hidden="true" /> : <Plus className="h-4 w-4 text-amber-600" aria-hidden="true" />}
+            {editingId ? <Pencil className="h-4 w-4 text-gold-600" aria-hidden="true" /> : <Plus className="h-4 w-4 text-gold-600" aria-hidden="true" />}
             {editingId ? "Edit Daily Scripture Devotional" : "Add a New Daily Scripture Devotional"}
           </p>
           {editingId && (
             <button
               type="button"
               onClick={cancelEdit}
-              className="flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-700"
+              className="flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-700"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
               Cancel
@@ -436,7 +436,7 @@ export function AdminDevotionalsModule({
                 onClick={() => setTestamentFilter(t)}
                 className={cn(
                   "rounded-full border px-3 py-1 text-xs font-bold",
-                  testamentFilter === t ? "border-navy-900 bg-navy-900 text-white" : "border-slate-300 text-slate-600 hover:bg-slate-50"
+                  testamentFilter === t ? "border-navy-900 bg-navy-900 text-white" : "border-ink-300 text-ink-600 hover:bg-ivory-50"
                 )}
               >
                 {t === "all" ? "All (66)" : t === "OT" ? "Old Testament (39)" : "New Testament (27)"}
@@ -446,7 +446,7 @@ export function AdminDevotionalsModule({
 
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
             <div className="col-span-2">
-              <label className="mb-1 block text-xs font-medium text-slate-600">Book</label>
+              <label className="mb-1 block text-xs font-medium text-ink-600">Book</label>
               <select
                 value={bookNumber}
                 onChange={(e) => {
@@ -454,7 +454,7 @@ export function AdminDevotionalsModule({
                   setBookNumber(next);
                   setChapter(1);
                 }}
-                className="w-full rounded-lg border border-slate-300 px-2 py-2 text-sm"
+                className="w-full rounded-lg border border-ink-300 px-2 py-2 text-sm"
               >
                 {booksForTestament.map((b) => (
                   <option key={b.bookNumber} value={b.bookNumber}>
@@ -464,11 +464,11 @@ export function AdminDevotionalsModule({
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">Chapter</label>
+              <label className="mb-1 block text-xs font-medium text-ink-600">Chapter</label>
               <select
                 value={chapter}
                 onChange={(e) => setChapter(Number(e.target.value))}
-                className="w-full rounded-lg border border-slate-300 px-2 py-2 text-sm"
+                className="w-full rounded-lg border border-ink-300 px-2 py-2 text-sm"
               >
                 {Array.from({ length: selectedBook.chapters }, (_, i) => i + 1).map((c) => (
                   <option key={c} value={c}>
@@ -478,34 +478,34 @@ export function AdminDevotionalsModule({
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">Verse</label>
+              <label className="mb-1 block text-xs font-medium text-ink-600">Verse</label>
               <input
                 type="number"
                 min={1}
                 value={verseStart}
                 onChange={(e) => setVerseStart(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-2 py-2 text-sm"
+                className="w-full rounded-lg border border-ink-300 px-2 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">To Verse (optional)</label>
+              <label className="mb-1 block text-xs font-medium text-ink-600">To Verse (optional)</label>
               <input
                 type="number"
                 min={1}
                 value={verseEnd}
                 onChange={(e) => setVerseEnd(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-2 py-2 text-sm"
+                className="w-full rounded-lg border border-ink-300 px-2 py-2 text-sm"
               />
             </div>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <label className="flex items-center gap-2 text-xs font-medium text-slate-600">
+            <label className="flex items-center gap-2 text-xs font-medium text-ink-600">
               Translation
               <select
                 value={translationEn}
                 onChange={(e) => setTranslationEn(e.target.value as "KJV" | "WEB" | "NLT")}
-                className="rounded-lg border border-slate-300 px-2 py-1.5 text-sm"
+                className="rounded-lg border border-ink-300 px-2 py-1.5 text-sm"
               >
                 <option value="KJV">KJV (King James)</option>
                 <option value="WEB">WEB (World English)</option>
@@ -526,11 +526,11 @@ export function AdminDevotionalsModule({
               Auto-Fetch Scripture Verse
             </button>
           </div>
-          {verseFetchNote && <p className="mt-2 text-xs text-amber-700">{verseFetchNote}</p>}
+          {verseFetchNote && <p className="mt-2 text-xs text-gold-700">{verseFetchNote}</p>}
 
           {/* Quick-pick favourite verses */}
           <div className="mt-4">
-            <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-ink-500">
               Quick-Select Favourite Verses
             </p>
             <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
@@ -562,7 +562,7 @@ export function AdminDevotionalsModule({
         </div>
 
         {/* Step 2: Write Your Devotional Message & Prayer */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
           <p className="text-sm font-semibold text-navy-900">Step 2 — Write Your Devotional Message &amp; Prayer</p>
 
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -590,12 +590,12 @@ export function AdminDevotionalsModule({
             {field("authorAm", "Author (Amharic)")}
           </div>
 
-          <label className="mt-4 flex items-center gap-2 text-sm text-slate-700">
+          <label className="mt-4 flex items-center gap-2 text-sm text-ink-700">
             <input
               type="checkbox"
               checked={form.isFeaturedToday}
               onChange={(e) => setForm((f) => ({ ...f, isFeaturedToday: e.target.checked }))}
-              className="h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+              className="h-4 w-4 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
             />
             Set immediately as &quot;Today&apos;s Key Scripture&quot; on the Homepage
           </label>
@@ -605,7 +605,7 @@ export function AdminDevotionalsModule({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-4 flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+            className="mt-4 flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {editingId ? "Save Changes" : "Publish Daily Scripture Devotional"}

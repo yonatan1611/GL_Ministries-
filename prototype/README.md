@@ -22,7 +22,7 @@ http://localhost:3000
 
 ## Key Client Presentation Talking Points
 
-Use these guided talking points during your client presentation with Apostle Daniel Makonnen, Pastor Aberham Bedasso, and ministry board members:
+Use these guided talking points during your client presentation with Pastor Daniel Makonnen, Pastor Aberham Getachew, and ministry board members:
 
 ### 1. Navigation & Global Header
 - **Current Site Issue:** Duplicate DOM navigation bars, raw database query URLs (`?page_id=28263`), and leaked template strings like *"Menu icon"*.
@@ -41,11 +41,11 @@ Use these guided talking points during your client presentation with Apostle Dan
 - **Redesign Solution:** Dedicated Dual Headquarters section presenting verified meeting times, physical addresses, direct telephone lines, and verified email addresses (`addis@glministries.org` and `dc@glministries.org`).
 
 ### 5. Consolidated About, History & Leadership
-- **Current Site Issue:** Redundant duplicate pages (`?page_id=28263` and `?page_id=28322`), 12+ spelling errors (*"Apostel"*, *"Makonen"*, *"comunisim"*), and an empty stub page for Senior Pastor Aberham Bedasso (`?page_id=28597`).
+- **Current Site Issue:** Redundant duplicate pages (`?page_id=28263` and `?page_id=28322`), 12+ spelling errors (*"Apostel"*, *"Makonen"*, *"comunisim"*), and an empty stub page for Senior Pastor Aberham Getachew (`?page_id=28597`).
 - **Redesign Solution:** A unified 4-tab interface combining:
   1. *Vision, Mission & 8 Core Values* (sourced from Aware HQ `gospellightethiopia.org`).
   2. *History Timeline (1970s-2026)* from Derg-era underground prayer to international ministry.
-  3. *Apostolic & Pastoral Leadership* with complete biographies for Apostle Daniel Makonnen and Pastor Aberham Bedasso.
+  3. *Apostolic & Pastoral Leadership* with complete biographies for Pastor Daniel Makonnen and Pastor Aberham Getachew.
   4. *Statement of Beliefs* detailing core biblical theology.
 
 ### 6. Sermons & Live Streaming Media Player
@@ -54,7 +54,7 @@ Use these guided talking points during your client presentation with Apostle Dan
 
 ### 7. Bilingual Book Store & Shopping Cart
 - **Current Site Issue:** Four untitled *"Buy"* buttons on `?page_id=28327` with no product descriptions or cart experience.
-- **Redesign Solution:** Rich publication cards for Apostle Daniel Makonnen's 4 major books with format selection (Print vs Digital PDF), price display in USD and ETB, and an interactive slide-over cart drawer with checkout simulation.
+- **Redesign Solution:** Rich publication cards for Pastor Daniel Makonnen's 4 major books with format selection (Print vs Digital PDF), price display in USD and ETB, and an interactive slide-over cart drawer with checkout simulation.
 
 ### 8. Dual-Currency Giving Portal (USD & ETB)
 - **Current Site Issue:** A one-line stub on `?page_id=28360` failing to support diaspora donors or domestic Ethiopian church members.

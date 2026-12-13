@@ -140,7 +140,7 @@ export type DonationInput = DonationPartnerInput;
 
 export const bookOrderItemSchema = z.object({
   bookId: z.string().min(1, "Missing book reference."),
-  format: z.enum(["Print", "PDF"]),
+  format: z.enum(["Print"]),
   quantity: z
     .number()
     .int("Quantity must be a whole number.")
@@ -148,28 +148,15 @@ export const bookOrderItemSchema = z.object({
     .max(25, "Quantity cannot exceed 25 per item."),
 });
 
-export const bookOrderSchema = z
-  .object({
-    items: z
-      .array(bookOrderItemSchema)
-      .min(1, "Add at least one book to your order."),
-    customerName: sanitizedString(2, 120),
-    customerEmail: emailField,
-    shippingCity: sanitizedString(1, 120),
-    shippingCountry: sanitizedString(1, 120),
-  })
-  .superRefine((data, ctx) => {
-    // Digital-only orders (all PDF) don't need a real shipping address,
-    // but we still require city/country so receipts can show a locale.
-    const hasPrint = data.items.some((item) => item.format === "Print");
-    if (hasPrint && data.shippingCountry.length < 2) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["shippingCountry"],
-        message: "A shipping country is required for print orders.",
-      });
-    }
-  });
+export const bookOrderSchema = z.object({
+  items: z
+    .array(bookOrderItemSchema)
+    .min(1, "Add at least one book to your order."),
+  customerName: sanitizedString(2, 120),
+  customerEmail: emailField,
+  shippingCity: sanitizedString(1, 120),
+  shippingCountry: sanitizedString(2, 120),
+});
 
 export type BookOrderInput = z.infer<typeof bookOrderSchema>;
 
@@ -463,7 +450,6 @@ export const newBookSchema = z.object({
   authorAm: sanitizedString(0, 120).optional(),
   coverImageUrl: coverImageUrlField,
   priceUsdPrint: z.number().positive().finite(),
-  priceUsdPdf: z.number().positive().finite(),
   pages: z.number().int().positive().optional(),
   isbn: sanitizedString(0, 40).optional(),
   synopsisEn: sanitizedString(10, 4000),

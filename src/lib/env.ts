@@ -69,11 +69,11 @@ const envSchema = z.object({
   // shipped a typo'd US contact address (`dc@glmministries.org`, double
   // "m") — the correct domain is `glministries.org`, enforced here so it
   // can never silently regress.
-  GLM_ADDIS_EMAIL: z
+  NEXT_PUBLIC_GLM_ADDIS_EMAIL: z
     .string()
     .email()
     .default("addis@glministries.org"),
-  GLM_DC_EMAIL: z
+  NEXT_PUBLIC_GLM_DC_EMAIL: z
     .string()
     .email()
     .refine(
@@ -83,8 +83,8 @@ const envSchema = z.object({
     .default("dc@glministries.org"),
 
   // Official ministry contact phone numbers (Ethiopia HQ + US/DC office).
-  GLM_ADDIS_PHONE: z.string().min(1).default("+251-113-718847"),
-  GLM_DC_PHONE: z.string().min(1).default("+1-703-587-5099"),
+  NEXT_PUBLIC_GLM_ADDIS_PHONE: z.string().min(1).default("+251-113-718847"),
+  NEXT_PUBLIC_GLM_DC_PHONE: z.string().min(1).default("+1-703-587-5099"),
 
   // Official social/media presence — public URLs, not secrets.
   // NOTE: `web.facebook.com/EGLIC` is the URL named in the client brief,
@@ -112,10 +112,10 @@ function loadEnv(): Env {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NEXT_PUBLIC_TITHELY_URL: process.env.NEXT_PUBLIC_TITHELY_URL,
     YOUTUBE_CHANNEL_ID: process.env.YOUTUBE_CHANNEL_ID,
-    GLM_ADDIS_EMAIL: process.env.GLM_ADDIS_EMAIL,
-    GLM_DC_EMAIL: process.env.GLM_DC_EMAIL,
-    GLM_ADDIS_PHONE: process.env.GLM_ADDIS_PHONE,
-    GLM_DC_PHONE: process.env.GLM_DC_PHONE,
+    NEXT_PUBLIC_GLM_ADDIS_EMAIL: process.env.NEXT_PUBLIC_GLM_ADDIS_EMAIL,
+    NEXT_PUBLIC_GLM_DC_EMAIL: process.env.NEXT_PUBLIC_GLM_DC_EMAIL,
+    NEXT_PUBLIC_GLM_ADDIS_PHONE: process.env.NEXT_PUBLIC_GLM_ADDIS_PHONE,
+    NEXT_PUBLIC_GLM_DC_PHONE: process.env.NEXT_PUBLIC_GLM_DC_PHONE,
     NEXT_PUBLIC_FACEBOOK_URL: process.env.NEXT_PUBLIC_FACEBOOK_URL,
     NEXT_PUBLIC_TELEGRAM_URL: process.env.NEXT_PUBLIC_TELEGRAM_URL,
     NEXT_PUBLIC_INSTAGRAM_URL: process.env.NEXT_PUBLIC_INSTAGRAM_URL,
@@ -137,14 +137,14 @@ export const env = loadEnv();
 
 /** Official ministry contact emails, re-exported for convenience. */
 export const CONTACT_EMAILS = {
-  addis: env.GLM_ADDIS_EMAIL,
-  dc: env.GLM_DC_EMAIL,
+  addis: env.NEXT_PUBLIC_GLM_ADDIS_EMAIL,
+  dc: env.NEXT_PUBLIC_GLM_DC_EMAIL,
 } as const;
 
 /** Official ministry contact phone numbers, re-exported for convenience. */
 export const CONTACT_PHONES = {
-  addis: env.GLM_ADDIS_PHONE,
-  dc: env.GLM_DC_PHONE,
+  addis: env.NEXT_PUBLIC_GLM_ADDIS_PHONE,
+  dc: env.NEXT_PUBLIC_GLM_DC_PHONE,
 } as const;
 
 /** Official social/media links, re-exported for convenience. */

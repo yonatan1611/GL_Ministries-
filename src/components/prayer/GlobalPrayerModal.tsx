@@ -40,18 +40,18 @@ export function GlobalPrayerModal() {
           <h3 className="font-display text-lg font-bold text-navy-900">
             {dict.prayerModal.confirmTitle}
           </h3>
-          <p className="text-sm text-slate-600">{dict.prayerModal.confirmBody}</p>
+          <p className="text-sm text-ink-600">{dict.prayerModal.confirmBody}</p>
           <button
             type="button"
             onClick={handleClose}
-            className="mt-3 w-full rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+            className="mt-3 w-full rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700"
           >
             {dict.buttons.close}
           </button>
         </div>
       ) : (
         <>
-          <p className="mb-3 text-sm text-slate-600">{dict.prayerModal.subtitle}</p>
+          <p className="mb-3 text-sm text-ink-600">{dict.prayerModal.subtitle}</p>
           <PrayerRequestForm locale={locale} onSuccess={() => setIsConfirmed(true)} idPrefix="prayer-modal" />
         </>
       )}

@@ -10,17 +10,17 @@ export function ScriptureDividerBanner({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
 
   return (
-    <section className="border-y-2 border-amber-600 bg-navy-950 px-4 py-14 text-center sm:px-6 lg:px-8">
+    <section className="bg-navy-950 px-5 py-16 text-center sm:px-8 md:py-24">
       <blockquote className="mx-auto max-w-3xl font-display text-xl italic leading-relaxed text-white sm:text-2xl">
         {dict.scriptureDivider.quoteEn}
       </blockquote>
-      <p className="mt-3 font-nav text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
+      <p className="mt-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
         {dict.scriptureDivider.referenceEn}
       </p>
       <blockquote className="mx-auto mt-6 max-w-3xl font-display text-lg italic leading-relaxed text-navy-100 sm:text-xl">
         {dict.scriptureDivider.quoteAm}
       </blockquote>
-      <p className="mt-3 font-nav text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
+      <p className="mt-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
         {dict.scriptureDivider.referenceAm}
       </p>
     </section>

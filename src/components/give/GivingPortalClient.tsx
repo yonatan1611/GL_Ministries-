@@ -204,10 +204,10 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
         {MONTHLY_OFFER_BOOK && (
           <div
             id="partnership"
-            className="flex flex-col items-center gap-6 rounded-2xl border border-amber-300 bg-amber-50 p-6 text-center shadow-sm sm:flex-row sm:items-center sm:text-left"
+            className="flex flex-col items-center gap-6 rounded-2xl border border-gold-300 bg-gold-50 p-6 text-center shadow-sm sm:flex-row sm:items-center sm:text-left"
           >
             {MONTHLY_OFFER_BOOK.coverImageUrl && (
-              <div className="relative h-40 w-28 shrink-0 overflow-hidden rounded-xl border border-amber-500/40 shadow-md">
+              <div className="relative h-40 w-28 shrink-0 overflow-hidden rounded-xl border border-gold-500/40 shadow-md">
                 <BookCoverImage
                   src={MONTHLY_OFFER_BOOK.coverImageUrl}
                   alt={locale === "am" ? MONTHLY_OFFER_BOOK.titleAm : MONTHLY_OFFER_BOOK.titleEn}
@@ -218,18 +218,18 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
             )}
             <div className="flex-1">
               <h2 className="flex items-center justify-center gap-2 font-display text-lg font-bold text-navy-900 sm:justify-start sm:text-xl">
-                <Gift className="h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
+                <Gift className="h-5 w-5 shrink-0 text-gold-600" aria-hidden="true" />
                 {dict.give.partnershipBannerTitle}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{dict.give.partnershipBannerBody}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-600">{dict.give.partnershipBannerBody}</p>
 
-              <label className="mt-4 flex items-start gap-2.5 rounded-lg border border-amber-300 bg-white p-3 text-left text-sm text-slate-700">
+              <label className="mt-4 flex items-start gap-2.5 rounded-lg border border-gold-300 bg-white p-3 text-left text-sm text-ink-700">
                 <input
                   type="checkbox"
                   checked={claimMonthlyBookOffer}
                   disabled={frequency === "one-time"}
                   onChange={(e) => setClaimMonthlyBookOffer(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-amber-600"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-gold-600"
                 />
                 <span>
                   {dict.give.claimOfferCheckboxTemplate.replace(
@@ -239,13 +239,13 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
                 </span>
               </label>
               {frequency === "one-time" && (
-                <p className="mt-1.5 text-xs text-amber-700">{dict.give.claimOfferMonthlyOnlyNote}</p>
+                <p className="mt-1.5 text-xs text-gold-700">{dict.give.claimOfferMonthlyOnlyNote}</p>
               )}
             </div>
           </div>
         )}
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
           <div className="mt-6">
             <p className="text-sm font-semibold text-navy-800">{dict.give.amountSectionLabel}</p>
             <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-5 sm:gap-2">
@@ -258,13 +258,13 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
                   className={cn(
                     "min-h-[48px] touch-manipulation rounded-lg border px-3 py-2.5 text-sm font-semibold transition-transform active:scale-[0.98]",
                     !isCustomAmount && amount === preset
-                      ? "border-amber-600 bg-amber-50 text-amber-800"
-                      : "border-slate-300 text-slate-600 hover:bg-slate-50"
+                      ? "border-gold-600 bg-gold-50 text-gold-800"
+                      : "border-ink-300 text-ink-600 hover:bg-ivory-50"
                   )}
                 >
                   {`$${preset}`}
                   {preset === MONTHLY_PARTNER_USD && (
-                    <span className="ml-1 block text-[10px] font-normal text-amber-700">
+                    <span className="ml-1 block text-[10px] font-normal text-gold-700">
                       {dict.give.monthlyPartnerSuffix}
                     </span>
                   )}
@@ -276,7 +276,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
                 {dict.give.customAmountLabel}
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">$</span>
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-ink-400">$</span>
                 <input
                   id="give-custom-amount"
                   type="number"
@@ -286,8 +286,8 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
                   value={customAmountInput}
                   onChange={(e) => handleCustomAmountChange(e.target.value)}
                   className={cn(
-                    "w-full rounded-lg border py-2.5 pl-8 pr-3 text-sm focus:border-amber-500 focus:outline-none",
-                    isCustomAmount ? "border-amber-500" : "border-slate-300"
+                    "w-full rounded-lg border py-2.5 pl-8 pr-3 text-sm focus:border-gold-500 focus:outline-none",
+                    isCustomAmount ? "border-gold-500" : "border-ink-300"
                   )}
                 />
               </div>
@@ -309,8 +309,8 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
                     className={cn(
                       "flex items-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium",
                       paymentMethod === option.value
-                        ? "border-amber-600 bg-amber-50 text-amber-800"
-                        : "border-slate-300 text-slate-600 hover:bg-slate-50"
+                        ? "border-gold-600 bg-gold-50 text-gold-800"
+                        : "border-ink-300 text-ink-600 hover:bg-ivory-50"
                     )}
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -322,13 +322,13 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
           </div>
 
           {paymentMethod === "tithely" && (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-amber-400 bg-amber-50 p-4">
-              <p className="text-sm text-amber-800">{dict.give.tithelyBoxBody}</p>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-gold-400 bg-gold-50 p-4">
+              <p className="text-sm text-gold-800">{dict.give.tithelyBoxBody}</p>
               <a
                 href={SOCIAL_LINKS.tithelyGivingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex shrink-0 items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
+                className="flex shrink-0 items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white hover:bg-gold-700"
               >
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 {dict.give.launchTithelyCta}
@@ -337,17 +337,17 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
           )}
 
           {paymentMethod === "check" && (
-            <div className="mt-5 rounded-xl border border-dashed border-amber-400 bg-amber-50 p-4">
-              <p className="text-sm text-amber-800">{dict.give.checkBoxBody}</p>
+            <div className="mt-5 rounded-xl border border-dashed border-gold-400 bg-gold-50 p-4">
+              <p className="text-sm text-gold-800">{dict.give.checkBoxBody}</p>
               <p className="mt-2 text-sm font-semibold text-navy-900">
                 Gospel Light Ministries International
               </p>
-              <p className="text-sm text-amber-700">85 South Bragg St, Suite 600, Alexandria, VA 22312</p>
+              <p className="text-sm text-gold-700">85 South Bragg St, Suite 600, Alexandria, VA 22312</p>
             </div>
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
           <p className="text-sm font-semibold text-navy-800">{dict.give.sectionTitle}</p>
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
             {(["one-time", "monthly", "annual"] as const).map((option) => (
@@ -359,8 +359,8 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
                 className={cn(
                   "rounded-lg border px-3 py-2.5 text-sm font-medium",
                   frequency === option
-                    ? "border-amber-600 bg-amber-50 text-amber-800"
-                    : "border-slate-300 text-slate-600 hover:bg-slate-50"
+                    ? "border-gold-600 bg-gold-50 text-gold-800"
+                    : "border-ink-300 text-ink-600 hover:bg-ivory-50"
                 )}
               >
                 {option === "one-time"
@@ -380,7 +380,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
               id="give-fund"
               value={fund}
               onChange={(e) => setFund(e.target.value as DonationFund)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2.5 text-sm focus:border-gold-500 focus:outline-none"
             >
               {DONATION_FUNDS.map((option) => (
                 <option key={option} value={option}>
@@ -391,11 +391,11 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
           <p className="text-sm font-semibold text-navy-800">{dict.give.donorDetailsTitle}</p>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="give-name" className="mb-1 block text-xs font-medium text-slate-600">
+              <label htmlFor="give-name" className="mb-1 block text-xs font-medium text-ink-600">
                 {dict.forms.fullName}
               </label>
               <input
@@ -406,13 +406,13 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
                 onChange={(e) => setForm((f) => ({ ...f, donorName: e.target.value }))}
                 className={cn(
                   "w-full rounded-lg border px-3 py-2 text-sm",
-                  errors.donorName ? "border-red-500" : "border-slate-300"
+                  errors.donorName ? "border-red-500" : "border-ink-300"
                 )}
               />
               {errors.donorName && <p className="mt-1 text-xs text-red-600">{errors.donorName}</p>}
             </div>
             <div>
-              <label htmlFor="give-email" className="mb-1 block text-xs font-medium text-slate-600">
+              <label htmlFor="give-email" className="mb-1 block text-xs font-medium text-ink-600">
                 {dict.forms.email}
               </label>
               <input
@@ -423,13 +423,13 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
                 onChange={(e) => setForm((f) => ({ ...f, donorEmail: e.target.value }))}
                 className={cn(
                   "w-full rounded-lg border px-3 py-2 text-sm",
-                  errors.donorEmail ? "border-red-500" : "border-slate-300"
+                  errors.donorEmail ? "border-red-500" : "border-ink-300"
                 )}
               />
               {errors.donorEmail && <p className="mt-1 text-xs text-red-600">{errors.donorEmail}</p>}
             </div>
             <div>
-              <label htmlFor="give-phone" className="mb-1 block text-xs font-medium text-slate-600">
+              <label htmlFor="give-phone" className="mb-1 block text-xs font-medium text-ink-600">
                 {dict.forms.phone}
               </label>
               <input
@@ -439,12 +439,12 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
                 autoComplete="tel"
                 value={form.donorPhone}
                 onChange={(e) => setForm((f) => ({ ...f, donorPhone: e.target.value }))}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
               />
             </div>
           </div>
           <div className="mt-4">
-            <label htmlFor="give-prayer-note" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="give-prayer-note" className="mb-1 block text-xs font-medium text-ink-600">
               {dict.forms.prayerNote}
             </label>
             <textarea
@@ -452,7 +452,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
               rows={3}
               value={form.prayerNote}
               onChange={(e) => setForm((f) => ({ ...f, prayerNote: e.target.value }))}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
             />
           </div>
 
@@ -460,7 +460,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-600 px-4 py-3 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+              className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-gold-600 px-4 py-3 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
             >
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -475,7 +475,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
 
       {/* Right column: trust, impact, and mail-in giving */}
       <div className="flex flex-col gap-6">
-        <AnimatedContent distance={30} duration={0.6} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <AnimatedContent distance={30} duration={0.6} className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
           <p className="font-display text-base font-bold text-navy-900">{dict.give.impactTitle}</p>
           <div className="mt-4 flex flex-col gap-4">
             {[
@@ -484,10 +484,10 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
               { icon: Radio, title: dict.give.impactBroadcastTitle, body: dict.give.impactBroadcastBody },
             ].map((card) => (
               <div key={card.title} className="flex gap-3">
-                <card.icon className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
+                <card.icon className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-semibold text-navy-800">{card.title}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{card.body}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-ink-500">{card.body}</p>
                 </div>
               </div>
             ))}
@@ -496,50 +496,50 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
 
         <AnimatedContent distance={30} duration={0.6} delay={0.1} className="rounded-2xl border border-navy-800 bg-navy-950 p-6 text-white">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-amber-400" aria-hidden="true" />
+            <ShieldCheck className="h-5 w-5 text-gold-400" aria-hidden="true" />
             <p className="font-display text-base font-bold">{dict.give.taxBadgeTitle}</p>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">{dict.give.taxBadgeBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-300">{dict.give.taxBadgeBody}</p>
         </AnimatedContent>
 
-        <AnimatedContent distance={30} duration={0.6} delay={0.2} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <AnimatedContent distance={30} duration={0.6} delay={0.2} className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
           <p className="font-display text-base font-bold text-navy-900">{dict.give.checkWireTitle}</p>
 
-          <div className="mt-4 border-t border-slate-100 pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <div className="mt-4 border-t border-ink-100 pt-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
               {dict.give.usOfficeGiveLabel}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-ink-500">
               {dict.give.payableToLabel}: <span className="font-medium text-navy-900">Gospel Light Ministries International</span>
             </p>
-            <p className="mt-2 flex items-start gap-2 text-sm text-slate-600">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+            <p className="mt-2 flex items-start gap-2 text-sm text-ink-600">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
               85 South Bragg Street, Suite 600, Alexandria, VA 22312
             </p>
-            <a href={`tel:${DC_PHONE}`} className="mt-1 flex items-center gap-2 text-sm text-slate-600 hover:text-amber-700">
-              <Phone className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+            <a href={`tel:${DC_PHONE}`} className="mt-1 flex items-center gap-2 text-sm text-ink-600 hover:text-gold-700">
+              <Phone className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
               {DC_PHONE}
             </a>
-            <a href={`mailto:${DC_EMAIL}`} className="flex items-center gap-2 text-sm text-slate-600 hover:text-amber-700">
-              <Mail className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+            <a href={`mailto:${DC_EMAIL}`} className="flex items-center gap-2 text-sm text-ink-600 hover:text-gold-700">
+              <Mail className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
               {DC_EMAIL}
             </a>
           </div>
 
-          <div className="mt-4 border-t border-slate-100 pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <div className="mt-4 border-t border-ink-100 pt-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
               {dict.give.addisOfficeGiveLabel}
             </p>
-            <p className="mt-2 flex items-start gap-2 text-sm text-slate-600">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+            <p className="mt-2 flex items-start gap-2 text-sm text-ink-600">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
               Aware, Kirkos Sub-City, P.O. Box 12992, Addis Ababa, Ethiopia
             </p>
-            <a href={`tel:${HQ_PHONE}`} className="mt-1 flex items-center gap-2 text-sm text-slate-600 hover:text-amber-700">
-              <Phone className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+            <a href={`tel:${HQ_PHONE}`} className="mt-1 flex items-center gap-2 text-sm text-ink-600 hover:text-gold-700">
+              <Phone className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
               {HQ_PHONE}
             </a>
-            <a href={`mailto:${HQ_EMAIL}`} className="flex items-center gap-2 text-sm text-slate-600 hover:text-amber-700">
-              <Mail className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+            <a href={`mailto:${HQ_EMAIL}`} className="flex items-center gap-2 text-sm text-ink-600 hover:text-gold-700">
+              <Mail className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
               {HQ_EMAIL}
             </a>
           </div>

@@ -119,8 +119,8 @@ export function InteractivePaymentGatewayModal({
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={dict.give.payModalTitle} closeLabel={dict.buttons.close}>
-      <div className="flex flex-col gap-4 text-sm text-slate-700">
-        <div className="flex items-start gap-2 rounded-lg border border-dashed border-amber-400 bg-amber-50 p-3 text-xs text-amber-800">
+      <div className="flex flex-col gap-4 text-sm text-ink-700">
+        <div className="flex items-start gap-2 rounded-lg border border-dashed border-gold-400 bg-gold-50 p-3 text-xs text-gold-800">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           {dict.give.payModalTestModeNotice}
         </div>
@@ -128,7 +128,7 @@ export function InteractivePaymentGatewayModal({
         {paymentMethod === "card" ? (
           <>
             <div>
-              <label htmlFor="pay-card-number" className="mb-1 block text-xs font-medium text-slate-600">
+              <label htmlFor="pay-card-number" className="mb-1 block text-xs font-medium text-ink-600">
                 {dict.give.cardNumberLabel}
               </label>
               <input
@@ -138,14 +138,14 @@ export function InteractivePaymentGatewayModal({
                 value={cardNumber}
                 onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
                 className={`w-full rounded-lg border px-3 py-2 font-mono text-sm focus:outline-none ${
-                  errors.cardNumber ? "border-red-500" : "border-slate-300 focus:border-amber-500"
+                  errors.cardNumber ? "border-red-500" : "border-ink-300 focus:border-gold-500"
                 }`}
               />
               {errors.cardNumber && <p className="mt-1 text-xs text-red-600">{errors.cardNumber}</p>}
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label htmlFor="pay-expiry" className="mb-1 block text-xs font-medium text-slate-600">
+                <label htmlFor="pay-expiry" className="mb-1 block text-xs font-medium text-ink-600">
                   {dict.give.cardExpiryLabel}
                 </label>
                 <input
@@ -155,13 +155,13 @@ export function InteractivePaymentGatewayModal({
                   value={expiry}
                   onChange={(e) => setExpiry(formatExpiry(e.target.value))}
                   className={`w-full rounded-lg border px-3 py-2 font-mono text-sm focus:outline-none ${
-                    errors.expiry ? "border-red-500" : "border-slate-300 focus:border-amber-500"
+                    errors.expiry ? "border-red-500" : "border-ink-300 focus:border-gold-500"
                   }`}
                 />
                 {errors.expiry && <p className="mt-1 text-xs text-red-600">{errors.expiry}</p>}
               </div>
               <div>
-                <label htmlFor="pay-cvc" className="mb-1 block text-xs font-medium text-slate-600">
+                <label htmlFor="pay-cvc" className="mb-1 block text-xs font-medium text-ink-600">
                   {dict.give.cardCvcLabel}
                 </label>
                 <input
@@ -171,13 +171,13 @@ export function InteractivePaymentGatewayModal({
                   value={cvc}
                   onChange={(e) => setCvc(e.target.value.replace(/\D/g, "").slice(0, 4))}
                   className={`w-full rounded-lg border px-3 py-2 font-mono text-sm focus:outline-none ${
-                    errors.cvc ? "border-red-500" : "border-slate-300 focus:border-amber-500"
+                    errors.cvc ? "border-red-500" : "border-ink-300 focus:border-gold-500"
                   }`}
                 />
                 {errors.cvc && <p className="mt-1 text-xs text-red-600">{errors.cvc}</p>}
               </div>
               <div>
-                <label htmlFor="pay-zip" className="mb-1 block text-xs font-medium text-slate-600">
+                <label htmlFor="pay-zip" className="mb-1 block text-xs font-medium text-ink-600">
                   {dict.give.cardZipLabel}
                 </label>
                 <input
@@ -186,7 +186,7 @@ export function InteractivePaymentGatewayModal({
                   value={zip}
                   onChange={(e) => setZip(e.target.value.slice(0, 10))}
                   className={`w-full rounded-lg border px-3 py-2 font-mono text-sm focus:outline-none ${
-                    errors.zip ? "border-red-500" : "border-slate-300 focus:border-amber-500"
+                    errors.zip ? "border-red-500" : "border-ink-300 focus:border-gold-500"
                   }`}
                 />
                 {errors.zip && <p className="mt-1 text-xs text-red-600">{errors.zip}</p>}
@@ -194,7 +194,7 @@ export function InteractivePaymentGatewayModal({
             </div>
           </>
         ) : (
-          <div className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-6 text-navy-900">
+          <div className="flex items-center justify-center gap-2 rounded-lg border border-ink-200 bg-ivory-50 p-6 text-navy-900">
             <Wallet className="h-6 w-6" aria-hidden="true" />
             <span className="font-semibold">Apple Pay / Google Pay</span>
           </div>
@@ -204,7 +204,7 @@ export function InteractivePaymentGatewayModal({
           type="button"
           onClick={handleConfirm}
           disabled={isProcessing}
-          className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-600 px-4 py-3 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+          className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-gold-600 px-4 py-3 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
         >
           {isProcessing ? (
             <>

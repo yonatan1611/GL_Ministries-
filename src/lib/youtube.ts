@@ -14,6 +14,14 @@ export function getYoutubeThumbnailUrl(videoId: string): string {
   return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 }
 
+/** The true-HD 1280x720 thumbnail YouTube generates from the video's
+ *  own frames — doesn't exist for every upload, so always pair this
+ *  with a `hqdefault` fallback (see `YoutubeThumbnail`) rather than
+ *  using it alone. */
+export function getYoutubeMaxResThumbnailUrl(videoId: string): string {
+  return `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+}
+
 /** Muted, autoplaying, looping ambient background embed — used for the
  *  homepage hero's worship-video backdrop. `playlistIds` (primary id
  *  first) makes YouTube loop across all of them instead of restarting

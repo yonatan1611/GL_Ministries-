@@ -185,7 +185,7 @@ export function AdminShell({
     return (
       <div className="flex h-full select-none flex-col">
         {/* Brand header — fixed at the top of the sidebar */}
-        <div className="flex h-16 shrink-0 items-center gap-2.5 border-b border-slate-800/80 px-5">
+        <div className="flex h-16 shrink-0 items-center gap-2.5 border-b border-ink-800/80 px-5">
           <Image
             src="/brand/glm-logo.jpg"
             alt=""
@@ -195,7 +195,7 @@ export function AdminShell({
           />
           <div className="min-w-0">
             <p className="truncate text-sm font-bold uppercase tracking-wide text-white">GLM Executive Admin</p>
-            <p className="truncate text-[11px] text-slate-400">Washington, D.C. &amp; Global Synods</p>
+            <p className="truncate text-[11px] text-ink-400">Washington, D.C. &amp; Global Synods</p>
           </div>
         </div>
 
@@ -217,7 +217,7 @@ export function AdminShell({
                 aria-pressed={isActive}
                 className={cn(
                   "flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition-colors",
-                  isActive ? "bg-blue-600 text-white" : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  isActive ? "bg-blue-600 text-white" : "text-ink-300 hover:bg-ink-800 hover:text-white"
                 )}
               >
                 <span className="flex min-w-0 items-center gap-2.5">
@@ -228,7 +228,7 @@ export function AdminShell({
                   <span
                     className={cn(
                       "shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold",
-                      isActive ? "bg-white/20 text-white" : "bg-slate-800 text-slate-300"
+                      isActive ? "bg-white/20 text-white" : "bg-ink-800 text-ink-300"
                     )}
                   >
                     {count}
@@ -240,12 +240,12 @@ export function AdminShell({
         </nav>
 
         {/* Sidebar footer — fixed at the bottom */}
-        <div className="flex shrink-0 flex-col gap-2 border-t border-slate-800/80 p-4">
+        <div className="flex shrink-0 flex-col gap-2 border-t border-ink-800/80 p-4">
           <Link
             href={`/${locale}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white"
+            className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-ink-300 hover:bg-ink-800 hover:text-white"
           >
             View Live Website ↗
           </Link>
@@ -256,7 +256,7 @@ export function AdminShell({
           <button
             type="button"
             onClick={onLogout}
-            className="flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-2 text-xs font-semibold text-white hover:bg-amber-700"
+            className="flex items-center gap-1.5 rounded-lg bg-gold-600 px-3 py-2 text-xs font-semibold text-white hover:bg-gold-700"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             Lock / Sign Out
@@ -267,9 +267,9 @@ export function AdminShell({
   }
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-slate-50">
+    <div className="flex h-dvh w-full overflow-hidden bg-ivory-50">
       {/* Desktop sidebar — locked full-height, never scrolls with the page */}
-      <aside className="hidden h-full w-64 shrink-0 select-none flex-col border-r border-slate-800 bg-[#091528] text-slate-200 lg:flex">
+      <aside className="hidden h-full w-64 shrink-0 select-none flex-col border-r border-ink-800 bg-[#091528] text-ink-200 lg:flex">
         <SidebarContent />
       </aside>
 
@@ -282,7 +282,7 @@ export function AdminShell({
             onClick={() => setIsMobileSidebarOpen(false)}
             className="absolute inset-0 bg-black/50"
           />
-          <aside className="relative z-10 flex h-full w-64 flex-col border-r border-slate-800 bg-[#091528] text-slate-200">
+          <aside className="relative z-10 flex h-full w-64 flex-col border-r border-ink-800 bg-[#091528] text-ink-200">
             <SidebarContent />
           </aside>
         </div>
@@ -291,19 +291,19 @@ export function AdminShell({
       {/* Right column: locked top header + independently scrollable content */}
       <div className="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
         {/* Locked top command bar — never moves when the content below scrolls */}
-        <header className="z-30 flex h-16 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-4 shadow-sm sm:px-6">
+        <header className="z-30 flex h-16 shrink-0 items-center gap-3 border-b border-ink-200 bg-white px-4 shadow-sm sm:px-6">
           <button
             type="button"
             onClick={() => setIsMobileSidebarOpen(true)}
             aria-label="Open menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-600 hover:bg-ivory-100 lg:hidden"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
 
           <div className="relative min-w-0 flex-1">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
               aria-hidden="true"
             />
             <input
@@ -311,10 +311,10 @@ export function AdminShell({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search donors, orders, prayer requests, sermons, subscribers… (⌘K)"
-              className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-amber-500 focus:outline-none"
+              className="w-full rounded-lg border border-ink-300 py-2 pl-9 pr-3 text-sm focus:border-gold-500 focus:outline-none"
             />
             {searchResults.length > 0 && (
-              <div className="absolute left-0 right-0 top-full z-20 mt-1 max-h-80 overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-lg">
+              <div className="absolute left-0 right-0 top-full z-20 mt-1 max-h-80 overflow-y-auto rounded-lg border border-ink-200 bg-white shadow-lg">
                 {searchResults.map((hit, index) => (
                   <button
                     key={index}
@@ -323,10 +323,10 @@ export function AdminShell({
                       onModuleChange(hit.module);
                       setSearchQuery("");
                     }}
-                    className="flex w-full flex-col items-start gap-0.5 border-b border-slate-100 px-3 py-2 text-left last:border-b-0 hover:bg-slate-50"
+                    className="flex w-full flex-col items-start gap-0.5 border-b border-ink-100 px-3 py-2 text-left last:border-b-0 hover:bg-ivory-50"
                   >
                     <span className="text-sm font-semibold text-navy-900">{hit.label}</span>
-                    <span className="text-xs text-slate-500">{hit.sublabel}</span>
+                    <span className="text-xs text-ink-500">{hit.sublabel}</span>
                   </button>
                 ))}
               </div>
@@ -336,7 +336,7 @@ export function AdminShell({
           <select
             value={dateRange}
             onChange={(e) => onDateRangeChange(e.target.value as DateRangeFilter)}
-            className="hidden shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 sm:block"
+            className="hidden shrink-0 rounded-lg border border-ink-300 px-3 py-2 text-xs font-semibold text-ink-700 sm:block"
           >
             {(Object.keys(DATE_RANGE_LABELS) as DateRangeFilter[]).map((range) => (
               <option key={range} value={range}>
@@ -355,13 +355,13 @@ export function AdminShell({
               <span className="hidden sm:inline">Quick Create</span>
             </button>
             {isQuickCreateOpen && (
-              <div className="absolute right-0 top-full z-20 mt-1 w-64 rounded-lg border border-slate-200 bg-white py-1.5 shadow-lg">
+              <div className="absolute right-0 top-full z-20 mt-1 w-64 rounded-lg border border-ink-200 bg-white py-1.5 shadow-lg">
                 {QUICK_CREATE_ACTIONS.map((action) => (
                   <button
                     key={action.id}
                     type="button"
                     onClick={() => handleQuickCreate(action.id)}
-                    className="block w-full px-3 py-2 text-left text-sm font-medium text-navy-900 hover:bg-slate-50"
+                    className="block w-full px-3 py-2 text-left text-sm font-medium text-navy-900 hover:bg-ivory-50"
                   >
                     {action.label}
                   </button>
@@ -374,7 +374,7 @@ export function AdminShell({
             type="button"
             onClick={onRefresh}
             disabled={isLoadingData}
-            className="flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg border border-ink-300 px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-ivory-50 disabled:opacity-60"
           >
             <RefreshCcw className={cn("h-3.5 w-3.5", isLoadingData && "animate-spin")} aria-hidden="true" />
             <span className="hidden sm:inline">Sync Live Data</span>

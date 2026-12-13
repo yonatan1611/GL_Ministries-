@@ -42,14 +42,14 @@ function KpiCard({
       type="button"
       onClick={onClick}
       disabled={!onClick}
-      className="flex flex-col items-start gap-2 rounded-xl border border-slate-200 bg-white p-5 text-left shadow-sm transition-shadow enabled:hover:shadow-md disabled:cursor-default"
+      className="flex flex-col items-start gap-2 rounded-xl border border-ink-200 bg-white p-5 text-left shadow-sm transition-shadow enabled:hover:shadow-md disabled:cursor-default"
     >
       <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{label}</p>
       <p className="font-display text-2xl font-bold text-navy-900">{value}</p>
-      {detail && <p className="text-xs text-slate-500">{detail}</p>}
+      {detail && <p className="text-xs text-ink-500">{detail}</p>}
     </button>
   );
 }
@@ -61,10 +61,10 @@ function BarRow({ label, value, max, formatted }: { label: string; value: number
   return (
     <div>
       <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="text-slate-600">{label}</span>
+        <span className="text-ink-600">{label}</span>
         <span className="font-semibold text-navy-900">{formatted}</span>
       </div>
-      <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+      <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-ivory-100">
         <div className="h-full rounded-full bg-blue-600" style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -100,7 +100,7 @@ function DonutChart({ segments }: { segments: { label: string; value: number }[]
       </div>
       <ul className="flex flex-col gap-1.5">
         {segments.map((segment, index) => (
-          <li key={segment.label} className="flex items-center gap-2 text-xs text-slate-600">
+          <li key={segment.label} className="flex items-center gap-2 text-xs text-ink-600">
             <span
               className="h-2.5 w-2.5 shrink-0 rounded-full"
               style={{ backgroundColor: DONUT_COLORS[index % DONUT_COLORS.length] }}
@@ -250,7 +250,7 @@ export function AdminOverviewModule({ snapshot, dateRange, onModuleChange }: Adm
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="font-display text-xl font-bold text-navy-900">Executive Overview</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-ink-500">
           Real-time ministry metrics across Washington, D.C. and the Ethiopian synod network.
         </p>
       </div>
@@ -303,7 +303,7 @@ export function AdminOverviewModule({ snapshot, dateRange, onModuleChange }: Adm
 
       {/* Charts */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+        <div className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm lg:col-span-2">
           <p className="text-sm font-semibold text-navy-900">Stewardship by Fund Designation</p>
           <div className="mt-4 flex flex-col gap-3">
             {fundBreakdown.map((row) => (
@@ -318,21 +318,21 @@ export function AdminOverviewModule({ snapshot, dateRange, onModuleChange }: Adm
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
           <p className="text-sm font-semibold text-navy-900">Giving Frequency</p>
           <div className="mt-4">
             <DonutChart segments={frequencySegments} />
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
           <p className="text-sm font-semibold text-navy-900">Payment Rail Split</p>
           <div className="mt-4">
             <DonutChart segments={paymentRailSegments} />
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+        <div className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm lg:col-span-2">
           <p className="text-sm font-semibold text-navy-900">Ministry Engagement Funnel</p>
           <div className="mt-4 flex flex-col gap-3">
             {funnelStages.map((stage) => (
@@ -343,24 +343,24 @@ export function AdminOverviewModule({ snapshot, dateRange, onModuleChange }: Adm
       </div>
 
       {/* Recent activity */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
         <div className="flex items-center gap-1.5">
-          <Flame className="h-4 w-4 text-amber-600" aria-hidden="true" />
+          <Flame className="h-4 w-4 text-gold-600" aria-hidden="true" />
           <p className="text-sm font-semibold text-navy-900">Recent Ministry Activity</p>
         </div>
         {activity.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-500">Nothing yet.</p>
+          <p className="mt-3 text-sm text-ink-500">Nothing yet.</p>
         ) : (
-          <ul className="mt-3 flex flex-col divide-y divide-slate-100">
+          <ul className="mt-3 flex flex-col divide-y divide-ink-100">
             {activity.map((item, index) => (
               <li key={index}>
                 <button
                   type="button"
                   onClick={() => onModuleChange(item.module)}
-                  className="flex w-full items-center justify-between gap-3 py-2.5 text-left hover:bg-slate-50"
+                  className="flex w-full items-center justify-between gap-3 py-2.5 text-left hover:bg-ivory-50"
                 >
                   <span className="text-sm text-navy-900">{item.text}</span>
-                  <span className="shrink-0 text-xs text-slate-400">
+                  <span className="shrink-0 text-xs text-ink-400">
                     {new Date(item.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                   </span>
                 </button>

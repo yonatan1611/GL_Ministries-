@@ -93,7 +93,7 @@ export function PrayerRequestForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <div>
-        <label htmlFor={`${idPrefix}-name`} className="mb-1 block text-xs font-medium text-slate-600">
+        <label htmlFor={`${idPrefix}-name`} className="mb-1 block text-xs font-medium text-ink-600">
           {dict.forms.fullName}
         </label>
         <input
@@ -104,7 +104,7 @@ export function PrayerRequestForm({
           onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
           className={cn(
             "w-full rounded-lg border px-3 py-2 text-sm",
-            errors.fullName ? "border-red-500" : "border-slate-300"
+            errors.fullName ? "border-red-500" : "border-ink-300"
           )}
         />
         {errors.fullName && <p className="mt-1 text-xs text-red-600">{errors.fullName}</p>}
@@ -112,7 +112,7 @@ export function PrayerRequestForm({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label htmlFor={`${idPrefix}-email`} className="mb-1 block text-xs font-medium text-slate-600">
+          <label htmlFor={`${idPrefix}-email`} className="mb-1 block text-xs font-medium text-ink-600">
             {dict.forms.email}
           </label>
           <input
@@ -123,13 +123,13 @@ export function PrayerRequestForm({
             onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
             className={cn(
               "w-full rounded-lg border px-3 py-2 text-sm",
-              errors.email ? "border-red-500" : "border-slate-300"
+              errors.email ? "border-red-500" : "border-ink-300"
             )}
           />
           {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
         </div>
         <div>
-          <label htmlFor={`${idPrefix}-phone`} className="mb-1 block text-xs font-medium text-slate-600">
+          <label htmlFor={`${idPrefix}-phone`} className="mb-1 block text-xs font-medium text-ink-600">
             {dict.forms.phone} / WhatsApp
           </label>
           <input
@@ -139,20 +139,20 @@ export function PrayerRequestForm({
             autoComplete="tel"
             value={form.phone}
             onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor={`${idPrefix}-category`} className="mb-1 block text-xs font-medium text-slate-600">
+        <label htmlFor={`${idPrefix}-category`} className="mb-1 block text-xs font-medium text-ink-600">
           {dict.prayerModal.categoryLabel}
         </label>
         <select
           id={`${idPrefix}-category`}
           value={form.category}
           onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as FormState["category"] }))}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
         >
           {PRAYER_NEED_CATEGORIES.map((category) => (
             <option key={category} value={category}>
@@ -163,7 +163,7 @@ export function PrayerRequestForm({
       </div>
 
       <div>
-        <label htmlFor={`${idPrefix}-request`} className="mb-1 block text-xs font-medium text-slate-600">
+        <label htmlFor={`${idPrefix}-request`} className="mb-1 block text-xs font-medium text-ink-600">
           {dict.prayerModal.prayerRequestLabel}
         </label>
         <textarea
@@ -173,37 +173,37 @@ export function PrayerRequestForm({
           onChange={(e) => setForm((f) => ({ ...f, prayerRequest: e.target.value }))}
           className={cn(
             "w-full rounded-lg border px-3 py-2 text-sm",
-            errors.prayerRequest ? "border-red-500" : "border-slate-300"
+            errors.prayerRequest ? "border-red-500" : "border-ink-300"
           )}
         />
         {errors.prayerRequest && <p className="mt-1 text-xs text-red-600">{errors.prayerRequest}</p>}
       </div>
 
-      <div className="flex flex-col gap-2 rounded-lg bg-slate-50 p-3">
-        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
+      <div className="flex flex-col gap-2 rounded-lg bg-ivory-50 p-3">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink-700">
           <input
             type="checkbox"
             checked={form.isConfidential}
             onChange={(e) => setForm((f) => ({ ...f, isConfidential: e.target.checked }))}
-            className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+            className="size-5 shrink-0 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
           />
           {dict.prayerModal.confidentialLabel}
         </label>
-        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink-700">
           <input
             type="checkbox"
             checked={form.wantsFollowUp}
             onChange={(e) => setForm((f) => ({ ...f, wantsFollowUp: e.target.checked }))}
-            className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+            className="size-5 shrink-0 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
           />
           {dict.prayerModal.followUpLabel}
         </label>
-        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink-700">
           <input
             type="checkbox"
             checked={form.joinPrayerArmy}
             onChange={(e) => setForm((f) => ({ ...f, joinPrayerArmy: e.target.checked }))}
-            className="size-5 shrink-0 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+            className="size-5 shrink-0 rounded border-ink-300 text-gold-600 focus:ring-gold-500"
           />
           {dict.prayerModal.joinArmyLabel}
         </label>
@@ -215,7 +215,7 @@ export function PrayerRequestForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+        className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
       >
         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
         {dict.prayerModal.submitLabel}

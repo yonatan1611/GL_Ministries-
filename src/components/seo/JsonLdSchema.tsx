@@ -35,7 +35,7 @@ export function JsonLdSchema({ locale }: { locale: Locale }) {
     ],
     founder: {
       "@type": "Person",
-      name: "Apostle Daniel Makonnen",
+      name: "Pastor Daniel Makonnen",
     },
     address: {
       "@type": "PostalAddress",
@@ -61,7 +61,7 @@ export function JsonLdSchema({ locale }: { locale: Locale }) {
         email: DC_EMAIL,
         employee: {
           "@type": "Person",
-          name: "Pastor Aberham Bedasso",
+          name: "Pastor Aberham Getachew",
           jobTitle: "Senior Pastor",
         },
       },

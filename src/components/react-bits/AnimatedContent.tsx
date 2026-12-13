@@ -1,23 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-
-/** True below the `lg` breakpoint (1024px) — the same cutoff this
- *  whole mobile-optimization pass uses everywhere else for
- *  "don't touch desktop." Defaults to `false` so a desktop SSR/first
- *  paint never flashes the mobile-clamped values. */
-function useIsMobileViewport(): boolean {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(max-width: 1023px)");
-    setIsMobile(query.matches);
-    const onChange = (event: MediaQueryListEvent) => setIsMobile(event.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-  return isMobile;
-}
 
 export interface AnimatedContentProps {
   children: ReactNode;
@@ -34,42 +18,37 @@ export interface AnimatedContentProps {
 }
 
 /**
- * React Bits-style `AnimatedContent`: a generic scroll-triggered
- * glide-and-fade wrapper for sections, cards, and form containers.
- * Also covers the "FadeContent" use-case (pass `distance={0}`).
+ * The site's one motion language: fade + 12px rise, 400ms ease-out,
+ * triggered once per element at 15% visibility. Every section and
+ * card entrance uses this same wrapper — for a staggered list, pass
+ * `delay={index * 0.06}` (60ms per item) from the caller. Content is
+ * never hidden behind a positive `initial` offset large enough to
+ * leave a section blank while scrolling — 12px is deliberately small.
  */
 export function AnimatedContent({
   children,
-  distance = 20,
+  distance = 12,
   direction = "vertical",
-  duration = 0.6,
+  duration = 0.4,
   delay = 0,
   className,
-  threshold = 0.2,
+  threshold = 0.15,
 }: AnimatedContentProps) {
   const prefersReducedMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
-  // Below lg: a smaller glide, a shorter fade, and a lower visibility
-  // threshold — large offsets/long durations left big empty gaps on a
-  // short mobile viewport while content was still animating in.
-  const effectiveDistance = isMobile ? Math.min(distance, 16) : distance;
-  const effectiveDuration = isMobile ? Math.min(duration, 0.4) : duration;
-  const effectiveThreshold = isMobile ? Math.min(threshold, 0.1) : threshold;
-
-  const offset = direction === "vertical" ? { y: effectiveDistance } : { x: effectiveDistance };
+  const offset = direction === "vertical" ? { y: distance } : { x: distance };
 
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, ...offset }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: effectiveThreshold }}
-      transition={{ duration: effectiveDuration, delay, ease: "easeOut" }}
+      viewport={{ once: true, amount: threshold }}
+      transition={{ duration, delay, ease: "easeOut" }}
     >
       {children}
     </motion.div>

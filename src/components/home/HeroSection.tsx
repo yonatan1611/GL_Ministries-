@@ -9,22 +9,11 @@ import { HERO_MONTAGE_CLIPS, MINISTRY_VIDEO_IDS } from "@/data/social-media";
 import { getYoutubeAutoplayEmbedUrl, getYoutubeBackgroundEmbedUrl } from "@/lib/youtube";
 import { cn, type Locale } from "@/lib/utils";
 import { VideoModal } from "@/components/ui/VideoModal";
+import { Button } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/Badge";
 import { HeroBottomInfoStrip } from "@/components/layout/HeroBottomInfoStrip";
-import { usePrayerModal } from "@/components/providers/AppProviders";
-import { BlurText } from "@/components/react-bits/BlurText";
-import { Magnet } from "@/components/react-bits/Magnet";
 
-/** The "Watch Latest Washington, D.C. Service" modal leads with
- *  Gospel Light Church, DC's live service broadcasts, then the
- *  Ethiopia HQ worship video, via YouTube's `playlist` param — so the
- *  modal still surfaces both channels without a second button. */
-const WATCH_PLAYLIST_IDS = [
-  MINISTRY_VIDEO_IDS.dcHeIsWorthy,
-  MINISTRY_VIDEO_IDS.dcSeasonLordLookedUpon,
-  MINISTRY_VIDEO_IDS.dcGiveMeThisLivingWater,
-  MINISTRY_VIDEO_IDS.worshipChoir,
-];
-const WATCH_EMBED_URL = `${getYoutubeAutoplayEmbedUrl(MINISTRY_VIDEO_IDS.dcHeIsWorthy)}&playlist=${WATCH_PLAYLIST_IDS.join(",")}`;
+/** The "Watch Latest" modal uses the current newest upload from the Gospel Light Church, DC YouTube channel. */
 
 /** Full-bleed ambient YouTube loop — the automatic fallback only when
  *  the self-hosted `<video>` fails to load, never on first paint. */
@@ -89,7 +78,6 @@ interface NetworkInformationLike {
  */
 export function HeroSection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
-  const { openPrayerModal } = usePrayerModal();
   const [isWatchOpen, setIsWatchOpen] = useState(false);
   const [slideIndex, setSlideIndex] = useState(0);
   const [mounted, setMounted] = useState(false);
@@ -102,6 +90,8 @@ export function HeroSection({ locale }: { locale: Locale }) {
   const [chapterIndex, setChapterIndex] = useState(0);
   const [openClipEmbedUrl, setOpenClipEmbedUrl] = useState<string | null>(null);
   const [isLive, setIsLive] = useState(false);
+  const [isLoadingLatest, setIsLoadingLatest] = useState(false);
+  const [latestDcVideoId, setLatestDcVideoId] = useState(MINISTRY_VIDEO_IDS.dcHeIsWorthy);
   const videoRef = useRef<HTMLVideoElement>(null);
   const activeClip = HERO_MONTAGE_CLIPS[chapterIndex];
 
@@ -122,6 +112,24 @@ export function HeroSection({ locale }: { locale: Locale }) {
     };
   }, []);
 
+  async function handleWatchLatest() {
+    if (isLoadingLatest) return;
+    setIsLoadingLatest(true);
+    try {
+      const response = await fetch("/api/youtube/latest?channel=DC", { cache: "no-store" });
+      const result = await response.json();
+      const video = result?.success ? result.data?.video : null;
+      if (video?.channelSource === "DC" && video.videoId) {
+        setLatestDcVideoId(video.videoId);
+      }
+    } catch {
+      // Keep the known DC video as a fallback if YouTube is unavailable.
+    } finally {
+      setIsLoadingLatest(false);
+      setIsWatchOpen(true);
+    }
+  }
+
   // Advance the Ken Burns photo crossfade every 6s.
   useEffect(() => {
     const timer = setInterval(() => {
@@ -135,13 +143,17 @@ export function HeroSection({ locale }: { locale: Locale }) {
   // mobile's first load light and because autoplaying video rarely
   // adds anything on a phone-sized hero anyway. Gated on viewport
   // width (matches the `md` breakpoint used everywhere else for
-  // "desktop-only") and data-saver / slow connections, on any device.
+  // "desktop-only"), data-saver / slow connections, and
+  // `prefers-reduced-motion` (no autoplay at all under reduced motion
+  // — the static poster frame and Ken Burns crossfade, itself disabled
+  // under reduced motion in globals.css, are what's left).
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
     const prefersLessData =
       connection?.saveData || connection?.effectiveType === "2g" || connection?.effectiveType === "slow-2g";
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isDesktopWidth = window.matchMedia("(min-width: 768px)").matches;
-    if (isDesktopWidth && !prefersLessData) {
+    if (isDesktopWidth && !prefersLessData && !prefersReducedMotion) {
       setAllowVideo(true);
     }
     setMounted(true);
@@ -195,16 +207,23 @@ export function HeroSection({ locale }: { locale: Locale }) {
   // blended on top of it.
   const videoActive = allowVideo && !videoFailed && mounted;
 
+  const [headlineBefore, headlineAfter] = dict.hero.headline.split(dict.hero.headlineEmphasis);
+
   return (
-    <section className="relative bg-[#091528] text-white">
-      {/* Media + content wrapper, sized to the hero's own content
-          height (the `min-h-[78svh]`/`md:min-h-[78vh]` block below) —
-          NOT the full
-          `<section>`, which also contains `HeroBottomInfoStrip`. Scoping
-          it this way keeps the "now showing" pill's `bottom-4` pinned
-          to the bottom of the video itself, instead of being pushed
-          down behind the opaque info strip and hidden. */}
-      <div className="relative overflow-hidden">
+    <section className="relative flex h-dvh flex-col bg-navy-950 text-white">
+      {/* Media + content wrapper fills whatever space is left after
+          `HeroBottomInfoStrip` below it (via `flex-1` on an `h-dvh`
+          flex column) — together they always cover the full viewport
+          exactly, with no gap of body background peeking past the
+          bottom edge on first load, regardless of window height.
+          Deliberately `h-dvh` (a definite height) rather than
+          `min-h-dvh`: a flex container sized only by `min-height`
+          never counts as having a definite size, so flex-1's resolved
+          height here wouldn't count as definite either — and then the
+          content block's `h-full` below silently resolves to its own
+          content height instead of filling this wrapper, collapsing
+          the bottom-aligned hero copy up to the top of the section. */}
+      <div className="relative flex-1 overflow-hidden">
       <div className="absolute inset-0">
         {/* Layer 1: instant local Ken Burns photo crossfade — fades
             fully out once the self-hosted video takes over, instead of
@@ -279,16 +298,16 @@ export function HeroSection({ locale }: { locale: Locale }) {
           </div>
         )}
 
-        {/* Mobile-only: a bottom-anchored gradient instead of a full
-            overlay, so the top ~40% of the video/slides stays
-            completely clear — content is bottom-aligned now, so
-            that's the only part that ever needs legibility help. */}
-        <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-black/80 via-black/40 to-transparent md:hidden" />
-
-        {/* Desktop-only: original light, neutral charcoal scrim — just
-            enough for text legibility, without color-washing the real
-            footage behind it. */}
-        <div className="absolute inset-0 hidden bg-gradient-to-b from-black/35 via-black/25 to-black/55 md:block" />
+        {/* One bottom-up navy scrim at every breakpoint — content sits
+            bottom-left everywhere now, so only the lower portion of
+            the video/slides ever needs legibility help. */}
+        <div className="absolute inset-x-0 bottom-0 h-[75%] bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent" />
+        {/* A second, top-anchored scrim just for the fixed header
+            riding over this hero — guarantees its white nav text stays
+            readable no matter how bright the Ken Burns photo/video
+            frame underneath it happens to be. */}
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-navy-950/70 to-transparent" />
+        <div className="absolute inset-0 bg-navy-950/15" />
 
         {/* Whisper-quiet "now showing" chapter pill — clicking it opens
             the exact source YouTube video for the clip currently in
@@ -301,84 +320,44 @@ export function HeroSection({ locale }: { locale: Locale }) {
                 getYoutubeAutoplayEmbedUrl(activeClip.youtubeId, timestampToSeconds(activeClip.startTime))
               )
             }
-            className="absolute bottom-4 right-4 z-10 hidden rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-300/80 backdrop-blur-sm transition hover:bg-white/10 hover:text-white md:block"
+            className="absolute bottom-4 right-4 z-10 hidden rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-ink-300/80 backdrop-blur-sm transition hover:bg-white/10 hover:text-white md:block"
           >
             {activeClip.label}
           </button>
         )}
       </div>
 
-      {/* Mobile: bottom-aligned, left-text, short content so the top
-          ~half of the video/slides stays clear. Desktop (md+):
-          unchanged — centered, full copy, original spacing. */}
-      <div className="relative z-10 mx-auto flex min-h-[78svh] max-w-4xl flex-col items-start justify-end px-4 pb-8 text-left md:min-h-[78vh] md:items-center md:justify-center md:py-28 md:pb-0 md:text-center lg:py-36">
-        {/* Mobile-only plain eyebrow (no pill/border) */}
-        <span className="mb-2 text-xs uppercase tracking-[0.2em] text-white/80 md:hidden">
-          {dict.hero.badgeMobile}
-        </span>
-        {/* Desktop-only pill, unchanged */}
-        <span className="mb-6 hidden rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200 backdrop-blur-md md:inline-block">
-          {dict.hero.badge}
-        </span>
+      {/* Content sits bottom-left at every breakpoint. */}
+      <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col items-start justify-end px-5 pb-10 text-left sm:px-8 md:pb-16">
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <span className="text-eyebrow font-semibold text-white/80">{dict.hero.badgeMobile}</span>
+          {isLive && (
+            <Badge tone="live" className="bg-red-600 text-white">
+              <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
+              {dict.mobileNav.liveBadge}
+            </Badge>
+          )}
+        </div>
 
-        <h1 className="mb-6 line-clamp-3 text-balance font-display text-[28px] font-bold leading-tight tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] md:line-clamp-none md:text-center md:text-4xl md:leading-[1.15] md:drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] lg:text-5xl">
-          <BlurText text={dict.hero.headline} animateBy="words" direction="top" delay={60} duration={0.8} />
+        <h1 className="mb-5 text-balance font-display text-[32px] font-bold leading-[1.1] text-white sm:text-5xl md:text-[60px]">
+          {headlineBefore}
+          <em className="italic text-gold-400">{dict.hero.headlineEmphasis}</em>
+          {headlineAfter}
         </h1>
 
-        <p className="mb-10 hidden max-w-2xl text-xs font-normal leading-relaxed text-slate-200/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] md:block sm:text-base">
+        <p className="mb-8 hidden max-w-xl text-base leading-relaxed text-ink-200/90 md:block md:text-lg">
           {dict.hero.subtitle}
         </p>
 
-        {/* Mobile-only: one row, two auto-width buttons. Prayer/Give
-            already live in the fixed bottom nav on mobile. */}
-        <div className="flex gap-3 md:hidden">
-          <button
-            type="button"
-            onClick={() => setIsWatchOpen(true)}
-            className="flex min-h-11 touch-manipulation items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-5 py-2.5 text-center text-sm font-semibold leading-snug text-white shadow-lg transition active:scale-[0.98]"
-          >
-            <PlayCircle className="h-4 w-4" aria-hidden="true" />
+        <div className="flex flex-wrap gap-3">
+          <Button variant="primary" size="lg" onClick={handleWatchLatest} disabled={isLoadingLatest}>
+            <PlayCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             {isLive ? dict.hero.ctaWatchLiveShort : dict.hero.ctaWatchLatestShort}
-          </button>
-          <Link
-            href={`/${locale}#visit-dc`}
-            className="flex min-h-11 touch-manipulation items-center justify-center rounded-full border border-white/60 bg-white/10 px-5 py-2.5 text-center text-sm font-semibold leading-snug text-white backdrop-blur-sm transition active:scale-[0.98]"
-          >
+          </Button>
+          <Button as={Link} href={`/${locale}#visit-dc`} variant="secondary" size="lg">
             {dict.hero.ctaPlanVisitShort}
-          </Link>
+          </Button>
         </div>
-
-        {/* Desktop-only: original Prayer Requests / Donate Now pair */}
-        <div className="hidden w-full flex-col items-center justify-center gap-4 md:flex md:w-auto md:flex-row">
-          <Magnet padding={40} magnetStrength={3} className="w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={openPrayerModal}
-              className="flex w-full min-w-[200px] touch-manipulation items-center justify-center rounded-xl bg-[#2563EB] px-8 py-4 font-semibold text-white shadow-lg transition hover:bg-[#1D4ED8] active:scale-[0.98] sm:w-auto"
-            >
-              {dict.hero.ctaSecondary}
-            </button>
-          </Magnet>
-          <Magnet padding={40} magnetStrength={3} className="w-full sm:w-auto">
-            <Link
-              href={`/${locale}/give`}
-              className="flex w-full min-w-[200px] touch-manipulation items-center justify-center rounded-xl border border-white/30 bg-white/5 px-8 py-4 font-semibold text-white backdrop-blur-sm transition hover:bg-white/15 active:scale-[0.98] sm:w-auto"
-            >
-              {dict.hero.ctaPrimary}
-            </Link>
-          </Magnet>
-        </div>
-
-        {/* Desktop-only: original "Watch Latest..." link (mobile's
-            primary button already covers this). */}
-        <button
-          type="button"
-          onClick={() => setIsWatchOpen(true)}
-          className="mt-5 hidden items-center gap-2 text-sm text-slate-300 transition-colors hover:text-white md:inline-flex"
-        >
-          <PlayCircle className="h-4 w-4" aria-hidden="true" />
-          {dict.hero.ctaWatch}
-        </button>
       </div>
       </div>
 
@@ -389,7 +368,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
         onClose={() => setIsWatchOpen(false)}
         title={dict.hero.watchModalTitle}
         closeLabel={dict.hero.closeVideoAria}
-        embedUrl={WATCH_EMBED_URL}
+        embedUrl={getYoutubeAutoplayEmbedUrl(latestDcVideoId)}
       />
 
       <VideoModal

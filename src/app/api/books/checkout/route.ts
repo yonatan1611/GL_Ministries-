@@ -2,15 +2,15 @@ import { NextResponse } from "next/server";
 import { bookOrderSchema, updateBookOrderFulfillmentSchema } from "@/lib/validations";
 import { RATE_LIMIT_PRESETS } from "@/lib/security/rate-limit";
 import { rateLimitGuard, readJsonBody, serverErrorResponse, validateBody } from "@/lib/api/guards";
-import { generateReferenceCode, generateSecureToken } from "@/lib/referenceCode";
+import { generateReferenceCode } from "@/lib/referenceCode";
 import { isSupportedLocale } from "@/lib/utils";
 import { hasAdminSession } from "@/lib/adminAuth";
 import { insertBookOrder, listBooks, updateBookOrder, type BookOrderItem } from "@/lib/db";
 import { createBookCheckoutSession, isStripeLiveConfigured } from "@/lib/stripe";
 import type { Book } from "@/types/ministry";
 
-function getUnitPriceUsd(book: Book, format: "Print" | "PDF"): number {
-  return format === "Print" ? book.priceUsdPrint : book.priceUsdPdf;
+function getUnitPriceUsd(book: Book): number {
+  return book.priceUsdPrint;
 }
 
 /**
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     const orderItems: BookOrderItem[] = order.items.map((item) => {
       // Non-null: every bookId was already verified to exist above.
       const book = books.find((candidate) => candidate.id === item.bookId)!;
-      const unitPriceUsd = getUnitPriceUsd(book, item.format);
+      const unitPriceUsd = getUnitPriceUsd(book);
       totalUsd += unitPriceUsd * item.quantity;
       if (item.format === "Print") hasPrintItem = true;
 
@@ -74,7 +74,6 @@ export async function POST(request: Request) {
         format: item.format,
         quantity: item.quantity,
         unitPriceUsd,
-        downloadToken: item.format === "PDF" ? generateSecureToken() : undefined,
       };
     });
 

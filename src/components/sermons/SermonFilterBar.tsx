@@ -126,8 +126,8 @@ export function SermonFilterBar({ locale, sermons, filters, onChange, filteredCo
   ];
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-4 flex flex-wrap gap-2 border-b border-slate-100 pb-4">
+    <div className="rounded-2xl border border-ink-200 bg-white p-5 shadow-sm">
+      <div className="mb-4 flex flex-wrap gap-2 border-b border-ink-100 pb-4">
         {CHANNEL_TABS.map((tab) => (
           <button
             key={tab.id}
@@ -138,7 +138,7 @@ export function SermonFilterBar({ locale, sermons, filters, onChange, filteredCo
               "rounded-full border px-4 py-2 text-xs font-bold transition-colors",
               filters.channel === tab.id
                 ? "border-navy-900 bg-navy-900 text-white"
-                : "border-slate-300 text-slate-600 hover:bg-slate-50"
+                : "border-ink-300 text-ink-600 hover:bg-ivory-50"
             )}
           >
             {tab.label}
@@ -149,7 +149,7 @@ export function SermonFilterBar({ locale, sermons, filters, onChange, filteredCo
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
             aria-hidden="true"
           />
           <input
@@ -158,16 +158,16 @@ export function SermonFilterBar({ locale, sermons, filters, onChange, filteredCo
             onChange={(e) => update({ search: e.target.value })}
             placeholder={dict.sermonsPage.searchPlaceholder}
             aria-label={dict.sermonsPage.searchPlaceholder}
-            className="w-full rounded-lg border border-slate-300 py-2.5 pl-9 pr-3 text-sm focus:border-amber-500 focus:outline-none"
+            className="w-full rounded-lg border border-ink-300 py-2.5 pl-9 pr-3 text-sm focus:border-gold-500 focus:outline-none"
           />
         </div>
 
-        <label className="flex flex-col gap-1 text-xs font-medium text-slate-600 sm:w-48">
+        <label className="flex flex-col gap-1 text-xs font-medium text-ink-600 sm:w-48">
           {dict.sermonsPage.topicFilterLabel}
           <select
             value={filters.topic}
             onChange={(e) => update({ topic: e.target.value as SermonTopic | "all" })}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-amber-500 focus:outline-none"
+            className="rounded-lg border border-ink-300 px-3 py-2 text-sm text-ink-800 focus:border-gold-500 focus:outline-none"
           >
             <option value="all">{dict.sermonsPage.allTopicsLabel}</option>
             {TOPIC_OPTIONS.map((topic) => (
@@ -178,12 +178,12 @@ export function SermonFilterBar({ locale, sermons, filters, onChange, filteredCo
           </select>
         </label>
 
-        <label className="flex flex-col gap-1 text-xs font-medium text-slate-600 sm:w-56">
+        <label className="flex flex-col gap-1 text-xs font-medium text-ink-600 sm:w-56">
           {dict.sermonsPage.speakerFilterLabel}
           <select
             value={filters.speaker}
             onChange={(e) => update({ speaker: e.target.value })}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-amber-500 focus:outline-none"
+            className="rounded-lg border border-ink-300 px-3 py-2 text-sm text-ink-800 focus:border-gold-500 focus:outline-none"
           >
             <option value="all">{dict.sermonsPage.allSpeakersLabel}</option>
             {speakers.map((speaker) => (
@@ -196,7 +196,7 @@ export function SermonFilterBar({ locale, sermons, filters, onChange, filteredCo
       </div>
 
       <div className="mt-4">
-        <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-ink-500">
           {dict.sermonsPage.scriptureFiltersLabel}
         </span>
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 snap-x sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
@@ -211,8 +211,8 @@ export function SermonFilterBar({ locale, sermons, filters, onChange, filteredCo
                 className={cn(
                   "min-h-[36px] shrink-0 touch-manipulation snap-start whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                   isActive
-                    ? "border-amber-600 bg-amber-100 text-amber-800"
-                    : "border-slate-300 text-slate-600 hover:bg-slate-50"
+                    ? "border-gold-600 bg-gold-100 text-gold-800"
+                    : "border-ink-300 text-ink-600 hover:bg-ivory-50"
                 )}
               >
                 {locale === "am" ? chip.labelAm : chip.labelEn}
@@ -222,8 +222,8 @@ export function SermonFilterBar({ locale, sermons, filters, onChange, filteredCo
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
-        <p className="text-xs text-slate-500">
+      <div className="mt-4 flex items-center justify-between border-t border-ink-100 pt-4">
+        <p className="text-xs text-ink-500">
           {dict.sermonsPage.showingCountTemplate
             .replace("{count}", String(filteredCount))
             .replace("{total}", String(totalCount))}
@@ -232,7 +232,7 @@ export function SermonFilterBar({ locale, sermons, filters, onChange, filteredCo
           <button
             type="button"
             onClick={() => onChange(EMPTY_SERMON_FILTERS)}
-            className="flex items-center gap-1 text-xs font-semibold text-amber-700 hover:underline"
+            className="flex items-center gap-1 text-xs font-semibold text-gold-700 hover:underline"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
             {dict.sermonsPage.resetFilters}

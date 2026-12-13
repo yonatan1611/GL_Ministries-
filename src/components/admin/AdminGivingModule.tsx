@@ -159,7 +159,7 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
           <button
             type="button"
             onClick={() => setIsManualGiftOpen(true)}
-            className="flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-2 text-xs font-semibold text-white hover:bg-amber-700"
+            className="flex items-center gap-1.5 rounded-lg bg-gold-600 px-3 py-2 text-xs font-semibold text-white hover:bg-gold-700"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Record Manual / Offline Check Gift
@@ -168,7 +168,7 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
             type="button"
             onClick={handleExport}
             disabled={sorted.length === 0}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-lg border border-ink-300 px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-ivory-50 disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             {dict.admin.exportCsvButton}
@@ -178,20 +178,20 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
 
       {/* Summary strip */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Total USD Raised</p>
+        <div className="rounded-xl border border-ink-200 bg-white p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Total USD Raised</p>
           <p className="mt-1 font-display text-xl font-bold text-navy-900">${totalRaised.toLocaleString()}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Monthly Run-Rate (MRR)</p>
+        <div className="rounded-xl border border-ink-200 bg-white p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Monthly Run-Rate (MRR)</p>
           <p className="mt-1 font-display text-xl font-bold text-navy-900">${mrr.toLocaleString()}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Average Gift Size</p>
+        <div className="rounded-xl border border-ink-200 bg-white p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Average Gift Size</p>
           <p className="mt-1 font-display text-xl font-bold text-navy-900">${avgGift.toFixed(0)}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Monthly Offer Claims</p>
+        <div className="rounded-xl border border-ink-200 bg-white p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Monthly Offer Claims</p>
           <p className="mt-1 font-display text-xl font-bold text-navy-900">{monthlyOfferClaims}</p>
         </div>
       </div>
@@ -201,7 +201,7 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
         <select
           value={fundFilter}
           onChange={(e) => setFundFilter(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-lg border border-ink-300 px-3 py-2 text-sm"
         >
           <option value="all">{dict.admin.filterAllFunds}</option>
           {DONATION_FUNDS.map((fund) => (
@@ -213,7 +213,7 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
         <select
           value={frequencyFilter}
           onChange={(e) => setFrequencyFilter(e.target.value as FrequencyFilter)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-lg border border-ink-300 px-3 py-2 text-sm"
         >
           <option value="all">All Frequencies</option>
           <option value="one-time">One-Time</option>
@@ -223,7 +223,7 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
         <select
           value={methodFilter}
           onChange={(e) => setMethodFilter(e.target.value as MethodFilter)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-lg border border-ink-300 px-3 py-2 text-sm"
         >
           <option value="all">All Methods</option>
           <option value="card">Card</option>
@@ -234,7 +234,7 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-lg border border-ink-300 px-3 py-2 text-sm"
         >
           <option value="all">All Statuses</option>
           <option value="completed">Completed</option>
@@ -243,11 +243,11 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
       </div>
 
       {sorted.length === 0 ? (
-        <p className="text-sm text-slate-500">{dict.admin.noDataLabel}</p>
+        <p className="text-sm text-ink-500">{dict.admin.noDataLabel}</p>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-ink-200 bg-white">
           <table className="w-full min-w-[1000px] text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+            <thead className="bg-ivory-50 text-xs uppercase tracking-wide text-ink-500">
               <tr>
                 <th className="px-4 py-3">Ref Code</th>
                 <th className="px-4 py-3">Donor</th>
@@ -260,20 +260,20 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
                 <th className="px-4 py-3">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-ink-100">
               {sorted.map((donation) => (
                 <tr key={donation.id}>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-500">{donation.referenceCode}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-ink-500">{donation.referenceCode}</td>
                   <td className="px-4 py-3">
                     <p className="font-medium text-navy-900">{donation.donorName}</p>
-                    <p className="text-xs text-slate-500">{donation.donorEmail}</p>
+                    <p className="text-xs text-ink-500">{donation.donorEmail}</p>
                   </td>
                   <td className="px-4 py-3 font-semibold text-navy-900">${donation.amountUsd.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-xs text-slate-600">{donation.frequency}</td>
-                  <td className="px-4 py-3 text-xs text-slate-600">{dict.give.funds[donation.fund]}</td>
-                  <td className="px-4 py-3 text-xs text-slate-600">{donation.paymentMethod}</td>
-                  <td className="px-4 py-3 text-xs text-slate-600">{donation.claimedMonthlyOffer ? "Yes" : "—"}</td>
-                  <td className="px-4 py-3 text-xs text-slate-500">
+                  <td className="px-4 py-3 text-xs text-ink-600">{donation.frequency}</td>
+                  <td className="px-4 py-3 text-xs text-ink-600">{dict.give.funds[donation.fund]}</td>
+                  <td className="px-4 py-3 text-xs text-ink-600">{donation.paymentMethod}</td>
+                  <td className="px-4 py-3 text-xs text-ink-600">{donation.claimedMonthlyOffer ? "Yes" : "—"}</td>
+                  <td className="px-4 py-3 text-xs text-ink-500">
                     {new Date(donation.createdAt).toLocaleDateString(locale === "am" ? "am-ET" : "en-US")}
                   </td>
                   <td className="px-4 py-3">
@@ -295,7 +295,7 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
                           "rounded-full px-2 py-0.5 text-xs font-semibold disabled:opacity-60",
                           donation.status === "completed"
                             ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-                            : "bg-amber-50 text-amber-700 hover:bg-amber-100"
+                            : "bg-gold-50 text-gold-700 hover:bg-gold-100"
                         )}
                       >
                         {donation.status}
@@ -317,7 +317,7 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
               <button
                 type="button"
                 onClick={() => setIsManualGiftOpen(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-ink-400 hover:text-ink-600"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -325,42 +325,42 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
             <form onSubmit={handleSubmitManualGift} className="mt-4 flex flex-col gap-3">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-600">Donor Name</label>
+                  <label className="mb-1 block text-xs font-medium text-ink-600">Donor Name</label>
                   <input
                     type="text"
                     value={manualGift.donorName}
                     onChange={(e) => setManualGift((f) => ({ ...f, donorName: e.target.value }))}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-600">Donor Email</label>
+                  <label className="mb-1 block text-xs font-medium text-ink-600">Donor Email</label>
                   <input
                     type="email"
                     value={manualGift.donorEmail}
                     onChange={(e) => setManualGift((f) => ({ ...f, donorEmail: e.target.value }))}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-600">Amount ($ USD)</label>
+                  <label className="mb-1 block text-xs font-medium text-ink-600">Amount ($ USD)</label>
                   <input
                     type="number"
                     min="1"
                     step="0.01"
                     value={manualGift.amountUsd}
                     onChange={(e) => setManualGift((f) => ({ ...f, amountUsd: e.target.value }))}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-600">Frequency</label>
+                  <label className="mb-1 block text-xs font-medium text-ink-600">Frequency</label>
                   <select
                     value={manualGift.frequency}
                     onChange={(e) =>
                       setManualGift((f) => ({ ...f, frequency: e.target.value as ManualGiftForm["frequency"] }))
                     }
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                   >
                     <option value="one-time">One-Time</option>
                     <option value="monthly">Monthly Partner</option>
@@ -368,11 +368,11 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-600">Fund Designation</label>
+                  <label className="mb-1 block text-xs font-medium text-ink-600">Fund Designation</label>
                   <select
                     value={manualGift.fund}
                     onChange={(e) => setManualGift((f) => ({ ...f, fund: e.target.value as ManualGiftForm["fund"] }))}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                   >
                     {DONATION_FUNDS.map((fund) => (
                       <option key={fund} value={fund}>
@@ -382,13 +382,13 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-600">Method</label>
+                  <label className="mb-1 block text-xs font-medium text-ink-600">Method</label>
                   <select
                     value={manualGift.paymentMethod}
                     onChange={(e) =>
                       setManualGift((f) => ({ ...f, paymentMethod: e.target.value as ManualGiftForm["paymentMethod"] }))
                     }
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                   >
                     <option value="check">Check</option>
                     <option value="card">Card</option>
@@ -398,12 +398,12 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">Note (optional)</label>
+                <label className="mb-1 block text-xs font-medium text-ink-600">Note (optional)</label>
                 <textarea
                   rows={2}
                   value={manualGift.prayerNote}
                   onChange={(e) => setManualGift((f) => ({ ...f, prayerNote: e.target.value }))}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                   placeholder="e.g. Sunday offering check #4821, received at Alexandria, VA office"
                 />
               </div>
@@ -411,7 +411,7 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
               <button
                 type="submit"
                 disabled={isSubmittingManualGift}
-                className="mt-1 flex items-center justify-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+                className="mt-1 flex items-center justify-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
               >
                 {isSubmittingManualGift && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                 Save Gift to Ledger

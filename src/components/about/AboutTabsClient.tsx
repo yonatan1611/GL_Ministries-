@@ -66,7 +66,7 @@ export function AboutTabsClient({ locale }: { locale: Locale }) {
 
   return (
     <div>
-      <nav aria-label={dict.about.pageTitle} className="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
+      <nav aria-label={dict.about.pageTitle} className="flex flex-wrap gap-2 border-b border-ink-200 pb-4">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -77,7 +77,7 @@ export function AboutTabsClient({ locale }: { locale: Locale }) {
               "rounded-full px-4 py-2 text-sm font-medium transition-colors",
               activeTab === tab.id
                 ? "bg-navy-800 text-white"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                : "bg-ivory-100 text-ink-600 hover:bg-ink-200"
             )}
           >
             {tab.label}
@@ -93,6 +93,7 @@ export function AboutTabsClient({ locale }: { locale: Locale }) {
             locale={locale}
             leader={APOSTLE_DANIEL}
             showSermonsLink
+            sermonsChannel="ETHIOPIA"
             showBooksLink
             secondaryImageUrl={MINISTRY_IMAGES.apostleDanielPreachingHd}
             secondaryImageAlt={dict.about.navApostle}
@@ -103,6 +104,7 @@ export function AboutTabsClient({ locale }: { locale: Locale }) {
             locale={locale}
             leader={PASTOR_ABERHAM}
             showSermonsLink
+            sermonsChannel="DC"
             extraInfo={[
               {
                 icon: MapPin,
@@ -110,11 +112,11 @@ export function AboutTabsClient({ locale }: { locale: Locale }) {
               },
             ]}
             scheduleSection={
-              <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <div className="rounded-2xl border border-ink-200 bg-white p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
                   {dict.about.naServiceScheduleTitle}
                 </p>
-                <div className="mt-3 flex flex-col gap-2 text-sm text-slate-600">
+                <div className="mt-3 flex flex-col gap-2 text-sm text-ink-600">
                   <p>{dict.schedule.dcSunday}</p>
                   <p>{dict.schedule.dcWednesday}</p>
                 </div>

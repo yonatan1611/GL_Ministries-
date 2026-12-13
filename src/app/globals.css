@@ -16,14 +16,34 @@
     scroll-behavior: smooth;
   }
 
+  /* The header is `fixed`, so a same-page `#anchor` jump (the mobile
+     bottom nav's Visit D.C. link, the footer's section links, etc.)
+     would otherwise land with its heading tucked directly under it. */
+  :target,
+  [id] {
+    scroll-margin-top: 80px;
+  }
+
   body {
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
   :focus-visible {
-    outline: 2px solid theme("colors.amber.600");
+    outline: 2px solid theme("colors.gold.500");
     outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-playfair), var(--font-serif-ethiopic), Georgia, serif;
+  }
+
+  :lang(am) h1,
+  :lang(am) h2,
+  :lang(am) h3 {
+    font-family: var(--font-serif-ethiopic), var(--font-ethiopic), serif;
   }
 
   /* iOS Safari auto-zooms the viewport whenever a focused form field
@@ -166,6 +186,17 @@
   line-height: 1.625;
 }
 
+/* Amharic body copy: ~1.1x the Latin size and always leading-relaxed,
+   since Ge'ez glyphs read smaller and denser at the same pixel size. */
+:lang(am) .text-base {
+  font-size: 17.5px;
+  line-height: 1.7;
+}
+:lang(am) .text-lg {
+  font-size: 19.5px;
+  line-height: 1.7;
+}
+
 /* Footer link groups: native <details>/<summary> collapse on mobile to
    shorten the page, but must read as plain, always-open, non-interactive
    headings at md+ (matching the pre-existing desktop footer) — done in
@@ -177,23 +208,15 @@
     pointer-events: none;
     cursor: default;
   }
-  details.footer-group:not([open]) > *:not(summary) {
-    display: block !important;
+  /* Chrome renders a closed <details>'s body through an internal
+     ::details-content pseudo-element with its own `content-visibility:
+     hidden` and `height: 0` — override that directly rather than
+     touching each child's own `display` (a blanket `display: block`
+     here would flatten any flex-row child, like the social icon
+     list, into a vertical stack). */
+  details.footer-group:not([open])::details-content {
+    block-size: auto !important;
+    content-visibility: visible !important;
   }
 }
 
-@layer components {
-  /* Centered royal-blue ornamental divider under section headlines,
-     matching Gospel Light's classical editorial section treatment. */
-  .section-divider {
-    @apply mx-auto my-4 flex w-24 items-center justify-center gap-2;
-  }
-  .section-divider::before,
-  .section-divider::after {
-    content: "";
-    @apply h-px flex-1 bg-amber-600;
-  }
-  .section-divider-diamond {
-    @apply text-xs text-amber-600;
-  }
-}

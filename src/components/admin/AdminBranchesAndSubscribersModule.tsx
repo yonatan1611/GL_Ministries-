@@ -182,7 +182,7 @@ export function AdminBranchesAndSubscribersModule({
     const id = `admin-branch-${key}`;
     return (
       <div>
-        <label htmlFor={id} className="mb-1 block text-xs font-medium text-slate-600">
+        <label htmlFor={id} className="mb-1 block text-xs font-medium text-ink-600">
           {label}
         </label>
         {isTextarea ? (
@@ -191,7 +191,7 @@ export function AdminBranchesAndSubscribersModule({
             rows={2}
             value={value}
             onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
           />
         ) : (
           <input
@@ -199,7 +199,7 @@ export function AdminBranchesAndSubscribersModule({
             type="text"
             value={value}
             onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
           />
         )}
       </div>
@@ -210,13 +210,13 @@ export function AdminBranchesAndSubscribersModule({
     <div className="flex flex-col gap-6">
       <h1 className="font-display text-xl font-bold text-navy-900">Branch Directory & Subscribers</h1>
 
-      <div className="flex gap-2 border-b border-slate-200">
+      <div className="flex gap-2 border-b border-ink-200">
         <button
           type="button"
           onClick={() => setSubTab("branches")}
           className={cn(
             "rounded-t-lg px-4 py-2 text-sm font-semibold",
-            subTab === "branches" ? "border-b-2 border-amber-600 text-amber-700" : "text-slate-500 hover:text-slate-700"
+            subTab === "branches" ? "border-b-2 border-gold-600 text-gold-700" : "text-ink-500 hover:text-ink-700"
           )}
         >
           32+1 Branch Directory ({locations.length})
@@ -226,7 +226,7 @@ export function AdminBranchesAndSubscribersModule({
           onClick={() => setSubTab("subscribers")}
           className={cn(
             "rounded-t-lg px-4 py-2 text-sm font-semibold",
-            subTab === "subscribers" ? "border-b-2 border-amber-600 text-amber-700" : "text-slate-500 hover:text-slate-700"
+            subTab === "subscribers" ? "border-b-2 border-gold-600 text-gold-700" : "text-ink-500 hover:text-ink-700"
           )}
         >
           Email & SMS Subscribers ({subscribers.length})
@@ -235,9 +235,9 @@ export function AdminBranchesAndSubscribersModule({
 
       {subTab === "branches" && (
         <div className="flex flex-col gap-8">
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-ink-200 bg-white">
             <table className="w-full min-w-[800px] text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-ivory-50 text-xs uppercase tracking-wide text-ink-500">
                 <tr>
                   <th className="px-4 py-3">Branch</th>
                   <th className="px-4 py-3">Synod</th>
@@ -247,23 +247,23 @@ export function AdminBranchesAndSubscribersModule({
                   <th className="px-4 py-3">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-ink-100">
                 {sortedLocations.map((location) => (
                   <tr key={location.id}>
                     <td className="px-4 py-3">
                       <p className="font-medium text-navy-900">{location.nameEn}</p>
-                      <p className="text-xs text-slate-500">{location.type}</p>
+                      <p className="text-xs text-ink-500">{location.type}</p>
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">{location.synod}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600">{location.city}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600">{location.phone}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600">{location.serviceTimesEn}</td>
+                    <td className="px-4 py-3 text-xs text-ink-600">{location.synod}</td>
+                    <td className="px-4 py-3 text-xs text-ink-600">{location.city}</td>
+                    <td className="px-4 py-3 text-xs text-ink-600">{location.phone}</td>
+                    <td className="px-4 py-3 text-xs text-ink-600">{location.serviceTimesEn}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => startEdit(location)}
-                          className="text-slate-500 hover:text-slate-700"
+                          className="text-ink-500 hover:text-ink-700"
                           aria-label="Edit branch"
                         >
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
@@ -285,17 +285,17 @@ export function AdminBranchesAndSubscribersModule({
             </table>
           </div>
 
-          <form onSubmit={handleSubmit} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <form onSubmit={handleSubmit} className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <p className="flex items-center gap-1.5 text-sm font-semibold text-navy-900">
-                {editingId ? <Pencil className="h-4 w-4 text-amber-600" aria-hidden="true" /> : <Plus className="h-4 w-4 text-amber-600" aria-hidden="true" />}
+                {editingId ? <Pencil className="h-4 w-4 text-gold-600" aria-hidden="true" /> : <Plus className="h-4 w-4 text-gold-600" aria-hidden="true" />}
                 {editingId ? "Edit Branch" : "Add a New Branch Church"}
               </p>
               {editingId && (
                 <button
                   type="button"
                   onClick={cancelEdit}
-                  className="flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-700"
+                  className="flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-700"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                   Cancel
@@ -307,11 +307,11 @@ export function AdminBranchesAndSubscribersModule({
               {field("nameEn", "Branch Name (English)")}
               {field("nameAm", "Branch Name (Amharic)")}
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">Synod</label>
+                <label className="mb-1 block text-xs font-medium text-ink-600">Synod</label>
                 <select
                   value={form.synod}
                   onChange={(e) => setForm((f) => ({ ...f, synod: e.target.value as FormState["synod"] }))}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                 >
                   {SYNOD_REGIONS.map((synod) => (
                     <option key={synod} value={synod}>
@@ -321,11 +321,11 @@ export function AdminBranchesAndSubscribersModule({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">Branch Type</label>
+                <label className="mb-1 block text-xs font-medium text-ink-600">Branch Type</label>
                 <select
                   value={form.type}
                   onChange={(e) => setForm((f) => ({ ...f, type: e.target.value as FormState["type"] }))}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
                 >
                   {BRANCH_TYPES.map((type) => (
                     <option key={type} value={type}>
@@ -351,7 +351,7 @@ export function AdminBranchesAndSubscribersModule({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-4 flex items-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+              className="mt-4 flex items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
             >
               {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {editingId ? "Save Changes" : "+ Add Branch"}
@@ -368,13 +368,13 @@ export function AdminBranchesAndSubscribersModule({
               value={subscriberSearch}
               onChange={(e) => setSubscriberSearch(e.target.value)}
               placeholder="Search by name, email, or phone…"
-              className="w-64 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-64 rounded-lg border border-ink-300 px-3 py-2 text-sm"
             />
             <button
               type="button"
               onClick={handleExportSubscribers}
               disabled={sortedSubscribers.length === 0}
-              className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-lg border border-ink-300 px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-ivory-50 disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               {dict.admin.exportCsvButton}
@@ -382,11 +382,11 @@ export function AdminBranchesAndSubscribersModule({
           </div>
 
           {sortedSubscribers.length === 0 ? (
-            <p className="text-sm text-slate-500">{dict.admin.noDataLabel}</p>
+            <p className="text-sm text-ink-500">{dict.admin.noDataLabel}</p>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <div className="overflow-x-auto rounded-xl border border-ink-200 bg-white">
               <table className="w-full min-w-[600px] text-left text-sm">
-                <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <thead className="bg-ivory-50 text-xs uppercase tracking-wide text-ink-500">
                   <tr>
                     <th className="px-4 py-3">Date</th>
                     <th className="px-4 py-3">Name</th>
@@ -395,18 +395,18 @@ export function AdminBranchesAndSubscribersModule({
                     <th className="px-4 py-3">Channels</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-ink-100">
                   {sortedSubscribers.map((subscriber) => (
                     <tr key={subscriber.id}>
-                      <td className="px-4 py-3 text-xs text-slate-500">
+                      <td className="px-4 py-3 text-xs text-ink-500">
                         {new Date(subscriber.createdAt).toLocaleDateString(locale === "am" ? "am-ET" : "en-US")}
                       </td>
                       <td className="px-4 py-3 font-medium text-navy-900">
                         {[subscriber.firstName, subscriber.lastName].filter(Boolean).join(" ") || "—"}
                       </td>
-                      <td className="px-4 py-3 text-slate-600">{subscriber.email ?? "—"}</td>
-                      <td className="px-4 py-3 text-slate-600">{subscriber.phone ?? "—"}</td>
-                      <td className="px-4 py-3 text-xs text-slate-500">
+                      <td className="px-4 py-3 text-ink-600">{subscriber.email ?? "—"}</td>
+                      <td className="px-4 py-3 text-ink-600">{subscriber.phone ?? "—"}</td>
+                      <td className="px-4 py-3 text-xs text-ink-500">
                         {[subscriber.emailOptIn && "Email", subscriber.smsOptIn && "SMS"].filter(Boolean).join(", ")}
                       </td>
                     </tr>

@@ -123,11 +123,11 @@ export function MinistryActionModal({
         <div className="flex flex-col items-center gap-3 py-4 text-center">
           <CheckCircle2 className="h-10 w-10 text-emerald-600" aria-hidden="true" />
           <h3 className="font-display text-lg font-bold text-navy-900">{dict.actionModal.confirmTitle}</h3>
-          <p className="text-sm text-slate-600">{dict.actionModal.confirmBody}</p>
+          <p className="text-sm text-ink-600">{dict.actionModal.confirmBody}</p>
           <button
             type="button"
             onClick={handleClose}
-            className="mt-3 w-full rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+            className="mt-3 w-full rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700"
           >
             {dict.buttons.close}
           </button>
@@ -135,7 +135,7 @@ export function MinistryActionModal({
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <div>
-            <label htmlFor="action-name" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="action-name" className="mb-1 block text-xs font-medium text-ink-600">
               {dict.forms.fullName}
             </label>
             <input
@@ -146,7 +146,7 @@ export function MinistryActionModal({
               onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
               className={cn(
                 "w-full rounded-lg border px-3 py-2 text-sm",
-                errors.fullName ? "border-red-500" : "border-slate-300"
+                errors.fullName ? "border-red-500" : "border-ink-300"
               )}
             />
             {errors.fullName && <p className="mt-1 text-xs text-red-600">{errors.fullName}</p>}
@@ -154,7 +154,7 @@ export function MinistryActionModal({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="action-email" className="mb-1 block text-xs font-medium text-slate-600">
+              <label htmlFor="action-email" className="mb-1 block text-xs font-medium text-ink-600">
                 {dict.forms.email}
               </label>
               <input
@@ -165,13 +165,13 @@ export function MinistryActionModal({
                 onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                 className={cn(
                   "w-full rounded-lg border px-3 py-2 text-sm",
-                  errors.email ? "border-red-500" : "border-slate-300"
+                  errors.email ? "border-red-500" : "border-ink-300"
                 )}
               />
               {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
             </div>
             <div>
-              <label htmlFor="action-phone" className="mb-1 block text-xs font-medium text-slate-600">
+              <label htmlFor="action-phone" className="mb-1 block text-xs font-medium text-ink-600">
                 {dict.forms.phone}
               </label>
               <input
@@ -181,21 +181,21 @@ export function MinistryActionModal({
                 autoComplete="tel"
                 value={form.phone}
                 onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
               />
             </div>
           </div>
 
           {actionType === "Volunteer" && (
             <div>
-              <label htmlFor="action-team" className="mb-1 block text-xs font-medium text-slate-600">
+              <label htmlFor="action-team" className="mb-1 block text-xs font-medium text-ink-600">
                 {dict.actionModal.teamLabel}
               </label>
               <select
                 id="action-team"
                 value={form.team}
                 onChange={(e) => setForm((f) => ({ ...f, team: e.target.value as FormState["team"] }))}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
               >
                 {VOLUNTEER_TEAMS.map((team) => (
                   <option key={team} value={team}>
@@ -208,7 +208,7 @@ export function MinistryActionModal({
 
           {actionType === "Home Groups" && (
             <div>
-              <span className="mb-1 block text-xs font-medium text-slate-600">
+              <span className="mb-1 block text-xs font-medium text-ink-600">
                 {dict.actionModal.groupCitiesLabel}
               </span>
               <div className="flex flex-wrap gap-2">
@@ -221,8 +221,8 @@ export function MinistryActionModal({
                     className={cn(
                       "rounded-full px-3 py-1.5 text-xs font-medium",
                       form.city === city
-                        ? "bg-amber-600 text-white"
-                        : "border border-slate-300 text-slate-600 hover:bg-slate-50"
+                        ? "bg-gold-600 text-white"
+                        : "border border-ink-300 text-ink-600 hover:bg-ivory-50"
                     )}
                   >
                     {dict.actionModal.groupCities[city]}
@@ -234,7 +234,7 @@ export function MinistryActionModal({
 
           {actionType === "Outreach" && (
             <div>
-              <label htmlFor="action-city" className="mb-1 block text-xs font-medium text-slate-600">
+              <label htmlFor="action-city" className="mb-1 block text-xs font-medium text-ink-600">
                 {dict.actionModal.cityLabel}
               </label>
               <input
@@ -242,13 +242,13 @@ export function MinistryActionModal({
                 type="text"
                 value={form.city}
                 onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
               />
             </div>
           )}
 
           <div>
-            <label htmlFor="action-note" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="action-note" className="mb-1 block text-xs font-medium text-ink-600">
               {dict.actionModal.noteLabel}
             </label>
             <textarea
@@ -256,14 +256,14 @@ export function MinistryActionModal({
               rows={3}
               value={form.note}
               onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+            className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {dict.actionModal.submitLabel}

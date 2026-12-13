@@ -46,11 +46,10 @@ export async function POST(request: Request) {
     const book = await addBook({
       titleEn: data.titleEn,
       titleAm: data.titleAm || data.titleEn,
-      authorEn: data.authorEn || "Apostle Daniel Makonnen",
-      authorAm: data.authorAm || "ሐዋሪያው ዳንኤል መኮንን",
+      authorEn: data.authorEn || "Pastor Daniel Makonnen",
+      authorAm: data.authorAm || "ፓስተር ዳንኤል መኮንን",
       coverImageUrl: data.coverImageUrl || undefined,
       priceUsdPrint: data.priceUsdPrint,
-      priceUsdPdf: data.priceUsdPdf,
       pages: data.pages ?? 0,
       isbn: data.isbn ?? "",
       synopsisEn: data.synopsisEn,

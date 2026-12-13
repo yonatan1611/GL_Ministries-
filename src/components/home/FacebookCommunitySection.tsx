@@ -29,10 +29,10 @@ export function FacebookCommunitySection({ locale }: { locale: Locale }) {
           <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
             {dict.community.sectionTitle}
           </h2>
-          <p className="mt-3 text-sm text-slate-600 sm:text-base">{dict.community.sectionSubtitle}</p>
+          <p className="mt-3 text-sm text-ink-600 sm:text-base">{dict.community.sectionSubtitle}</p>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center sm:flex-row sm:text-left">
+        <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-4 rounded-2xl border border-ink-200 bg-ivory-50 p-6 text-center">
           <MinistryImage
             src={FACEBOOK_PAGE_PICTURE_URL}
             alt=""
@@ -40,15 +40,15 @@ export function FacebookCommunitySection({ locale }: { locale: Locale }) {
             height={72}
             className="h-[72px] w-[72px] shrink-0 rounded-full object-cover shadow-sm"
           />
-          <div className="flex-1">
+          <div>
             <p className="font-display text-base font-bold text-navy-900">{FACEBOOK_PAGES.washingtonDc.name}</p>
-            <p className="text-xs text-slate-500">facebook.com/{FACEBOOK_PAGES.washingtonDc.username}</p>
+            <p className="text-xs text-ink-500">facebook.com/{FACEBOOK_PAGES.washingtonDc.username}</p>
           </div>
           <a
             href={FACEBOOK_PAGE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1877F2] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+            className="flex items-center gap-1.5 rounded-lg bg-[#1877F2] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
           >
             <Facebook className="h-4 w-4" aria-hidden="true" />
             {dict.community.followFacebook}
@@ -56,16 +56,16 @@ export function FacebookCommunitySection({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mt-10">
-          <p className="text-center text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-center text-xs font-semibold uppercase tracking-wide text-ink-500">
             {dict.community.galleryLabel}
           </p>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {galleryItems.map((item) => (
-              <figure key={item.src} className="overflow-hidden rounded-xl border border-slate-200">
-                <div className="relative aspect-square bg-slate-100">
+              <figure key={item.src} className="overflow-hidden rounded-xl border border-ink-200">
+                <div className="relative aspect-square bg-ivory-100">
                   <MinistryImage src={item.src} alt="" fill sizes="(min-width: 1024px) 16vw, 33vw" className="object-cover" />
                 </div>
-                <figcaption className="px-2 py-1.5 text-center text-[11px] font-medium text-slate-600">
+                <figcaption className="px-2 py-1.5 text-center text-[11px] font-medium text-ink-600">
                   {item.caption}
                 </figcaption>
               </figure>
@@ -78,7 +78,7 @@ export function FacebookCommunitySection({ locale }: { locale: Locale }) {
             href={YOUTUBE_CHANNEL.channelUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="flex items-center gap-1.5 rounded-lg border border-ink-300 px-4 py-2 text-sm font-semibold text-ink-700 hover:bg-ivory-50"
           >
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
             {dict.community.watchYoutube}
