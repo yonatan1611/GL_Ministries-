@@ -746,8 +746,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     hero: {
       badge: "Gospel Light International Church • Washington, D.C.",
       badgeMobile: "Washington, D.C. · Sundays",
-      headline: "A Sanctuary of Worship, Prayer & Truth in the Nation's Capital",
-      headlineEmphasis: "Truth in the Nation's Capital",
+      headline: "A sanctuary of worship, prayer and Gospel proclamation.",
+      headlineEmphasis: "Gospel proclamation",
       subtitle:
         "Meeting every Sunday for worship in 32 local congregations, across two continents.",
       ctaPrimary: "Donate Now",
@@ -1481,8 +1481,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     hero: {
       badge: "የወንጌል ብርሃን ዓለም አቀፍ ቤተክርስቲያን • ዋሽንግተን ዲሲ",
       badgeMobile: "ዋሽንግተን ዲሲ · እሁድ",
-      headline: "በዋሽንግተን ዲሲ የአምልኮ፣ የጸሎት እና የእውነት መቅደስ",
-      headlineEmphasis: "እውነት",
+      headline: "የአምልኮ፣ የጸሎት እና የወንጌል ስብከት መቅደስ",
+      headlineEmphasis: "የወንጌል ስብከት",
       subtitle: "በዋሽንግተን ዲሲ እና በኢትዮጵያ በሚገኙ 32 አጥቢያዎች በክርስቶስ ፍቅር የምንሰበሰብ ቤተሰብ።",
       ctaPrimary: "አሁን ይለግሱ",
       ctaSecondary: "የጸሎት ጥያቄ ያቅርቡ",
