@@ -83,7 +83,7 @@ const SITE_DESCRIPTIONS: Record<Locale, string> = {
   en:
     "Gospel Light Ministries International — serving 31+ congregations across Ethiopia and North America with the unchanging Gospel of Jesus Christ. Sermons, locations, book store, and online giving.",
   am:
-    "የወንጌል ብርሃን አለማቀፍ አገልግሎት — በኢትዮጵያና በሰሜን አሜሪካ የሚገኙ ከ31 በላይ አጥቢያዎችን የምታገለግል። ስብከቶች፣ አጥቢያዎች፣ የመጻሕፍት መደብርና የመስመር ላይ መዋጮ።",
+    "የወንጌል ብርሃን ዓለም አቀፍ አገልግሎት — በኢትዮጵያና በሰሜን አሜሪካ የሚገኙ ከ31 በላይ አጥቢያዎችን የምታገለግል። ስብከቶች፣ አጥቢያዎች፣ የመጻሕፍት መደብርና የመስመር ላይ መዋጮ።",
 };
 
 export async function generateMetadata({

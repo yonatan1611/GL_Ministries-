@@ -60,14 +60,7 @@ const emailField = z
 // 1. Donation / Giving Checkout
 // ---------------------------------------------------------------------------
 
-export const DONATION_FUNDS = [
-  "Tithes & General Ministry",
-  "Global Revival Crusades & Live Broadcasts",
-  "Global Missions & 32 Ethiopian Branch Churches",
-  "Aware International HQ Sanctuary",
-  "Alexandria, VA Sanctuary",
-  "Compassion & Humanitarian Relief",
-] as const;
+export const DONATION_FUNDS = ["Tithes & Offerings", "Building Fund", "Charity & Mission"] as const;
 
 export type DonationFund = (typeof DONATION_FUNDS)[number];
 

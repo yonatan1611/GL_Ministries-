@@ -3,7 +3,7 @@ import { ETHIOPIA_YOUTUBE_CHANNEL, SOCIAL_LINKS } from "@/data/social-media";
 import type { Locale } from "@/lib/utils";
 
 const ENGLISH_NAME = "Gospel Light Ministries International";
-const AMHARIC_NAME = "የወንጌል ብርሃን አለማቀፍ አገልግሎት";
+const AMHARIC_NAME = "የወንጌል ብርሃን ዓለም አቀፍ አገልግሎት";
 
 /**
  * Schema.org `Church`/`ReligiousOrganization` JSON-LD, injected into

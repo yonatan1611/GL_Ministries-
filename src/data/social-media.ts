@@ -65,6 +65,9 @@ export const SOCIAL_LINKS = {
    *  `src/lib/env.ts`) — re-exported here so every `SOCIAL_LINKS`
    *  consumer can read giving/social links from one object. */
   tithelyGivingUrl: TITHELY_URL,
+  /** Clover-hosted card giving page (card payments now route here
+   *  instead of through Stripe — see `GivingPortalClient`). */
+  cloverGivingUrl: "https://link.clover.com/urlshortener/4TqSXx",
 } as const;
 
 /** Gospel Light Church, DC — the primary North American YouTube

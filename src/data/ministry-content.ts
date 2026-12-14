@@ -884,7 +884,7 @@ export const LEADERS: LeaderProfile[] = [
     nameEn: "Pastor Daniel Makonnen",
     nameAm: "ፓስተር ዳንኤል መኮንን",
     roleEn: "Founder & President, Gospel Light Ministries International",
-    roleAm: "መስራችና ፕሬዚዳንት፣ የወንጌል ብርሃን አለማቀፍ አገልግሎት",
+    roleAm: "መስራችና ፕሬዚዳንት፣ የወንጌል ብርሃን ዓለም አቀፍ አገልግሎት",
     locationBadge: "Aware HQ, Addis Ababa, Ethiopia",
     email: CONTACT_EMAILS.addis,
     phone: CONTACT_PHONES.addis,
@@ -898,7 +898,7 @@ export const LEADERS: LeaderProfile[] = [
       "ፓስተር ዳንኤል መኮንን በ1970ዎቹ በነበረው ታሪካዊ የኢትዮጵያ ወንጌላዊ ንቅናቄ ወቅት፣ በወታደራዊው ደርግ ማርክሲስት-ሌኒኒስት አገዛዝ ከፍተኛ ስደት በነበረበት ጊዜ ዳግም ተወልዷል፤ ይህም በቅዱስ ቃሉ ስልጣንና በጸሎት ኃይል ላይ የማይናወጥ እምነት እንዲያዳብር አድርጎታል።",
       "ከ43 ዓመታት በላይ፣ በኢትዮጵያ፣ በሰሜን አሜሪካ፣ በአውሮፓ እና በአፍሪካ ሙሉ ጊዜውን ለሐዋርያዊና ለማስተማር አገልግሎት ሰጥቷል፤ የኢየሱስ ክርስቶስን ወንጌል በግልጽና በጽኑ እምነት እየሰበከ።",
       "በአዋሬ፣ አዲስ አበባ የወንጌል ብርሃን ቤተክርስቲያንን መስርቷል — አሁን የአገልግሎቱ ዓለም አቀፍ ዋና ቢሮ የሆነውን — እንዲሁም በአዲስ አበባ፣ በምስራቅ ሸዋ እና በምስራቅ ኢትዮጵያ ሲኖዶሶች ውስጥ 32 አጥቢያዎችንና ስርጭት ጣቢያዎችን እንዲተከሉ፣ እንዲሁም በዋሽንግተን ዲሲ የሰሜን አሜሪካ አጥቢያ እንዲመሰረት መርቷል።",
-      "የክርስትና እድገት እና የእግዚአብሔር ድምጽ የተሰኙ መሠረታዊ የአማርኛ ደቀ መዝሙርነት መጻሕፍትን ደርሷል፤ እንዲሁም በዓለም ዙሪያ ለሚገኙ ኢትዮጵያዊ ዲያስፖራ አለማቀፍ የስርጭት ትምህርቶችን ይሰጣል።",
+      "የክርስትና እድገት እና የእግዚአብሔር ድምጽ የተሰኙ መሠረታዊ የአማርኛ ደቀ መዝሙርነት መጻሕፍትን ደርሷል፤ እንዲሁም በዓለም ዙሪያ ለሚገኙ ኢትዮጵያዊ ዲያስፖራ ዓለም አቀፍ የስርጭት ትምህርቶችን ይሰጣል።",
     ],
     highlightsEn: [
       "43+ years of apostolic & teaching ministry",
@@ -931,7 +931,7 @@ export const LEADERS: LeaderProfile[] = [
       "He continues to build intercessory prayer teams and leadership pipelines that carry Gospel Light Ministries' vision of uncompromising biblical truth and generational discipleship into the next generation of the Ethiopian diaspora.",
     ],
     bioParagraphsAm: [
-      "ፓስተር አብርሃም ጌታቸው በአሌክሳንድሪያ ቫርጂኒያ የሚገኘውን የወንጌል ብርሃን አለማቀፍ አገልግሎት አጥቢያ በከፍተኛ ፓስተርነት ያገለግላል፤ በዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢ የሚገኙ የኢትዮጵያ ዲያስፖራ ቤተሰቦችን፣ ወጣቶችንና አማላጆችን ይመራል።",
+      "ፓስተር አብርሃም ጌታቸው በአሌክሳንድሪያ ቫርጂኒያ የሚገኘውን የወንጌል ብርሃን ዓለም አቀፍ አገልግሎት አጥቢያ በከፍተኛ ፓስተርነት ያገለግላል፤ በዋሽንግተን ዲሲ፣ ሜሪላንድና ቨርጂኒያ (DMV) አካባቢ የሚገኙ የኢትዮጵያ ዲያስፖራ ቤተሰቦችን፣ ወጣቶችንና አማላጆችን ይመራል።",
       "በእርሱ መሪነት፣ በ85 South Bragg St የሚገኘው የአሌክሳንድሪያ ቫርጂኒያ አጥቢያ የአገልግሎቱ የሰሜን አሜሪካ ዋና ቢሮ ሆኖ አድጓል፤ አማኞችን ለደቀ መዝሙርነት፣ ለአምልኮና ለርህራሄ ስርጭት አገልግሎት በዲያስፖራ ህይወት ውስጥ ያዘጋጃል።",
       "ፓስተር አብርሃም በሰሜን አሜሪካ አጥቢያና በምስራቅ ኢትዮጵያ ሲኖዶስ የገጠር ስርጭት ጣቢያዎች መካከል ያለውን የአህጉራት ድንበር ተሻጋሪ ተልዕኮ ድጋፍ ያስተባብራል፤ ለቤተክርስቲያን ተከላ፣ ለርህራሄ እርዳታና ለመሪነት ስልጠና የዲያስፖራ ልገሳና ጸሎት ያነቃቃል።",
       "የወንጌል ብርሃን አገልግሎት ራዕይ የሆነውን ያልተደለዘ የመጽሐፍ ቅዱስ እውነትና የትውልድ ደቀ መዝሙርነት ለኢትዮጵያዊ ዲያስፖራ ቀጣይ ትውልድ ለማስተላለፍ የምልጃ ጸሎት ቡድኖችንና የመሪነት መስመሮችን መገንባቱን ይቀጥላል።",
@@ -1050,7 +1050,7 @@ export const HISTORY_TIMELINE: HistoryMilestone[] = [
     descriptionEn:
       "While ministering among the Ethiopian diaspora in Washington, D.C. in 1989, Pastor Daniel Makonnen received a clear prophetic vision of a church planting movement stretching from the diaspora back to Ethiopia and across Eastern Africa. That vision bore fruit in 1992 with the formal founding of Gospel Light Ministries International.",
     descriptionAm:
-      "ፓስተር ዳንኤል መኮንን በ1989 በዋሽንግተን ዲሲ ዲያስፖራ መካከል እያገለገሉ ሳሉ፣ ከዲያስፖራ ወደ ኢትዮጵያና ወደ ምስራቅ አፍሪካ የሚዘልቅ የቤተክርስቲያን ተከላ ንቅናቄ ግልጽ ትንቢታዊ ራዕይ ተቀበሉ። ይህ ራዕይ በ1992 የወንጌል ብርሃን አለማቀፍ አገልግሎት ይፋዊ በመመስረት ፍሬ አፈራ።",
+      "ፓስተር ዳንኤል መኮንን በ1989 በዋሽንግተን ዲሲ ዲያስፖራ መካከል እያገለገሉ ሳሉ፣ ከዲያስፖራ ወደ ኢትዮጵያና ወደ ምስራቅ አፍሪካ የሚዘልቅ የቤተክርስቲያን ተከላ ንቅናቄ ግልጽ ትንቢታዊ ራዕይ ተቀበሉ። ይህ ራዕይ በ1992 የወንጌል ብርሃን ዓለም አቀፍ አገልግሎት ይፋዊ በመመስረት ፍሬ አፈራ።",
   },
   {
     era: "September 2000",

@@ -270,7 +270,7 @@ export function AdminGivingModule({ locale, donations, dateRange, onChanged }: A
                   </td>
                   <td className="px-4 py-3 font-semibold text-navy-900">${donation.amountUsd.toLocaleString()}</td>
                   <td className="px-4 py-3 text-xs text-ink-600">{donation.frequency}</td>
-                  <td className="px-4 py-3 text-xs text-ink-600">{dict.give.funds[donation.fund]}</td>
+                  <td className="px-4 py-3 text-xs text-ink-600">{dict.give.funds[donation.fund] ?? donation.fund}</td>
                   <td className="px-4 py-3 text-xs text-ink-600">{donation.paymentMethod}</td>
                   <td className="px-4 py-3 text-xs text-ink-600">{donation.claimedMonthlyOffer ? "Yes" : "—"}</td>
                   <td className="px-4 py-3 text-xs text-ink-500">

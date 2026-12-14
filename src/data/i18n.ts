@@ -508,6 +508,7 @@ export interface UiDictionary {
     error: string;
   };
   give: {
+    pageTitle: string;
     sectionTitle: string;
     pageSubtitle: string;
     currencyUsd: string;
@@ -524,12 +525,14 @@ export interface UiDictionary {
     paymentCheckLabel: string;
     launchTithelyCta: string;
     tithelyBoxBody: string;
+    cloverBoxBody: string;
+    launchCloverCta: string;
+    zelleBoxBodyTemplate: string;
     checkBoxBody: string;
     monthlyPartnerSuffix: string;
     partnershipBannerTitle: string;
     partnershipBannerBody: string;
     claimOfferCheckboxTemplate: string;
-    claimOfferMonthlyOnlyNote: string;
     donorDetailsTitle: string;
     submitGift: string;
     receiptModalTitle: string;
@@ -562,28 +565,10 @@ export interface UiDictionary {
     notFoundTitle: string;
     notFoundBody: string;
     backToGiveLabel: string;
-    impactTitle: string;
-    impactCongregationsTitle: string;
-    impactCongregationsBody: string;
-    impactPressTitle: string;
-    impactPressBody: string;
-    impactBroadcastTitle: string;
-    impactBroadcastBody: string;
-    taxBadgeTitle: string;
-    taxBadgeBody: string;
     checkWireTitle: string;
     usOfficeGiveLabel: string;
-    addisOfficeGiveLabel: string;
     payableToLabel: string;
-    funds: Record<
-      | "Tithes & General Ministry"
-      | "Global Revival Crusades & Live Broadcasts"
-      | "Global Missions & 32 Ethiopian Branch Churches"
-      | "Aware International HQ Sanctuary"
-      | "Alexandria, VA Sanctuary"
-      | "Compassion & Humanitarian Relief",
-      string
-    >;
+    funds: Record<"Tithes & Offerings" | "Building Fund" | "Charity & Mission", string>;
   };
   cart: {
     title: string;
@@ -698,7 +683,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
   en: {
     brand: {
       name: "Gospel Light Ministries",
-      tagline: "የወንጌል ብርሃን አለማቀፍ አገልግሎት",
+      tagline: "የወንጌል ብርሃን ዓለም አቀፍ አገልግሎት",
       subtitle: "North America and Ethiopia",
     },
     topBar: {
@@ -795,7 +780,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       infoSanctuaryTitle: "Alexandria, VA Sanctuary",
       infoSanctuaryBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312.",
       infoOfficeTitle: "Alexandria Ministry Office",
-      infoOfficeBody: "85 South Bragg St, Suite 200, Alexandria, VA 22312",
+      infoOfficeBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312",
       infoMissionBridgeTitle: "Global Mission Bridge",
       infoMissionBridgeBody:
         "Direct prayer and stewardship support for our 32 Ethiopian congregations in Addis Ababa, Adama, Meki, Harar, Dire Dawa, Hirna, Chiro, and 16 rural mission stations.",
@@ -1231,32 +1216,35 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       error: "Something went wrong. Please try again.",
     },
     give: {
-      sectionTitle: "Give Toward the Work of the Gospel",
+      pageTitle: "Donate Toward the Gospel Ministry",
+      sectionTitle: "Give Toward the Gospel Ministry",
       pageSubtitle:
-        "Partner with Gospel Light Ministries International through secure online giving — supporting 32 congregations across Ethiopia and our Alexandria, VA sanctuary.",
+        "Partner with Gospel Light Ministries International by donating a gift that supports the Gospel work of our 32 congregations in Ethiopia and our congregation in Alexandria, Virginia.",
       currencyUsd: "USD ($)",
       frequencyOneTime: "One-Time Gift",
       frequencyMonthly: "Monthly Ministry Partner",
       frequencyAnnual: "Annual Kingdom Seed",
-      fundLabel: "Fund Designation",
+      fundLabel: "Purpose of Your Gift",
       paymentMethodLabel: "Payment Method",
       amountSectionLabel: "Gift Amount",
       customAmountLabel: "Custom Amount",
-      paymentCardLabel: "Credit / Debit Card (Stripe)",
-      paymentApplePayLabel: "Apple Pay / Google Pay",
+      paymentCardLabel: "Credit / Debit Card (Clover)",
+      paymentApplePayLabel: "Zelle (703) 587-5099",
       paymentTithelyLabel: "Tithe.ly (Official Church Giving Portal)",
       paymentCheckLabel: "Check by Mail",
       launchTithelyCta: "Launch Tithe.ly Giving Portal",
       tithelyBoxBody: "Already give through Tithe.ly? Launch the official portal in a new tab to complete your gift there in one click.",
-      checkBoxBody: "Make checks payable to Gospel Light Ministries International and mail to our Alexandria, VA office:",
+      cloverBoxBody: "Give by credit or debit card through our secure Clover giving page in a new tab.",
+      launchCloverCta: "Give via Clover",
+      zelleBoxBodyTemplate: "Send your gift via Zelle to {phone}.",
+      checkBoxBody:
+        "Make checks or money orders payable to Gospel Light Church. If you'd like to send your gift by check or money order, please use the church's address below:",
       monthlyPartnerSuffix: "Monthly Partner",
-      partnershipBannerTitle: "Become a Monthly Covenant Partner (የቃል ኪዳን አጋር)",
+      partnershipBannerTitle: "Become a Committed Partner in Our Ministry",
       partnershipBannerBody:
-        "Join our Covenant Partners giving $35+/mo USD toward the work of the Gospel, or give a special gift this month — and receive this month's Special Partner Offer.",
-      claimOfferCheckboxTemplate:
-        "Yes! Send me this month's Special Partner Offer: {title} by Pastor Daniel Makonnen.",
-      claimOfferMonthlyOnlyNote: "Available for Monthly Covenant Partners and Annual Kingdom Gifts.",
-      donorDetailsTitle: "Your Details",
+        "Join our Covenant Family who give steadfastly toward the work of the Gospel, or give a special gift this month — and receive this month's book gift.",
+      claimOfferCheckboxTemplate: 'Please send me {author}\'s book, "{title}."',
+      donorDetailsTitle: "Donor Information",
       submitGift: "Donate Now",
       receiptModalTitle: "Stewardship Receipt",
       receiptThankYou: "Thank you for partnering with Gospel Light Ministries International.",
@@ -1291,32 +1279,13 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       notFoundBody:
         "This reference may have expired or the link is incorrect. Please contact our office if you believe this is an error.",
       backToGiveLabel: "Return to Giving Portal",
-      impactTitle: "Where Your Gift Goes",
-      impactCongregationsTitle: "32 Ethiopian Congregations",
-      impactCongregationsBody:
-        "Sustains worship, discipleship, and pastoral care across the Addis Ababa, East Showa, and Eastern Ethiopia Synods, including 22 rural outreach stations.",
-      impactPressTitle: "GLM Press & Bible Translation",
-      impactPressBody:
-        "Publishes Pastor Daniel Makonnen's Amharic and English discipleship manuals used in Bible schools and local churches.",
-      impactBroadcastTitle: "Global Satellite & Digital Broadcast",
-      impactBroadcastBody:
-        "Carries sermons and live services to the Ethiopian diaspora worldwide, from Addis Ababa to Alexandria, VA.",
-      taxBadgeTitle: "Secure & Tax-Deductible",
-      taxBadgeBody:
-        "256-bit TLS encryption protects every gift. US donors receive a 501(c)(3) tax-deductible receipt.",
-      checkWireTitle: "Give by Check or Wire Transfer",
-      usOfficeGiveLabel: "US Administrative Office",
-      addisOfficeGiveLabel: "Addis Ababa HQ Office",
+      checkWireTitle: "Give by Check or Money Order",
+      usOfficeGiveLabel: "Our Virginia Address",
       payableToLabel: "Payable to",
       funds: {
-        "Tithes & General Ministry": "Tithes, Offerings & General Ministry (አስራትና መባ)",
-        "Global Revival Crusades & Live Broadcasts":
-          "Global Revival Crusades & Live Broadcasts (ጉባኤዎች እና የቀጥታ ስርጭት)",
-        "Global Missions & 32 Ethiopian Branch Churches":
-          "Global Missions & 32 Ethiopian Branch Churches (የኢትዮጵያ 32 አጥቢያዎች)",
-        "Aware International HQ Sanctuary": "Aware International HQ Sanctuary — Addis Ababa (አዋሬ ዋና ቢሮ)",
-        "Alexandria, VA Sanctuary": "Alexandria, VA Sanctuary & DMV Ministry (አሌክሳንድሪያ ቫርጂኒያ አጥቢያ)",
-        "Compassion & Humanitarian Relief": "Compassion & Humanitarian Relief (የበጎ አድራጎት አገልግሎት)",
+        "Tithes & Offerings": "Tithes & Offerings (አስራትና መባ)",
+        "Building Fund": "Building Fund (የግንባታ መዋጮ)",
+        "Charity & Mission": "Charity & Mission (የበጎ አድራጎት እና ሚሲዮን)",
       },
     },
     cart: {
@@ -1347,7 +1316,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     footer: {
       missionStatement:
-        "Serving 32 congregations across Ethiopia and our Alexandria, VA sanctuary in North America with the unchanging Gospel of Jesus Christ — uncompromising biblical truth, Spirit-empowered worship, and generational discipleship.",
+        "The unchanging Gospel of Jesus Christ is preached across our 32 congregations in Ethiopia and at our one congregation in Alexandria, Virginia, in North America.",
       rightsReserved: "Gospel Light Ministries International. All rights reserved.",
       updatedLabel: "Updated November 2026",
       tithelyCta: "Give via Tithe.ly",
@@ -1432,7 +1401,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
   },
   am: {
     brand: {
-      name: "የወንጌል ብርሃን አለማቀፍ አገልግሎት",
+      name: "የወንጌል ብርሃን ዓለም አቀፍ አገልግሎት",
       tagline: "Gospel Light Ministries International",
       subtitle: "ሰሜን አሜሪካ እና ኢትዮጵያ",
     },
@@ -1529,7 +1498,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       infoSanctuaryTitle: "የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደስ",
       infoSanctuaryBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312።",
       infoOfficeTitle: "የአሌክሳንድሪያ አገልግሎት ቢሮ",
-      infoOfficeBody: "85 South Bragg St, Suite 200, Alexandria, VA 22312",
+      infoOfficeBody: "85 South Bragg St, Suite 600, Alexandria, VA 22312",
       infoMissionBridgeTitle: "ዓለም አቀፍ ተልዕኮ ድልድይ",
       infoMissionBridgeBody:
         "በአዲስ አበባ፣ በአዳማ፣ በመቂ፣ በሐረር፣ በድሬዳዋ፣ በሒርናና በጭሮ እና በ16 የገጠር ተልዕኮ ጣቢያዎች ለሚገኙ 32 የኢትዮጵያ ጉባኤዎች ቀጥታ የጸሎትና የድጎማ ድጋፍ።",
@@ -1611,9 +1580,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       checkboxDonation: "የመዋጮ ጥያቄ መልእክቶችን ለመቀበል እስማማለሁ።",
       checkboxPrivacyTemplate: "{privacyPolicyLink}ን እቀበላለሁ።",
       tcpaDisclosure:
-        "ይህን ቅጽ በማስገባትዎ ከወንጌል ብርሃን አለማቀፍ አገልግሎት ኢሜልና/ወይም የጽሑፍ መልእክቶችን ለመቀበል ተስማምተዋል። የመልእክትና የዳታ ክፍያዎች ሊፈጸሙ ይችላሉ። በመልእክቶቻችን ውስጥ ባሉት መመሪያዎች ወይም ማንኛውንም ቢሮ በቀጥታ በማግኘት በማንኛውም ጊዜ መዋቀሩን ማቆም ይችላሉ።",
+        "ይህን ቅጽ በማስገባትዎ ከወንጌል ብርሃን ዓለም አቀፍ አገልግሎት ኢሜልና/ወይም የጽሑፍ መልእክቶችን ለመቀበል ተስማምተዋል። የመልእክትና የዳታ ክፍያዎች ሊፈጸሙ ይችላሉ። በመልእክቶቻችን ውስጥ ባሉት መመሪያዎች ወይም ማንኛውንም ቢሮ በቀጥታ በማግኘት በማንኛውም ጊዜ መዋቀሩን ማቆም ይችላሉ።",
       submitLabel: "አስመዝግበኝ",
-      successMessage: "ተመዝግበዋል! ከወንጌል ብርሃን አለማቀፍ አገልግሎት ጋር ተባብረው ለመቀጠልዎ እናመስግናለን።",
+      successMessage: "ተመዝግበዋል! ከወንጌል ብርሃን ዓለም አቀፍ አገልግሎት ጋር ተባብረው ለመቀጠልዎ እናመስግናለን።",
       emailPlaceholder: "የኢሜል አድራሻዎ",
       whatsappToggleLabel: "የWhatsApp ቁጥሬንም ያክሉ",
       whatsappPlaceholder: "የWhatsApp ቁጥር (አማራጭ)",
@@ -1959,34 +1928,38 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       error: "አንድ ችግር ተፈጥሯል። እንደገና ይሞክሩ።",
     },
     give: {
-      sectionTitle: "ለወንጌል ስራ ይስጡ",
+      pageTitle: "ለወንጌል አገልግሎት ይለግሱ",
+      sectionTitle: "ለወንጌል አገልግሎት ይስጡ",
       pageSubtitle:
-        "በኢትዮጵያ የሚገኙ 32 አጥቢያዎችንና የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደሳችንን በሚደግፍ አስተማማኝ የመስመር ላይ ስጦታ ከወንጌል ብርሃን አለማቀፍ አገልግሎት ጋር ይተባበሩ።",
+        "በኢትዮጵያ የሚገኙ 32 አጥቢያዎችንና አሌክሳንድሪያ ቨርጂኒያ የምትገኘውን ጉባኤ የወንጌል ስራ የሚደግፍ ስጦታ በመለገስ ከወንጌል ብርሃን ዓለም አቀፍ አገልግሎት ጋር ይተባበሩ።",
       currencyUsd: "የአሜሪካ ዶላር ($)",
       frequencyOneTime: "አንድ ጊዜ ስጦታ",
       frequencyMonthly: "ወርሃዊ አጋር",
       frequencyAnnual: "ዓመታዊ ስጦታ",
-      fundLabel: "የመዋጮ አላማ",
+      fundLabel: "የስጦታው ዓላማ",
       paymentMethodLabel: "የክፍያ አሰራር",
       amountSectionLabel: "የስጦታ መጠን",
       customAmountLabel: "የተለየ መጠን",
-      paymentCardLabel: "ክሬዲት / ደብት ካርድ (Stripe)",
-      paymentApplePayLabel: "አፕል ፔይ / ጉግል ፔይ",
+      paymentCardLabel: "ክሬዲት / ዴቢት ካርድ (ክሎቨር)",
+      paymentApplePayLabel: "ዜል (Zelle) (703) 587 5099",
       paymentTithelyLabel: "Tithe.ly (ይፋዊ የቤተክርስቲያን መዋጮ መድረክ)",
       paymentCheckLabel: "በፖስታ ቼክ",
       launchTithelyCta: "የTithe.ly መዋጮ መድረክን ይክፈቱ",
       tithelyBoxBody: "አስቀድመው በTithe.ly ይለግሳሉ? በአዲስ ትር ይፋዊውን መድረክ በመክፈት በአንድ ጠቅታ ስጦታዎን ያጠናቅቁ።",
-      checkBoxBody: "ቼክን ለወንጌል ብርሃን አለማቀፍ አገልግሎት በመጻፍ ወደ Alexandria, VA ቢሮአችን ይላኩ፦",
+      cloverBoxBody: "በክሬዲት ወይም ዴቢት ካርድ በClover አስተማማኝ የመዋጮ ገጽ በኩል በአዲስ ትር ይለግሱ።",
+      launchCloverCta: "በClover ይለግሱ",
+      zelleBoxBodyTemplate: "ስጦታዎን በZelle ወደ {phone} ይላኩ።",
+      checkBoxBody:
+        "ቼክ ወይም መኒ ኦርደር ለGospel Light Church በመጻፍ ይላኩ። ስጦታዎችን በቼክ ወይንም በመኒ ኦርደር መላክ የሚፈልጉ የቤተክርስቲያኑን አድራሻ ይጠቀሙ፦",
       monthlyPartnerSuffix: "ወርሃዊ አጋር",
-      partnershipBannerTitle: "ወርሃዊ የቃል ኪዳን አጋር ይሁኑ",
+      partnershipBannerTitle: "የአገልግሎታችን ቋሚ አጋር ይሁኑ",
       partnershipBannerBody:
-        "ለወንጌል ስራ $35+/ወር USD የሚለግሱ የቃል ኪዳን አጋሮቻችንን ይቀላቀሉ፣ ወይም በዚህ ወር የተለየ ስጦታ ይስጡ — እና የዚህ ወር የተለየ የአጋር ስጦታ ይቀበሉ።",
-      claimOfferCheckboxTemplate: "አዎ! በዚህ ወር የተለየ የአጋር ስጦታ ይላኩልኝ፦ {title} በፓስተር ዳንኤል መኮንን።",
-      claimOfferMonthlyOnlyNote: "ለወርሃዊ የቃል ኪዳን አጋሮችና ለዓመታዊ ስጦታ ለጋሾች ብቻ ይገኛል።",
-      donorDetailsTitle: "የእርስዎ ዝርዝር",
+        "ለወንጌል ሥራ በቋሚነት የሚለግሱ የቃል ኪዳን ቤተሰቦቻችንን ይቀላቀሉ፣ ወይም በዚህ ወር የተለየ ስጦታ ይስጡ — እና የዚህ ወር የመጽሐፍ ስጦታ ይቀበሉ።",
+      claimOfferCheckboxTemplate: '{author} "{title}" መጽሐፍ ይላኩልኝ።',
+      donorDetailsTitle: "የለጋሽ መረጃ",
       submitGift: "አሁን ይለግሱ",
       receiptModalTitle: "የስጦታ ደረሰኝ",
-      receiptThankYou: "ከወንጌል ብርሃን አለማቀፍ አገልግሎት ጋር ለመተባበርዎ እናመስግናለን።",
+      receiptThankYou: "ከወንጌል ብርሃን ዓለም አቀፍ አገልግሎት ጋር ለመተባበርዎ እናመስግናለን።",
       receiptReferenceLabel: "የማጣቀሻ ቁጥር",
       printReceipt: "ደረሰኝ ያትሙ",
       downloadReceipt: "ደረሰኝ ያውርዱ",
@@ -2017,29 +1990,13 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       notFoundTitle: "ይህ ስጦታ አልተገኘም",
       notFoundBody: "ይህ ማጣቀሻ አልቋል ወይም አገናኙ ትክክል ላይሆን ይችላል። ይህ ስህተት ነው ብለው ካመኑ ቢሮአችንን ያግኙ።",
       backToGiveLabel: "ወደ ስጦታ መድረክ ይመለሱ",
-      impactTitle: "ስጦታዎ የሚሄድበት",
-      impactCongregationsTitle: "32 የኢትዮጵያ አጥቢያዎች",
-      impactCongregationsBody:
-        "በአዲስ አበባ፣ በምስራቅ ሸዋ እና በምስራቅ ኢትዮጵያ ሲኖዶሶች — 22 የገጠር ስርጭት ጣቢያዎችን ጨምሮ — አምልኮ፣ ደቀ መዝሙርነትና እረኝነት ይደግፋል።",
-      impactPressTitle: "GLM Press እና የመጽሐፍ ቅዱስ ትርጉም",
-      impactPressBody: "በፓስተር ዳንኤል መኮንን የተዘጋጁ የአማርኛና የእንግሊዝኛ ደቀ መዝሙርነት መጻሕፍትን ያሳትማል።",
-      impactBroadcastTitle: "ዓለም አቀፍ ሳተላይትና ዲጂታል ስርጭት",
-      impactBroadcastBody: "ከአዲስ አበባ እስከ አሌክሳንድሪያ ቫርጂኒያ ለዓለም ዙሪያ ለሚገኝ ዲያስፖራ ስብከቶችንና ቀጥታ አገልግሎቶችን ያስተላልፋል።",
-      taxBadgeTitle: "አስተማማኝና ከቀረጥ ነፃ",
-      taxBadgeBody:
-        "256-bit TLS ምስጠራ ሁሉንም ስጦታ ይጠብቃል። የአሜሪካ ለጋሾች የ501(c)(3) ከቀረጥ ነፃ ደረሰኝ ይቀበላሉ።",
-      checkWireTitle: "በቼክ ወይም በዝውውር ይስጡ",
-      usOfficeGiveLabel: "የአሜሪካ አስተዳደር ቢሮ",
-      addisOfficeGiveLabel: "የአዲስ አበባ ዋና ቢሮ",
+      checkWireTitle: "በቼክ ወይም በመኒ ኦርደር ለመስጠት",
+      usOfficeGiveLabel: "የቨርጂኒያ አድራሻችን",
       payableToLabel: "ለሚከተለው ይከፈል",
       funds: {
-        "Tithes & General Ministry": "አስራትና መባ (Tithes, Offerings & General Ministry)",
-        "Global Revival Crusades & Live Broadcasts": "ጉባኤዎች እና የቀጥታ ስርጭት (Global Revival Crusades & Live Broadcasts)",
-        "Global Missions & 32 Ethiopian Branch Churches":
-          "የኢትዮጵያ 32 አጥቢያዎች (Global Missions & 32 Ethiopian Branch Churches)",
-        "Aware International HQ Sanctuary": "አዋሬ ዋና ቢሮ (Aware International HQ Sanctuary — Addis Ababa)",
-        "Alexandria, VA Sanctuary": "አሌክሳንድሪያ ቫርጂኒያ አጥቢያ (Alexandria, VA Sanctuary & DMV Ministry)",
-        "Compassion & Humanitarian Relief": "የበጎ አድራጎት አገልግሎት (Compassion & Humanitarian Relief)",
+        "Tithes & Offerings": "አስራትና መባ (Tithes & Offerings)",
+        "Building Fund": "የግንባታ መዋጮ (Building Fund)",
+        "Charity & Mission": "የበጎ አድራጎት እና ሚሲዮን (Charity & Mission)",
       },
     },
     cart: {
@@ -2057,7 +2014,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       openAria: "የመጻሕፍት ጋሪን ክፈት",
       closeAria: "ጋሪን ዝጋ",
       orderSuccessTitle: "የትዕዛዝ ማረጋገጫ",
-      orderThankYou: "ከወንጌል ብርሃን አለማቀፍ አገልግሎት ጋር ለመተባበርዎ እናመስግናለን።",
+      orderThankYou: "ከወንጌል ብርሃን ዓለም አቀፍ አገልግሎት ጋር ለመተባበርዎ እናመስግናለን።",
       orderNumberLabel: "የስጦታ ቁጥር",
       downloadPdfButton: "የPDF መጽሐፍ ያውርዱ",
       printOrderShipsNote: "የታተሙ መጻሕፍት ከአሌክሳንድሪያ ቫርጂኒያና ከአዲስ አበባ ዋና ቢሮ ይላካሉ።",
@@ -2069,8 +2026,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     },
     footer: {
       missionStatement:
-        "በኢትዮጵያ የሚገኙ 32 አጥቢያዎችንና የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደሳችንን በሰሜን አሜሪካ በማይለወጠው የኢየሱስ ክርስቶስ ወንጌል የምታገለግል — ያልተደለዘ የመጽሐፍ ቅዱስ እውነት፣ በመንፈስ ቅዱስ የታጠቀ አምልኮ እና የትውልድ ደቀ መዝሙርነት።",
-      rightsReserved: "የወንጌል ብርሃን አለማቀፍ አገልግሎት። መብቱ በህግ የተጠበቀ ነው።",
+        "በኢትዮጵያ በ 32 አጥቢያዎችንና የአሌክሳንድሪያ ቫርጂኒያ ቤተመቅደሳችንን በሰሜን አሜሪካ ቫርጂኒያ ግዛት በምትኖር አንዲት አጥቢያ ቤተክርስትያን የማይለወጠው የኢየሱስ ክርስቶስ ወንጌል ይሰበካል፡፡",
+      rightsReserved: "የወንጌል ብርሃን ዓለም አቀፍ አገልግሎት። መብቱ በህግ የተጠበቀ ነው።",
       updatedLabel: "የተዘመነው ህዳር 2026",
       tithelyCta: "በTithe.ly ይስጡ",
       socialYoutube: "የወንጌል ብርሃን አገልግሎት በYouTube",

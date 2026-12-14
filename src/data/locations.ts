@@ -49,7 +49,7 @@ export const LOCATIONS: BranchLocation[] = [
     detailsEn:
       "Founding church & international headquarters of Gospel Light Ministries International. Connected with gospellightethiopia.org.",
     detailsAm:
-      "የወንጌል ብርሃን አለማቀፍ አገልግሎት መስራች ቤተክርስቲያን እና ዋና ቢሮ (አዋሬ፣ አዲስ አበባ)።",
+      "የወንጌል ብርሃን ዓለም አቀፍ አገልግሎት መስራች ቤተክርስቲያን እና ዋና ቢሮ (አዋሬ፣ አዲስ አበባ)።",
     address: "Aware, Kirkos Sub-City, P.O. Box 12992, Addis Ababa, Ethiopia",
     phone: HQ_PHONE,
     email: HQ_EMAIL,

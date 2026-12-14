@@ -3,19 +3,15 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
-  Building2,
   CreditCard,
   ExternalLink,
   Gift,
-  Globe2,
   Heart,
   Landmark,
   Loader2,
   Mail,
   MapPin,
   Phone,
-  Radio,
-  ShieldCheck,
   Wallet,
 } from "lucide-react";
 import { getDictionary } from "@/data/i18n";
@@ -26,16 +22,14 @@ import {
   type DonationPaymentMethod,
 } from "@/lib/validations";
 import { postJson } from "@/lib/http";
-import { HQ_EMAIL, HQ_PHONE, DC_EMAIL, DC_PHONE } from "@/data/locations";
+import { DC_EMAIL, DC_PHONE } from "@/data/locations";
 import { SOCIAL_LINKS } from "@/data/social-media";
 import { cn, type Locale } from "@/lib/utils";
 import type { Book } from "@/types/ministry";
 import { useToast } from "@/components/providers/AppProviders";
 import { BookCoverImage } from "@/components/books/BookCoverImage";
 import { StewardshipReceiptModal, type GivingReceiptData } from "@/components/give/StewardshipReceiptModal";
-import { InteractivePaymentGatewayModal } from "@/components/give/InteractivePaymentGatewayModal";
 import { AnimatedContent } from "@/components/react-bits/AnimatedContent";
-import { STRIPE_IS_LIVE } from "@/lib/stripe-public";
 
 type Frequency = "one-time" | "monthly" | "annual";
 
@@ -96,8 +90,6 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
   const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [receipt, setReceipt] = useState<GivingReceiptData | null>(null);
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
-  const [pendingPayload, setPendingPayload] = useState<GivePayload | null>(null);
 
   // Deep-linked from the homepage Monthly Offer banner
   // (`/give?offer=<slug>#partnership`) — pre-selects Monthly Partner
@@ -183,17 +175,6 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
     }
 
     setErrors({});
-
-    // No real Stripe key yet: collect card/Apple Pay details in the
-    // local interactive test-mode modal before this ever reaches the
-    // server. Once a real key is configured, STRIPE_IS_LIVE flips and
-    // this goes straight to submitDonation -> real Stripe Checkout.
-    if ((paymentMethod === "card" || paymentMethod === "apple_pay") && !STRIPE_IS_LIVE) {
-      setPendingPayload(payload);
-      setShowPaymentModal(true);
-      return;
-    }
-
     await submitDonation(payload);
   }
 
@@ -232,15 +213,11 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
                   className="mt-0.5 h-4 w-4 shrink-0 accent-gold-600"
                 />
                 <span>
-                  {dict.give.claimOfferCheckboxTemplate.replace(
-                    "{title}",
-                    locale === "am" ? MONTHLY_OFFER_BOOK.titleAm : MONTHLY_OFFER_BOOK.titleEn
-                  )}
+                  {dict.give.claimOfferCheckboxTemplate
+                    .replace("{author}", locale === "am" ? MONTHLY_OFFER_BOOK.authorAm : MONTHLY_OFFER_BOOK.authorEn)
+                    .replace("{title}", locale === "am" ? MONTHLY_OFFER_BOOK.titleAm : MONTHLY_OFFER_BOOK.titleEn)}
                 </span>
               </label>
-              {frequency === "one-time" && (
-                <p className="mt-1.5 text-xs text-gold-700">{dict.give.claimOfferMonthlyOnlyNote}</p>
-              )}
             </div>
           </div>
         )}
@@ -321,6 +298,27 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
             </div>
           </div>
 
+          {paymentMethod === "card" && (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-gold-400 bg-gold-50 p-4">
+              <p className="text-sm text-gold-800">{dict.give.cloverBoxBody}</p>
+              <a
+                href={SOCIAL_LINKS.cloverGivingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex shrink-0 items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white hover:bg-gold-700"
+              >
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                {dict.give.launchCloverCta}
+              </a>
+            </div>
+          )}
+
+          {paymentMethod === "apple_pay" && (
+            <div className="mt-5 rounded-xl border border-dashed border-gold-400 bg-gold-50 p-4">
+              <p className="text-sm text-gold-800">{dict.give.zelleBoxBodyTemplate.replace("{phone}", DC_PHONE)}</p>
+            </div>
+          )}
+
           {paymentMethod === "tithely" && (
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-gold-400 bg-gold-50 p-4">
               <p className="text-sm text-gold-800">{dict.give.tithelyBoxBody}</p>
@@ -339,9 +337,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
           {paymentMethod === "check" && (
             <div className="mt-5 rounded-xl border border-dashed border-gold-400 bg-gold-50 p-4">
               <p className="text-sm text-gold-800">{dict.give.checkBoxBody}</p>
-              <p className="mt-2 text-sm font-semibold text-navy-900">
-                Gospel Light Ministries International
-              </p>
+              <p className="mt-2 text-sm font-semibold text-navy-900">Gospel Light Church</p>
               <p className="text-sm text-gold-700">85 South Bragg St, Suite 600, Alexandria, VA 22312</p>
             </div>
           )}
@@ -456,7 +452,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
             />
           </div>
 
-          {paymentMethod !== "tithely" && (
+          {paymentMethod === "check" && (
             <button
               type="submit"
               disabled={isSubmitting}
@@ -473,36 +469,9 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
         </div>
       </form>
 
-      {/* Right column: trust, impact, and mail-in giving */}
+      {/* Right column: mail-in giving */}
       <div className="flex flex-col gap-6">
         <AnimatedContent distance={30} duration={0.6} className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
-          <p className="font-display text-base font-bold text-navy-900">{dict.give.impactTitle}</p>
-          <div className="mt-4 flex flex-col gap-4">
-            {[
-              { icon: Globe2, title: dict.give.impactCongregationsTitle, body: dict.give.impactCongregationsBody },
-              { icon: Building2, title: dict.give.impactPressTitle, body: dict.give.impactPressBody },
-              { icon: Radio, title: dict.give.impactBroadcastTitle, body: dict.give.impactBroadcastBody },
-            ].map((card) => (
-              <div key={card.title} className="flex gap-3">
-                <card.icon className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" aria-hidden="true" />
-                <div>
-                  <p className="text-sm font-semibold text-navy-800">{card.title}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-ink-500">{card.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </AnimatedContent>
-
-        <AnimatedContent distance={30} duration={0.6} delay={0.1} className="rounded-2xl border border-navy-800 bg-navy-950 p-6 text-white">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-gold-400" aria-hidden="true" />
-            <p className="font-display text-base font-bold">{dict.give.taxBadgeTitle}</p>
-          </div>
-          <p className="mt-2 text-sm leading-relaxed text-ink-300">{dict.give.taxBadgeBody}</p>
-        </AnimatedContent>
-
-        <AnimatedContent distance={30} duration={0.6} delay={0.2} className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
           <p className="font-display text-base font-bold text-navy-900">{dict.give.checkWireTitle}</p>
 
           <div className="mt-4 border-t border-ink-100 pt-4">
@@ -510,7 +479,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
               {dict.give.usOfficeGiveLabel}
             </p>
             <p className="mt-1 text-xs text-ink-500">
-              {dict.give.payableToLabel}: <span className="font-medium text-navy-900">Gospel Light Ministries International</span>
+              {dict.give.payableToLabel}: <span className="font-medium text-navy-900">Gospel Light Church</span>
             </p>
             <p className="mt-2 flex items-start gap-2 text-sm text-ink-600">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
@@ -525,40 +494,10 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
               {DC_EMAIL}
             </a>
           </div>
-
-          <div className="mt-4 border-t border-ink-100 pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
-              {dict.give.addisOfficeGiveLabel}
-            </p>
-            <p className="mt-2 flex items-start gap-2 text-sm text-ink-600">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-              Aware, Kirkos Sub-City, P.O. Box 12992, Addis Ababa, Ethiopia
-            </p>
-            <a href={`tel:${HQ_PHONE}`} className="mt-1 flex items-center gap-2 text-sm text-ink-600 hover:text-gold-700">
-              <Phone className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-              {HQ_PHONE}
-            </a>
-            <a href={`mailto:${HQ_EMAIL}`} className="flex items-center gap-2 text-sm text-ink-600 hover:text-gold-700">
-              <Mail className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-              {HQ_EMAIL}
-            </a>
-          </div>
         </AnimatedContent>
       </div>
 
       <StewardshipReceiptModal locale={locale} receipt={receipt} onClose={() => setReceipt(null)} />
-
-      <InteractivePaymentGatewayModal
-        isOpen={showPaymentModal && pendingPayload !== null}
-        locale={locale}
-        amountUsd={amount}
-        paymentMethod={paymentMethod === "apple_pay" ? "apple_pay" : "card"}
-        onClose={() => setShowPaymentModal(false)}
-        onConfirm={async () => {
-          if (!pendingPayload) return;
-          await submitDonation(pendingPayload);
-        }}
-      />
     </div>
   );
 }
