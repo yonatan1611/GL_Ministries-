@@ -20,7 +20,7 @@ import { getDictionary } from "@/data/i18n";
 import { SOCIAL_LINKS, YOUTUBE_CHANNEL } from "@/data/social-media";
 import { FacebookIcon, InstagramIcon, TikTokIcon, XIcon, YoutubeIcon } from "@/components/ui/BrandIcons";
 import { BROADCAST_WINDOWS, formatCountdown, getBroadcastStatus } from "@/lib/broadcastSchedule";
-import { getYoutubeEmbedUrl, getYoutubeWatchUrl } from "@/lib/youtube";
+import { getYoutubeChannelLiveEmbedUrl, getYoutubeEmbedUrl, getYoutubeWatchUrl } from "@/lib/youtube";
 import {
   cn,
   formatSecondsToDuration,
@@ -510,7 +510,16 @@ function LiveView({
   // configured server-side (`source: "schedule"`) or the poll hasn't
   // landed yet.
   const isLiveNow = liveApiStatus?.source === "api" ? liveApiStatus.isLiveNow : status.isLiveNow;
-  const liveEmbedUrl = liveApiStatus?.source === "api" && liveApiStatus.isLiveNow ? liveApiStatus.embedUrl : undefined;
+  // Prefer the API's specific video embed (confirmed real, has a
+  // title); otherwise, whenever we believe DC is live, fall back to
+  // embedding the channel's live feed directly — YouTube resolves
+  // whatever is actually broadcasting, so visitors see the real stream
+  // instead of just a "LIVE NOW" badge with nothing to watch.
+  const liveEmbedUrl = isLiveNow
+    ? (liveApiStatus?.source === "api" && liveApiStatus.isLiveNow && liveApiStatus.embedUrl
+        ? liveApiStatus.embedUrl
+        : getYoutubeChannelLiveEmbedUrl(YOUTUBE_CHANNEL.id))
+    : undefined;
 
   const activeLabels = status.activeWindow ? BROADCAST_LABELS[status.activeWindow.key] : null;
   const nextLabels = status.nextWindow ? BROADCAST_LABELS[status.nextWindow.key] : null;

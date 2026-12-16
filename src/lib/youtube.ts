@@ -41,6 +41,17 @@ export function getYoutubeAutoplayEmbedUrl(videoId: string, startSeconds?: numbe
   return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1${start}`;
 }
 
+/** Embeds a channel's *current* live broadcast without needing to know
+ *  its video id ahead of time — YouTube resolves whatever is live on
+ *  that channel right now. Used as the Sermons page's Live tab player
+ *  so visitors see the actual feed (not just a "LIVE NOW" badge) even
+ *  when the schedule-based fallback (no `YOUTUBE_API_KEY`) can't supply
+ *  a specific video id. Renders YouTube's own "offline" placeholder if
+ *  nothing is actually live. */
+export function getYoutubeChannelLiveEmbedUrl(channelId: string): string {
+  return `https://www.youtube-nocookie.com/embed/live_stream?channel=${channelId}&autoplay=1&rel=0&modestbranding=1`;
+}
+
 /** Pulls an 11-character video id out of a raw id or any common
  *  YouTube URL shape (`watch?v=`, `youtu.be/`, `/embed/`, `/shorts/`)
  *  — used by the Admin Portal's "add a sermon by URL" form, so staff

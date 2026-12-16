@@ -406,9 +406,11 @@ async function fetchChannelLiveVideo(apiKey: string, channel: SyncChannelConfig)
   }
 }
 
-/** Real-time "is either channel live right now" check — DC checked
- *  first, Ethiopia as a fallback, matching the same preference order
- *  as the upload sync. Requires `YOUTUBE_API_KEY`; without it, returns
+/** Real-time "is the DC channel live right now" check. The footer's
+ *  "Ways to Watch (Live Stream)" link and the Sermons page's Live tab
+ *  must always surface Gospel Light Church, DC — never fall back to
+ *  the Addis Ababa (Ethiopia) channel even when it happens to be live.
+ *  Requires `YOUTUBE_API_KEY`; without it, returns
  *  `{ isLiveNow: false, source: "schedule" }` so the caller (currently
  *  `GET /api/youtube/live`) knows to fall back to the clock-schedule
  *  heuristic instead of reporting a false negative. */
@@ -418,10 +420,8 @@ export async function getLiveBroadcastStatus(): Promise<LiveBroadcastStatus> {
     return { isLiveNow: false, source: "schedule" };
   }
 
-  const [dcLive, ethiopiaLive] = await Promise.all(
-    SYNC_CHANNELS.map((channel) => fetchChannelLiveVideo(apiKey, channel))
-  );
-  const live = dcLive ?? ethiopiaLive;
+  const dcChannel = SYNC_CHANNELS.find((channel) => channel.channelSource === "DC")!;
+  const live = await fetchChannelLiveVideo(apiKey, dcChannel);
 
   if (!live) {
     return { isLiveNow: false, source: "api" };
