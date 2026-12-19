@@ -13,14 +13,23 @@ import { createGivingCheckoutSession, isStripeLiveConfigured } from "@/lib/strip
  *
  *  - `card` / `apple_pay` + a real `STRIPE_SECRET_KEY` configured:
  *    creates a real Stripe Checkout Session and returns its hosted URL.
- *  - `card` / `apple_pay` without a real key: the frontend has already
- *    run the donor through `InteractivePaymentGatewayModal`'s local
- *    test-mode card validation before calling this endpoint, so the
- *    gift is recorded as completed immediately.
+ *    (Dormant today — `GivingPortalClient` sends Card donors to Clover
+ *    externally instead and never calls this endpoint for them, except
+ *    via the `claimOnly` book-request path below.)
+ *  - `card` / `apple_pay` without a real key: recorded as completed
+ *    immediately — left over from before Card routed to Clover, when
+ *    the frontend validated card details itself first.
  *  - `check`: recorded as a pending pledge (the office reconciles it
  *    against the mailed check).
  *  - `tithely`: handled entirely by the external Tithe.ly portal — not
  *    persisted here since we never observe whether it completed.
+ *
+ * `claimOnly: true` decouples the Monthly Partner Book Offer from all
+ * of the above: Card, Apple Pay, and Tithe.ly donors give directly on
+ * an external site this app never observes, so a donor on any rail can
+ * still log just a book request (name/email for staff to fulfill) —
+ * it's always persisted as a `pending` donation and never treated as a
+ * real or completed gift, regardless of `paymentMethod`.
  */
 export async function POST(request: Request) {
   const limited = rateLimitGuard(request, "give", RATE_LIMIT_PRESETS.givingCheckout);
@@ -65,9 +74,13 @@ export async function POST(request: Request) {
         : {}),
     };
 
-    // Tithe.ly is an external hand-off — we never observe completion,
-    // so there is nothing to persist.
-    if (donation.paymentMethod === "tithely") {
+    const claimOnly = Boolean(donation.claimOnly);
+
+    // Tithe.ly is normally an external hand-off we never observe
+    // completion for, so there's nothing to persist — unless this is a
+    // claim-only book request riding alongside it, which we do want on
+    // record for staff to fulfill.
+    if (donation.paymentMethod === "tithely" && !claimOnly) {
       return NextResponse.json(
         {
           success: true,
@@ -94,6 +107,23 @@ export async function POST(request: Request) {
       claimedMonthlyOffer: fulfillsMonthlyOffer,
       prayerNote: donation.prayerNote,
     });
+
+    // A claim-only book request never represents a verified gift — it
+    // only logs intent so staff can fulfill the book once the actual
+    // gift (given separately, directly on Clover/Tithe.ly, or via
+    // Zelle/mail) is reconciled. Stop here: never auto-complete it or
+    // attempt to charge it ourselves.
+    if (claimOnly) {
+      return NextResponse.json(
+        {
+          success: true,
+          referenceId,
+          message: "Thank you — we've recorded your request for this month's book.",
+          data: baseResponseData,
+        },
+        { status: 200 }
+      );
+    }
 
     if (isCardRail && isStripeLiveConfigured) {
       const session = await createGivingCheckoutSession({

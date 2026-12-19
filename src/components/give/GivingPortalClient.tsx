@@ -47,6 +47,11 @@ interface GivePayload {
   donorPhone?: string;
   prayerNote?: string;
   claimMonthlyBookOffer: boolean;
+  /** Logs a book request without representing a real or completed gift
+   *  — used when claiming the book alongside Card, Apple Pay, or
+   *  Tithe.ly, none of which this site ever submits a real donation
+   *  for (those are external hand-offs; only Check by Mail does). */
+  claimOnly?: boolean;
   locale: Locale;
 }
 
@@ -90,6 +95,8 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
   const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [receipt, setReceipt] = useState<GivingReceiptData | null>(null);
+  const [isClaimingBook, setIsClaimingBook] = useState(false);
+  const [bookClaimed, setBookClaimed] = useState(false);
 
   // Deep-linked from the homepage Monthly Offer banner
   // (`/give?offer=<slug>#partnership`) — pre-selects Monthly Partner
@@ -186,6 +193,53 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
 
     setErrors({});
     await submitDonation(payload);
+  }
+
+  // Card, Apple Pay, and Tithe.ly are all completed on an external site
+  // this app never observes — the main form above only ever submits
+  // for Check by Mail. This lets a donor on any of those three rails
+  // still log a book request (just name/email) without it being
+  // mistaken for a real or completed gift; `claimOnly: true` tells
+  // `POST /api/give` to record it as a pending request only.
+  async function handleClaimBookOnly() {
+    const payload: GivePayload = {
+      currency: "USD",
+      amount,
+      frequency,
+      fund,
+      paymentMethod,
+      donorName: form.donorName,
+      donorEmail: form.donorEmail,
+      donorPhone: form.donorPhone || undefined,
+      prayerNote: form.prayerNote || undefined,
+      claimMonthlyBookOffer: true,
+      claimOnly: true,
+      locale,
+    };
+
+    const localCheck = donationSchema.safeParse(payload);
+    if (!localCheck.success) {
+      const fieldErrors: Partial<Record<string, string>> = {};
+      for (const issue of localCheck.error.issues) {
+        fieldErrors[String(issue.path[0])] = issue.message;
+      }
+      setErrors(fieldErrors);
+      showToast(dict.forms.error, "error");
+      return;
+    }
+
+    setErrors({});
+    setIsClaimingBook(true);
+    const { result } = await postJson<{ referenceId: string }>("/api/give", payload);
+    setIsClaimingBook(false);
+
+    if (!result || !result.success) {
+      showToast((result && !result.success && result.error) || dict.forms.error, "error");
+      return;
+    }
+
+    setBookClaimed(true);
+    showToast(dict.give.claimBookOnlyConfirmation, "success");
   }
 
   return (
@@ -399,11 +453,14 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
           )}
         </div>
 
-        {/* Card, Apple Pay, and Tithe.ly never see this form — donors
-            complete those directly on Clover/Tithe.ly's own hosted page
-            (or, for Apple Pay/Zelle, in their own banking app), so
-            collecting it here would do nothing but be misleading. */}
-        {paymentMethod === "check" && (
+        {/* Card, Apple Pay, and Tithe.ly donors complete their actual
+            gift directly on Clover/Tithe.ly's own hosted page (or, for
+            Apple Pay/Zelle, in their own banking app) — this form never
+            submits a real donation for those three rails. It still
+            shows up here when claiming the book, purely to collect the
+            name/email for that separate, decoupled claim-only request
+            (see `handleClaimBookOnly`). */}
+        {(paymentMethod === "check" || claimMonthlyBookOffer) && (
           <div className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
             <p className="text-sm font-semibold text-navy-800">{dict.give.donorDetailsTitle}</p>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -469,18 +526,41 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
               />
             </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-gold-600 px-4 py-3 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
-            >
-              {isSubmitting ? (
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <Heart className="h-4 w-4" aria-hidden="true" />
-              )}
-              {dict.give.submitGift}
-            </button>
+            {paymentMethod === "check" ? (
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-gold-600 px-4 py-3 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
+              >
+                {isSubmitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Heart className="h-4 w-4" aria-hidden="true" />
+                )}
+                {dict.give.submitGift}
+              </button>
+            ) : bookClaimed ? (
+              <p className="mt-5 rounded-lg border border-dashed border-gold-400 bg-gold-50 p-3 text-sm font-medium text-gold-800">
+                {dict.give.claimBookOnlyConfirmation}
+              </p>
+            ) : (
+              <>
+                <p className="mt-4 text-xs leading-relaxed text-ink-500">{dict.give.claimBookOnlyHelper}</p>
+                <button
+                  type="button"
+                  onClick={handleClaimBookOnly}
+                  disabled={isClaimingBook}
+                  className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-gold-600 px-4 py-3 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-60"
+                >
+                  {isClaimingBook ? (
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Gift className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  {dict.give.claimBookOnlyCta}
+                </button>
+              </>
+            )}
           </div>
         )}
       </form>

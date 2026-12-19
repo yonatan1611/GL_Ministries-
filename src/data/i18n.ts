@@ -533,6 +533,9 @@ export interface UiDictionary {
     partnershipBannerTitle: string;
     partnershipBannerBody: string;
     claimOfferCheckboxTemplate: string;
+    claimBookOnlyHelper: string;
+    claimBookOnlyCta: string;
+    claimBookOnlyConfirmation: string;
     donorDetailsTitle: string;
     submitGift: string;
     receiptModalTitle: string;
@@ -1244,6 +1247,10 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       partnershipBannerBody:
         "Join our Covenant Family who give steadfastly toward the work of the Gospel, or give a special gift this month — and receive this month's book gift.",
       claimOfferCheckboxTemplate: 'Please send me {author}\'s book, "{title}."',
+      claimBookOnlyHelper:
+        "This only records your book request — it doesn't complete your gift. Please also give through the option above.",
+      claimBookOnlyCta: "Request My Free Book",
+      claimBookOnlyConfirmation: "Thank you! We've recorded your request and will be in touch.",
       donorDetailsTitle: "Donor Information",
       submitGift: "Donate Now",
       receiptModalTitle: "Stewardship Receipt",
@@ -1956,6 +1963,9 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       partnershipBannerBody:
         "ለወንጌል ሥራ በቋሚነት የሚለግሱ የቃል ኪዳን ቤተሰቦቻችንን ይቀላቀሉ፣ ወይም በዚህ ወር የተለየ ስጦታ ይስጡ — እና የዚህ ወር የመጽሐፍ ስጦታ ይቀበሉ።",
       claimOfferCheckboxTemplate: '{author} "{title}" መጽሐፍ ይላኩልኝ።',
+      claimBookOnlyHelper: "ይህ የመጽሐፍ ጥያቄዎን ብቻ ይመዘግባል — ስጦታዎን አያጠናቅቅም። እባክዎ ከላይ ባለው አማራጭ ስጦታዎን ያቅርቡ።",
+      claimBookOnlyCta: "መጽሐፌን ይላኩልኝ",
+      claimBookOnlyConfirmation: "እናመሰግናለን! ጥያቄዎ ተመዝግቧል፤ በቅርቡ እናገኝዎታለን።",
       donorDetailsTitle: "የለጋሽ መረጃ",
       submitGift: "አሁን ይለግሱ",
       receiptModalTitle: "የስጦታ ደረሰኝ",

@@ -95,6 +95,13 @@ export const donationPartnerSchema = z
     donorPhone: sanitizedString(0, 30).optional(),
     prayerNote: sanitizedString(0, 1000).optional(),
     claimMonthlyBookOffer: z.boolean().optional(),
+    /** Decouples the Monthly Partner Book Offer from the payment rail:
+     *  Card, Apple Pay, and Tithe.ly are all external hand-offs this
+     *  site never observes completion for, so a donor on any of those
+     *  rails can still submit just a book request (name/email on
+     *  record for staff to fulfill) without this being mistaken for a
+     *  completed or even attempted gift. See `POST /api/give`. */
+    claimOnly: z.boolean().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.amount < MIN_DONATION_AMOUNT_USD) {
