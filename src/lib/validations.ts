@@ -74,8 +74,9 @@ const MAX_DONATION_AMOUNT_USD = 50_000;
  * One-Time Giving + Monthly Covenant Partnership, with an optional claim
  * on the current `BOOKS` monthly special offer (see
  * `src/data/ministry-content.ts`'s `isMonthlySpecialOffer` flag) —
- * fulfillment only sends the book when `frequency !== "one-time"`, since
- * the offer is a partner-retention incentive, not a one-time purchase.
+ * open to any `frequency`, matching the Give page banner's own copy
+ * ("...or give a special gift this month — and receive this month's
+ * book gift").
  *
  * Giving is USD-only: `currency` is a literal so every caller and the
  * receipt/API layer can treat it as a constant rather than a variant.
@@ -116,13 +117,6 @@ export const donationPartnerSchema = z
         code: z.ZodIssueCode.custom,
         path: ["amount"],
         message: `Amount exceeds the $${MAX_DONATION_AMOUNT_USD} USD limit for online giving — please contact the ministry office directly for larger gifts.`,
-      });
-    }
-    if (data.claimMonthlyBookOffer && data.frequency === "one-time") {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["claimMonthlyBookOffer"],
-        message: "The Monthly Partner Book Offer is reserved for Monthly or Annual partners.",
       });
     }
   });

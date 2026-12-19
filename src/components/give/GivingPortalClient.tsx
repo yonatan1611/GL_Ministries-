@@ -176,7 +176,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
       donorEmail: form.donorEmail,
       donorPhone: form.donorPhone || undefined,
       prayerNote: form.prayerNote || undefined,
-      claimMonthlyBookOffer: frequency === "one-time" ? false : claimMonthlyBookOffer,
+      claimMonthlyBookOffer,
       locale,
     };
 
@@ -272,7 +272,6 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
                 <input
                   type="checkbox"
                   checked={claimMonthlyBookOffer}
-                  disabled={frequency === "one-time"}
                   onChange={(e) => setClaimMonthlyBookOffer(e.target.checked)}
                   className="mt-0.5 h-4 w-4 shrink-0 accent-gold-600"
                 />
