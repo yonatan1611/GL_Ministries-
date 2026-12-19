@@ -431,6 +431,18 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
             ))}
           </div>
 
+          {frequency !== "one-time" && (
+            <p className="mt-3 text-xs leading-relaxed text-ink-500">
+              {paymentMethod === "tithely"
+                ? dict.give.frequencyNoteTithely
+                : paymentMethod === "card"
+                  ? dict.give.frequencyNoteCard
+                  : paymentMethod === "apple_pay"
+                    ? dict.give.frequencyNoteApplePay
+                    : dict.give.frequencyNoteCheck}
+            </p>
+          )}
+
           {paymentMethod === "check" && (
             <div className="mt-5">
               <label htmlFor="give-fund" className="mb-1 block text-sm font-semibold text-navy-800">

@@ -515,6 +515,10 @@ export interface UiDictionary {
     frequencyOneTime: string;
     frequencyMonthly: string;
     frequencyAnnual: string;
+    frequencyNoteTithely: string;
+    frequencyNoteCard: string;
+    frequencyNoteApplePay: string;
+    frequencyNoteCheck: string;
     fundLabel: string;
     paymentMethodLabel: string;
     amountSectionLabel: string;
@@ -1227,6 +1231,14 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       frequencyOneTime: "One-Time Gift",
       frequencyMonthly: "Monthly Ministry Partner",
       frequencyAnnual: "Annual Kingdom Seed",
+      frequencyNoteTithely:
+        "You'll need to select Monthly or Annual again on Tithe.ly's own giving page — recurring frequency can't be carried over from here.",
+      frequencyNoteCard:
+        "Clover doesn't support setting up recurring gifts through this link. Please contact the office directly if you'd like to give by card on a regular basis.",
+      frequencyNoteApplePay:
+        "Zelle has no recurring option — you'll need to send this gift manually each time.",
+      frequencyNoteCheck:
+        "Mailing a check is a one-time action each time — selecting Monthly or Annual just lets our office know you intend to give regularly.",
       fundLabel: "Purpose of Your Gift",
       paymentMethodLabel: "Payment Method",
       amountSectionLabel: "Gift Amount",
@@ -1943,6 +1955,10 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       frequencyOneTime: "አንድ ጊዜ ስጦታ",
       frequencyMonthly: "ወርሃዊ አጋር",
       frequencyAnnual: "ዓመታዊ ስጦታ",
+      frequencyNoteTithely: "ወርሃዊ ወይም ዓመታዊ ምርጫዎን በTithe.ly ገጽ ላይ እንደገና መምረጥ ያስፈልግዎታል — ተደጋጋሚ ክፍያ ከዚህ ሊተላለፍ አይችልም።",
+      frequencyNoteCard: "Clover ተደጋጋሚ ስጦታ በዚህ አገናኝ አይደግፍም። በመደበኛነት በካርድ መስጠት ከፈለጉ እባክዎ ቢሮውን በቀጥታ ያነጋግሩ።",
+      frequencyNoteApplePay: "Zelle ተደጋጋሚ ዝውውር አማራጭ የለውም — በእያንዳንዱ ጊዜ ስጦታዎን በእጅ መላክ ያስፈልግዎታል።",
+      frequencyNoteCheck: "ቼክ መላክ በእያንዳንዱ ጊዜ ነጠላ ተግባር ነው — ወርሃዊ ወይም ዓመታዊ መምረጥ ቢሮአችን በመደበኛነት ለመስጠት ማሰብዎን ብቻ እንዲያውቅ ያደርጋል።",
       fundLabel: "የስጦታው ዓላማ",
       paymentMethodLabel: "የክፍያ አሰራር",
       amountSectionLabel: "የስጦታ መጠን",
