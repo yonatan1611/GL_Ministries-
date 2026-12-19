@@ -113,6 +113,16 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
     { value: "check", label: dict.give.paymentCheckLabel },
   ];
 
+  // Tithe.ly's hosted give page genuinely supports pre-filling the
+  // amount (in cents) and locking it to a one-time gift via URL query
+  // params — unlike Clover's widget, which has no equivalent hook. It
+  // has no documented param for our `fund`, so that still isn't carried
+  // over (donors pick a fund directly on Tithe.ly's own page instead).
+  const tithelyUrl = new URL(SOCIAL_LINKS.tithelyGivingUrl);
+  tithelyUrl.searchParams.set("amount", String(Math.round(amount * 100)));
+  if (frequency === "one-time") tithelyUrl.searchParams.set("frequency", "one-time");
+  const tithelyHref = tithelyUrl.toString();
+
   function handlePresetClick(value: number) {
     setAmount(value);
     setIsCustomAmount(false);
@@ -323,7 +333,7 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-gold-400 bg-gold-50 p-4">
               <p className="text-sm text-gold-800">{dict.give.tithelyBoxBody}</p>
               <a
-                href={SOCIAL_LINKS.tithelyGivingUrl}
+                href={tithelyHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex shrink-0 items-center gap-1.5 rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white hover:bg-gold-700"
@@ -368,91 +378,97 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
             ))}
           </div>
 
-          <div className="mt-5">
-            <label htmlFor="give-fund" className="mb-1 block text-sm font-semibold text-navy-800">
-              {dict.give.fundLabel}
-            </label>
-            <select
-              id="give-fund"
-              value={fund}
-              onChange={(e) => setFund(e.target.value as DonationFund)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2.5 text-sm focus:border-gold-500 focus:outline-none"
-            >
-              {DONATION_FUNDS.map((option) => (
-                <option key={option} value={option}>
-                  {dict.give.funds[option]}
-                </option>
-              ))}
-            </select>
-          </div>
+          {paymentMethod === "check" && (
+            <div className="mt-5">
+              <label htmlFor="give-fund" className="mb-1 block text-sm font-semibold text-navy-800">
+                {dict.give.fundLabel}
+              </label>
+              <select
+                id="give-fund"
+                value={fund}
+                onChange={(e) => setFund(e.target.value as DonationFund)}
+                className="w-full rounded-lg border border-ink-300 px-3 py-2.5 text-sm focus:border-gold-500 focus:outline-none"
+              >
+                {DONATION_FUNDS.map((option) => (
+                  <option key={option} value={option}>
+                    {dict.give.funds[option]}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
 
-        <div className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
-          <p className="text-sm font-semibold text-navy-800">{dict.give.donorDetailsTitle}</p>
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="give-name" className="mb-1 block text-xs font-medium text-ink-600">
-                {dict.forms.fullName}
-              </label>
-              <input
-                id="give-name"
-                type="text"
-                autoComplete="name"
-                value={form.donorName}
-                onChange={(e) => setForm((f) => ({ ...f, donorName: e.target.value }))}
-                className={cn(
-                  "w-full rounded-lg border px-3 py-2 text-sm",
-                  errors.donorName ? "border-red-500" : "border-ink-300"
-                )}
-              />
-              {errors.donorName && <p className="mt-1 text-xs text-red-600">{errors.donorName}</p>}
+        {/* Card, Apple Pay, and Tithe.ly never see this form — donors
+            complete those directly on Clover/Tithe.ly's own hosted page
+            (or, for Apple Pay/Zelle, in their own banking app), so
+            collecting it here would do nothing but be misleading. */}
+        {paymentMethod === "check" && (
+          <div className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
+            <p className="text-sm font-semibold text-navy-800">{dict.give.donorDetailsTitle}</p>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="give-name" className="mb-1 block text-xs font-medium text-ink-600">
+                  {dict.forms.fullName}
+                </label>
+                <input
+                  id="give-name"
+                  type="text"
+                  autoComplete="name"
+                  value={form.donorName}
+                  onChange={(e) => setForm((f) => ({ ...f, donorName: e.target.value }))}
+                  className={cn(
+                    "w-full rounded-lg border px-3 py-2 text-sm",
+                    errors.donorName ? "border-red-500" : "border-ink-300"
+                  )}
+                />
+                {errors.donorName && <p className="mt-1 text-xs text-red-600">{errors.donorName}</p>}
+              </div>
+              <div>
+                <label htmlFor="give-email" className="mb-1 block text-xs font-medium text-ink-600">
+                  {dict.forms.email}
+                </label>
+                <input
+                  id="give-email"
+                  type="email"
+                  autoComplete="email"
+                  value={form.donorEmail}
+                  onChange={(e) => setForm((f) => ({ ...f, donorEmail: e.target.value }))}
+                  className={cn(
+                    "w-full rounded-lg border px-3 py-2 text-sm",
+                    errors.donorEmail ? "border-red-500" : "border-ink-300"
+                  )}
+                />
+                {errors.donorEmail && <p className="mt-1 text-xs text-red-600">{errors.donorEmail}</p>}
+              </div>
+              <div>
+                <label htmlFor="give-phone" className="mb-1 block text-xs font-medium text-ink-600">
+                  {dict.forms.phone}
+                </label>
+                <input
+                  id="give-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  value={form.donorPhone}
+                  onChange={(e) => setForm((f) => ({ ...f, donorPhone: e.target.value }))}
+                  className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
+                />
+              </div>
             </div>
-            <div>
-              <label htmlFor="give-email" className="mb-1 block text-xs font-medium text-ink-600">
-                {dict.forms.email}
+            <div className="mt-4">
+              <label htmlFor="give-prayer-note" className="mb-1 block text-xs font-medium text-ink-600">
+                {dict.forms.prayerNote}
               </label>
-              <input
-                id="give-email"
-                type="email"
-                autoComplete="email"
-                value={form.donorEmail}
-                onChange={(e) => setForm((f) => ({ ...f, donorEmail: e.target.value }))}
-                className={cn(
-                  "w-full rounded-lg border px-3 py-2 text-sm",
-                  errors.donorEmail ? "border-red-500" : "border-ink-300"
-                )}
-              />
-              {errors.donorEmail && <p className="mt-1 text-xs text-red-600">{errors.donorEmail}</p>}
-            </div>
-            <div>
-              <label htmlFor="give-phone" className="mb-1 block text-xs font-medium text-ink-600">
-                {dict.forms.phone}
-              </label>
-              <input
-                id="give-phone"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                value={form.donorPhone}
-                onChange={(e) => setForm((f) => ({ ...f, donorPhone: e.target.value }))}
+              <textarea
+                id="give-prayer-note"
+                rows={3}
+                value={form.prayerNote}
+                onChange={(e) => setForm((f) => ({ ...f, prayerNote: e.target.value }))}
                 className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
               />
             </div>
-          </div>
-          <div className="mt-4">
-            <label htmlFor="give-prayer-note" className="mb-1 block text-xs font-medium text-ink-600">
-              {dict.forms.prayerNote}
-            </label>
-            <textarea
-              id="give-prayer-note"
-              rows={3}
-              value={form.prayerNote}
-              onChange={(e) => setForm((f) => ({ ...f, prayerNote: e.target.value }))}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-sm"
-            />
-          </div>
 
-          {paymentMethod === "check" && (
             <button
               type="submit"
               disabled={isSubmitting}
@@ -465,8 +481,8 @@ export function GivingPortalClient({ locale, books }: { locale: Locale; books: B
               )}
               {dict.give.submitGift}
             </button>
-          )}
-        </div>
+          </div>
+        )}
       </form>
 
       {/* Right column: mail-in giving */}
